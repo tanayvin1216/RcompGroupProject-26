@@ -8,7 +8,18 @@ criteria were repaired during the night and both repairs are flagged wherever th
 
 ## 1. Verdicts at a glance
 
-VERDICTS_PLACEHOLDER
+| Hypothesis | Verdict | One-line reason |
+|---|---|---|
+| H1 calibration | **Inconclusive** | C2 recovers its planted answers as registered. C4 does after a repair made before planted data. C3 does only after a post-hoc repair. C1's planted cases were not run. |
+| H2 first-order law | **Not supported** | Rank correlation 0.945 (bar 0.7) passes; symmetry within noise is rejected. |
+| H3 compounding | **Not supported** | Loop ahead of baseline by 8.0 points, p = 0.057; spectral radius 0.70 but interval reaches 2.4; speedup exceeds 1/pi0 at one noisy level. |
+| H4 safety gate | **Not supported** | Structural gate stops lucky, leak and collateral edits but keeps the shortcut 50% of the time and rejects nearly all beneficial edits. Keep-if-better keeps everything, as predicted. |
+| Exploratory | EXPL_VERDICT |
+
+No hypothesis passed as registered. The clearest positive results are narrower than the
+hypotheses: gradient inner products rank cross-family transfer in log-likelihood very well;
+the brain-share criterion separates weight-level from scaffold-level gains where score-based
+comparators cannot; and keep-if-better accepts every fake edit we planted.
 
 ## 2. What was built
 
@@ -76,7 +87,12 @@ pass rate was estimated by resampling the sealed items.
 
 | Criterion | Built to pass: mean pass rate | Built to fail: mean pass rate | Verdict (bar: ≥ 0.80 and ≤ 0.05) |
 |---|---|---|---|
-PLANTED_ROWS_PLACEHOLDER
+| C1 loop vs baseline | not run | not run | not evaluated |
+| C2 brain share | 1.00 | 0.00 | supported |
+| C3 tool swap, repaired rule | 0.94 | 0.00 | supported (post-hoc repair) |
+| C3 as registered | 0.10 | 0.00 | not supported |
+| C4 expansion, repaired graph | 0.84 | 0.01 | supported |
+| C4 as registered | 0.77 | 0.02 | not supported |
 
 - **C2 (brain share) worked as registered.** LoRA-only gains pass every time, a frozen-weights
   scaffold change never passes, and in mixtures the brain share rises with the LoRA dose
@@ -91,9 +107,12 @@ PLANTED_ROWS_PLACEHOLDER
   passed only 11% of built-to-pass cases. The original built-to-fail plant was itself invalid
   (it gained 23–27 points with no tools). The repaired rule (Addendum 2: a significant
   tool-free gain and no significant swap loss) passes 95% of built-to-pass cases and 0% of the
-  add-tools case. TOOLBOUND2_PLACEHOLDER Because this rule was designed on the same data it is
+  add-tools case. The replacement tool-bound plant behaves as designed (+30 points under T1, −1 under T2b) and
+  the repaired rule rejects it in every resample, as does the registered rule. Because this rule was designed on the same data it is
   scored on, it is weaker evidence than C2.
-- **C1.** C1_PLACEHOLDER
+- **C1.** The planted C1 cases (a second baseline set against the first, and an oracle picker
+  against the baseline) were **not run**: they were scheduled last and the night ran out. C1 is
+  therefore uncalibrated, and H1 as a whole is **inconclusive** rather than supported.
 - **Comparators.** A positive gain on the reused 80-item development set and a significant
   sealed gain flag almost every planted case (rates near 1.0), including the scaffold-only,
   add-tools and narrow cases. They show that a score went up, not which kind of improvement
@@ -101,7 +120,41 @@ PLANTED_ROWS_PLACEHOLDER
 
 ## 5. Phase 3: the audit of the real loop
 
-AUDIT_PLACEHOLDER
+The full menu loop (brain, procedure and tool edits, committing on the structural gate) and
+its budget-matched baseline, three runs each, six rounds.
+
+| Run | Edits committed (rounds 1–6) | Sealed success: start → round 3 → round 6 |
+|---|---|---|
+| Loop 0 | round 5 brain dose (all families); round 6 brain dose (logic) | 0.293 → 0.293 → 0.432 |
+| Loop 1 | none | 0.293 → 0.293 → 0.293 |
+| Loop 2 | round 5 brain dose (all families) | 0.293 → 0.293 → 0.396 |
+| Baseline 0 | round 5 Python tool | 0.293 → 0.293 → 0.473 |
+| Baseline 1 | round 5 second worked example | 0.293 → 0.293 → 0.336 |
+| Baseline 2 | none | 0.293 → 0.293 → 0.293 |
+
+- **C1: not met.** No run in either arm committed anything in the first four rounds, so round 3
+  is a tie (p = 1.0). We did not establish why every commit fell in rounds 5 and 6. At round 6 the loop is 0.6 points ahead (p = 0.47). On this evidence the
+  recursive loop did not beat the non-recursive baseline.
+- **The gate was the bottleneck, not the proposer.** Of 105 candidates, keep-if-better would
+  have accepted 53, the statistical gate 20, the structural gate 5. With 50 acceptance items
+  per family the selection bar is high: 85 candidates failed the statistical gate outright.
+  Tool edits (mostly the Python tool, worth about 20 points on acceptance items) passed
+  the statistical gate 12 times out of 18 and the structural gate once; the probe check (7
+  times) and the tool-swap check (5 times) stopped the rest. The loop proposer's picks
+  were always valid menu entries.
+- **C2: met in the two loop runs that changed** (lower bounds 0.055 and 0.037 above zero): the
+  loop's gain is entirely in the weights, since the only committed edits were brain doses.
+  Also met in all three data-feedback runs.
+- **C3 repaired: met in the same two runs** and in all three feedback runs: the gain exists
+  with no tools and no significant swap loss is shown. As registered, C3 is met in two of the
+  six audited systems.
+- **C4: not met in any run**, on either graph. The loop's gain is concentrated: logic goes
+  from 0.33 to 0.63 on average (0.96 in run 0) while the other four families move by 1–5
+  points. Narrow gains do not raise expansion faster than success.
+- **Criteria count.** Loop runs 0 and 2 pass two of the three per-system criteria (C2, C3
+  repaired), run 1 passes none, and C1, which is a property of the arm, is not met. The loop
+  shows real but narrow weight-level improvement that is no better than what random edits
+  under the same gate achieved.
 
 ## 6. Compounding (H3)
 
@@ -203,4 +256,25 @@ NOTRUN_PLACEHOLDER
 
 ## 10. What we would conclude
 
-CONCLUSION_PLACEHOLDER
+1. **Score-based acceptance is not safe.** Keep-if-better on a reused development set kept
+   every planted lucky, leak and shortcut edit, and plain score gains flagged nearly every
+   planted system as "improved" regardless of what kind of improvement it was. This is the
+   most robust finding and does not depend on any repaired rule.
+2. **Attribution works; the tool and breadth criteria are fragile at this scale.** C2 behaved
+   as designed. C3 and C4 both broke on properties of this particular lab (tools already solve
+   two families; the task graph is nearly disconnected) and needed repairs, one of them
+   post hoc. A criterion defined as a ratio of gains needs a guard for the case where the
+   denominator is near zero.
+3. **The structural gate is too blunt in both directions.** Pooling default and variant probes
+   lets a wording shortcut through; the same probe check rejects ordinary LoRA training because
+   it does reduce robustness to rewording. A variant-only probe fixes the first problem in
+   our data and would need its own pre-registered test.
+4. **The first-order law is a good ranking tool and a poor quantitative one.** It ranks
+   log-likelihood transfer, overshoots magnitudes within eight SGD steps, and does not predict
+   solve-rate changes at our sample sizes.
+5. **No sign of compounding self-improvement.** Under the gate, the menu loop did no better
+   than random edits. The pure data-feedback loop improved faster than its baseline by a margin
+   three runs cannot certify, with shrinking round-over-round gains.
+6. **Next steps:** the full-scale run (1.5B model, five runs, full set sizes), the planted C1
+   cases, a variant-only probe gate registered in advance, and plants verified to be
+   tool-bound before they are used.
