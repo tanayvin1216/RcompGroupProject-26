@@ -8,3 +8,4 @@ results/**/adapters/
 *.pt
 .claude/
 *.lock
+results/cache.sqlite*
