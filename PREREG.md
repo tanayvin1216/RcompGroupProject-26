@@ -111,3 +111,8 @@ exist:
   off-diagonal relatedness of the frozen graph. Every pair of families then shares a weak edge,
   `h` is positive, and the pass rule is unchanged. H1 for C4 is judged on the repaired form and
   both are shown.
+
+Correction (same night, still before Phase 2 results were analysed): the logic-rewriting edge is
+0.002, not 0, so the registered graph is near-degenerate rather than exactly disconnected
+(`h` of the start model is about 0.0001, sparsest cut {logic}). The registered C4 is then
+defined but rests on one near-zero edge. The repair and the rule for judging H1 are unchanged.
