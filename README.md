@@ -28,12 +28,12 @@ prompting procedure and its tools.
 ```bash
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python torch transformers peft accelerate numpy scipy matplotlib datasets pytest pyyaml
-.venv/bin/python -m pytest -q tests                      # 177 unit tests, no model needed
+.venv/bin/python -m pytest -q tests                      # 178 unit tests, no model needed
 PYTHONPATH=. .venv/bin/python scripts/power_sim.py       # planning simulation
 PYTHONPATH=. .venv/bin/python scripts/phase0_calibrate.py
 PYTHONPATH=. .venv/bin/python scripts/phase0_pilot.py
 PYTHONPATH=. .venv/bin/python scripts/phase1_map.py      # task graph, H2
-scripts/run_all.sh                                       # Phases 2 and 3, gate, second cycle
+scripts/run_all.sh                                       # Phases 2 and 3, gate, second cycle (run_side/third/fourth/fifth.sh are the parallel chains used on the night)
 PYTHONPATH=. .venv/bin/python scripts/analyze.py         # summary, tables, figures
 ```
 

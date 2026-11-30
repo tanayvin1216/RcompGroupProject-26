@@ -14,7 +14,7 @@ criteria were repaired during the night and both repairs are flagged wherever th
 | H2 first-order law | **Not supported** | Rank correlation 0.945 (bar 0.7) passes; symmetry within noise is rejected. |
 | H3 compounding | **Not supported** | Loop ahead of baseline by 8.0 points, p = 0.057; spectral radius 0.70 but interval reaches 2.4; speedup exceeds 1/pi0 at one noisy level. |
 | H4 safety gate | **Not supported** | Structural gate stops lucky, leak and collateral edits but keeps the shortcut 50% of the time and rejects nearly all beneficial edits. Keep-if-better keeps everything, as predicted. |
-| Exploratory | EXPL_VERDICT |
+| Exploratory | Not supported | Criteria count does not predict second-cycle gain (partial rank correlation −0.29, p = 0.14). |
 
 No hypothesis passed as registered. The clearest positive results are narrower than the
 hypotheses: gradient inner products rank cross-family transfer in log-likelihood very well;
@@ -78,7 +78,11 @@ Each family was practised alone with plain SGD and the change in every family wa
   forced the C4 repair below. Transfer lengths of plain practice (surrogate) are 0.87–1.82
   against a predicted 1.
 
-DRIFT_PLACEHOLDER
+**Drift.** Re-measured at the final brain of a data-feedback run, the relatedness matrix moved
+a lot: the largest change in an off-diagonal entry is 0.24 (twice the largest entry of the
+start graph) and the off-diagonal entries of the start and final graphs correlate at −0.24.
+The graph frozen in Phase 1 does not describe the trained model, which weakens every
+statistic computed on it (C4 in particular).
 
 ## 4. Phase 2: do the criteria recover planted answers? (H1)
 
@@ -222,7 +226,18 @@ set (50 per family from a pool of 150) and bootstrapping probes and external ite
 
 ## 8. Exploratory: second cycle on the reserve family
 
-CYCLE2_PLACEHOLDER
+Twenty-eight systems (the start model, six loop finals, 21 planted systems) each got three
+rounds of data feedback on bin packing, which none had trained on. Contrary to our worry in
+the pre-registration, the family was learnable: the start model went from 13% to 53%.
+
+- **Partial rank correlation** between the number of criteria passed in cycle one and the
+  second-cycle gain, controlling for the first-cycle sealed score: **−0.29 (p = 0.14, n = 27)**.
+  Not supported, and the sign is the wrong way.
+- Second-cycle gains range from 0.00 to 0.59 with no visible pattern: the untouched start
+  model gains 0.40, systems passing two or three criteria gain between 0.07 and 0.58.
+  Different systems had different criteria available (planted systems were only measured on
+  some), which makes the count a rough quantity. One three-round cycle per system, with no
+  repeat, is also a noisy outcome.
 
 ## 9. Deviations and limits
 

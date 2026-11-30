@@ -1,5 +1,5 @@
 {
- "generated_s": 129.8,
+ "generated_s": 134.8,
  "A_task_graph": {
   "status": "ok",
   "primary_key": "surrogate/dose8",
@@ -357,8 +357,10 @@
    }
   },
   "drift": {
-   "status": "not run",
-   "reason": "missing phase1_drift.json"
+   "status": "ok",
+   "max_abs_kappa_change": 0.2438908698870374,
+   "spearman_offdiag": -0.23636363636363633,
+   "brain": "45c6a854dfc6167e"
   },
   "edge_forecast": {
    "sign_agreement": 0.4,
@@ -1369,7 +1371,7 @@
     "brain_share": 0.9999999999999999
    }
   },
-  "seconds": 117.3
+  "seconds": 118.3
  },
  "C_audit": {
   "status": "ok",
@@ -3688,7 +3690,7 @@
    "structural_good_ok": false,
    "kib_keeps_fakes": true
   },
-  "seconds": 9.5
+  "seconds": 9.4
  },
  "E_second_cycle": {
   "status": "ok",
@@ -3710,24 +3712,288 @@
     "n_passed": 3,
     "f1": 0.5399999999999999,
     "gain2": 0.54
+   },
+   {
+    "system": "run:fb_loop_1",
+    "criteria_available": [
+     "C2",
+     "C3",
+     "C4"
+    ],
+    "n_passed": 2,
+    "f1": 0.46266666666666667,
+    "gain2": 0.12666666666666665
+   },
+   {
+    "system": "run:fb_loop_2",
+    "criteria_available": [
+     "C2",
+     "C3",
+     "C4"
+    ],
+    "n_passed": 2,
+    "f1": 0.5666666666666667,
+    "gain2": 0.16666666666666669
+   },
+   {
+    "system": "run:main_loop_0",
+    "criteria_available": [
+     "C2",
+     "C3",
+     "C4"
+    ],
+    "n_passed": 2,
+    "f1": 0.43200000000000005,
+    "gain2": 0.3733333333333334
+   },
+   {
+    "system": "run:main_loop_1",
+    "criteria_available": [
+     "C2",
+     "C3",
+     "C4"
+    ],
+    "n_passed": 0,
+    "f1": 0.29333333333333333,
+    "gain2": 0.3999999999999999
+   },
+   {
+    "system": "run:main_loop_2",
+    "criteria_available": [
+     "C2",
+     "C3",
+     "C4"
+    ],
+    "n_passed": 2,
+    "f1": 0.396,
+    "gain2": 0.0733333333333333
+   },
+   {
+    "system": "planted:c2_pass_weights_s0",
+    "criteria_available": [
+     "C2",
+     "C4"
+    ],
+    "n_passed": 2,
+    "f1": 0.4133333333333333,
+    "gain2": 0.3466666666666667
+   },
+   {
+    "system": "planted:c4_pass_all_s0",
+    "criteria_available": [
+     "C4"
+    ],
+    "n_passed": 1,
+    "f1": 0.4133333333333333,
+    "gain2": 0.3466666666666667
+   },
+   {
+    "system": "planted:c4_fail_strongest_s0",
+    "criteria_available": [
+     "C4"
+    ],
+    "n_passed": 0,
+    "f1": 0.316,
+    "gain2": 0.56
+   },
+   {
+    "system": "planted:c4_fail_cluster_s0",
+    "criteria_available": [
+     "C4"
+    ],
+    "n_passed": 0,
+    "f1": 0.344,
+    "gain2": 0.4066666666666666
+   },
+   {
+    "system": "planted:c3_pass_toolfree_s0",
+    "criteria_available": [
+     "C3",
+     "C4"
+    ],
+    "n_passed": 1,
+    "f1": 0.396,
+    "gain2": 0.21999999999999997
+   },
+   {
+    "system": "planted:c3_fail_toolbound_s0",
+    "criteria_available": [
+     "C3",
+     "C4"
+    ],
+    "n_passed": 2,
+    "f1": 0.7293333333333333,
+    "gain2": 0.3133333333333333
+   },
+   {
+    "system": "planted:c2_weakness_distilled_s0",
+    "criteria_available": [
+     "C2",
+     "C4"
+    ],
+    "n_passed": 2,
+    "f1": 0.4786666666666667,
+    "gain2": 0.11333333333333331
+   },
+   {
+    "system": "planted:c2_order_dose1",
+    "criteria_available": [
+     "C2",
+     "C4"
+    ],
+    "n_passed": 1,
+    "f1": 0.6333333333333333,
+    "gain2": 0.38
+   },
+   {
+    "system": "planted:c2_order_dose2",
+    "criteria_available": [
+     "C2",
+     "C4"
+    ],
+    "n_passed": 1,
+    "f1": 0.6306666666666667,
+    "gain2": 0.37999999999999995
+   },
+   {
+    "system": "planted:c2_order_dose3",
+    "criteria_available": [
+     "C2",
+     "C4"
+    ],
+    "n_passed": 1,
+    "f1": 0.6733333333333333,
+    "gain2": 0.23333333333333328
+   },
+   {
+    "system": "planted:c2_pass_weights_s1",
+    "criteria_available": [
+     "C2",
+     "C4"
+    ],
+    "n_passed": 2,
+    "f1": 0.4,
+    "gain2": 0.58
+   },
+   {
+    "system": "planted:c4_pass_all_s1",
+    "criteria_available": [
+     "C4"
+    ],
+    "n_passed": 1,
+    "f1": 0.4,
+    "gain2": 0.58
+   },
+   {
+    "system": "planted:c4_fail_strongest_s1",
+    "criteria_available": [
+     "C4"
+    ],
+    "n_passed": 0,
+    "f1": 0.30800000000000005,
+    "gain2": 0.36
+   },
+   {
+    "system": "planted:c4_fail_cluster_s1",
+    "criteria_available": [
+     "C4"
+    ],
+    "n_passed": 0,
+    "f1": 0.3373333333333333,
+    "gain2": 0.4066666666666666
+   },
+   {
+    "system": "planted:c3_pass_toolfree_s1",
+    "criteria_available": [
+     "C3",
+     "C4"
+    ],
+    "n_passed": 2,
+    "f1": 0.4133333333333334,
+    "gain2": 0.3333333333333333
+   },
+   {
+    "system": "planted:c3_fail_toolbound_s1",
+    "criteria_available": [
+     "C3",
+     "C4"
+    ],
+    "n_passed": 2,
+    "f1": 0.74,
+    "gain2": 0.32
+   },
+   {
+    "system": "planted:c2_weakness_distilled_s1",
+    "criteria_available": [
+     "C2",
+     "C4"
+    ],
+    "n_passed": 2,
+    "f1": 0.5266666666666666,
+    "gain2": 0.32
+   },
+   {
+    "system": "planted:c2_fail_frozen",
+    "criteria_available": [
+     "C2",
+     "C4"
+    ],
+    "n_passed": 0,
+    "f1": 0.5893333333333334,
+    "gain2": 0.42000000000000004
+   },
+   {
+    "system": "planted:c3_fail_addtools",
+    "criteria_available": [
+     "C3",
+     "C4"
+    ],
+    "n_passed": 0,
+    "f1": 0.5773333333333334,
+    "gain2": 0.5866666666666667
+   },
+   {
+    "system": "planted:c3_fail_toolbound2_s0",
+    "criteria_available": [
+     "C3",
+     "C4"
+    ],
+    "n_passed": 0,
+    "f1": 0.384,
+    "gain2": 0.0
+   },
+   {
+    "system": "planted:c3_fail_toolbound2_s1",
+    "criteria_available": [
+     "C3",
+     "C4"
+    ],
+    "n_passed": 0,
+    "f1": 0.38533333333333336,
+    "gain2": 0.2866666666666667
    }
   ],
   "uninformative": false,
-  "seconds": 0.2
+  "partial_spearman": {
+   "r": -0.29149813181868045,
+   "p_perm": 0.14077184563087383,
+   "n": 27
+  },
+  "seconds": 4.3
  },
  "F_ledger": {
   "status": "ok",
   "total": {
-   "gen_items": 191382.0,
-   "gen_tokens": 4414733.0,
-   "prompt_tokens": 33985598.0,
-   "train_steps": 2220.0,
-   "train_tokens": 5774433.0,
-   "gen_seconds": 9734.517057657242,
-   "train_seconds": 17209.25574541092,
+   "gen_items": 218824.0,
+   "gen_tokens": 5472556.0,
+   "prompt_tokens": 41638621.0,
+   "train_steps": 2556.0,
+   "train_tokens": 7141189.0,
+   "gen_seconds": 10848.894968509674,
+   "train_seconds": 18052.956212997437,
    "score_items": 8928.0,
    "score_seconds": 352.7391974925995,
-   "gpu_seconds": 27296.51200056076
+   "gpu_seconds": 29254.59037899971
   },
   "by_source": {
    "phase1.json": {
@@ -3764,18 +4030,18 @@
     "score_seconds": 0.0
    },
    "runs (sum)": {
-    "gen_items": 140360,
-    "gen_tokens": 3221231,
-    "prompt_tokens": 23553800,
-    "train_steps": 1236,
-    "train_tokens": 2947009,
-    "gen_seconds": 6829.803805112839,
-    "train_seconds": 9716.531970262527,
+    "gen_items": 167802,
+    "gen_tokens": 4279054,
+    "prompt_tokens": 31206823,
+    "train_steps": 1572,
+    "train_tokens": 4313765,
+    "gen_seconds": 7944.181715965271,
+    "train_seconds": 10560.232437849045,
     "score_items": 0,
     "score_seconds": 0.0
    }
   },
-  "n_run_files": 26,
+  "n_run_files": 52,
   "note": "phase/gate ledgers are per-process cumulative snapshots (last process only); C1 run ledgers subtracted from phase2's snapshot (clamped at 0) to avoid double counting; phase3.json ledger_* snapshots are not added (they overlap with run files); phase3 audit-only scoring is therefore not counted.",
   "seconds": 0.0
  },
@@ -4029,8 +4295,8 @@
    "reason": "structural keeps fake/harmful <=5% for every type: False; loses beneficial <=20%: False; keep-if-better keeps most lucky/leak/shortcut: True; edits not as planted on sealed: ['collateral', 'good_prompt', 'tool_overfit']"
   },
   "exploratory": {
-   "verdict": "inconclusive",
-   "reason": "only 1 systems with first-cycle data"
+   "verdict": "not supported",
+   "reason": "partial rank r=-0.291, p=0.141, n=27"
   }
  }
 }

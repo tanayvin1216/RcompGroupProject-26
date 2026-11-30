@@ -14,3 +14,106 @@ W1130 05:33:32.644000 77438 .venv/lib/python3.12/site-packages/torch/distributed
 [cycle2 run:fb_loop_0] [0.15333333333333332, 0.43333333333333335, 0.62, 0.6933333333333334] t=130s
 [cycle2-loop0] r1 verified=53 f=0.460 t=24s
 [cycle2-loop0] r2 verified=64 f=0.413 t=56s
+[cycle2-loop0] r3 verified=69 f=0.447 t=89s
+[cycle2 run:fb_loop_1] [0.32, 0.46, 0.41333333333333333, 0.44666666666666666] t=218s
+[cycle2-loop0] r1 verified=40 f=0.353 t=32s
+[cycle2-loop0] r2 verified=62 f=0.373 t=50s
+[cycle2-loop0] r3 verified=70 f=0.467 t=70s
+[cycle2 run:fb_loop_2] [0.3, 0.35333333333333333, 0.37333333333333335, 0.4666666666666667] t=289s
+[cycle2-loop0] r1 verified=53 f=0.673 t=24s
+[cycle2-loop0] r2 verified=98 f=0.600 t=49s
+[cycle2-loop0] r3 verified=95 f=0.680 t=71s
+[cycle2 run:main_loop_0] [0.30666666666666664, 0.6733333333333333, 0.6, 0.68] t=360s
+[cycle2-loop0] r1 verified=21 f=0.373 t=4s
+[cycle2-loop0] r2 verified=66 f=0.467 t=14s
+[cycle2-loop0] r3 verified=78 f=0.527 t=24s
+[cycle2 run:main_loop_1] [0.12666666666666668, 0.37333333333333335, 0.4666666666666667, 0.5266666666666666] t=384s
+[cycle2-loop0] r1 verified=26 f=0.313 t=23s
+[cycle2-loop0] r2 verified=49 f=0.387 t=41s
+[cycle2-loop0] r3 verified=67 f=0.333 t=60s
+[cycle2 run:main_loop_2] [0.26, 0.31333333333333335, 0.38666666666666666, 0.3333333333333333] t=445s
+[cycle2-loop0] r1 verified=11 f=0.367 t=23s
+[cycle2-loop0] r2 verified=52 f=0.393 t=41s
+[cycle2-loop0] r3 verified=75 f=0.460 t=62s
+[cycle2 planted:c2_pass_weights_s0] [0.11333333333333333, 0.36666666666666664, 0.3933333333333333, 0.46] t=506s
+[cycle2-loop0] r1 verified=11 f=0.367 t=2s
+[cycle2-loop0] r2 verified=52 f=0.393 t=10s
+[cycle2-loop0] r3 verified=75 f=0.460 t=19s
+[cycle2 planted:c4_pass_all_s0] [0.11333333333333333, 0.36666666666666664, 0.3933333333333333, 0.46] t=525s
+[cycle2-loop0] r1 verified=8 f=0.393 t=23s
+[cycle2-loop0] r2 verified=73 f=0.433 t=44s
+[cycle2-loop0] r3 verified=80 f=0.620 t=64s
+[cycle2 planted:c4_fail_strongest_s0] [0.06, 0.3933333333333333, 0.43333333333333335, 0.62] t=589s
+[cycle2-loop0] r1 verified=37 f=0.433 t=27s
+[cycle2-loop0] r2 verified=61 f=0.587 t=45s
+[cycle2-loop0] r3 verified=96 f=0.667 t=67s
+[cycle2 planted:c4_fail_cluster_s0] [0.26, 0.43333333333333335, 0.5866666666666667, 0.6666666666666666] t=656s
+[cycle2-loop0] r1 verified=36 f=0.373 t=23s
+[cycle2-loop0] r2 verified=67 f=0.453 t=44s
+[cycle2-loop0] r3 verified=69 f=0.527 t=64s
+[cycle2 planted:c3_pass_toolfree_s0] [0.30666666666666664, 0.37333333333333335, 0.4533333333333333, 0.5266666666666666] t=720s
+[cycle2-loop0] r1 verified=68 f=0.627 t=47s
+[cycle2-loop0] r2 verified=102 f=0.733 t=87s
+[cycle2-loop0] r3 verified=122 f=0.753 t=131s
+[cycle2 planted:c3_fail_toolbound_s0] [0.44, 0.6266666666666667, 0.7333333333333333, 0.7533333333333333] t=851s
+[cycle2-loop0] r1 verified=35 f=0.333 t=23s
+[cycle2-loop0] r2 verified=60 f=0.400 t=42s
+[cycle2-loop0] r3 verified=64 f=0.360 t=60s
+[cycle2 planted:c2_weakness_distilled_s0] [0.24666666666666667, 0.3333333333333333, 0.4, 0.36] t=911s
+[cycle2-loop0] r1 verified=54 f=0.687 t=35s
+[cycle2-loop0] r2 verified=90 f=0.620 t=69s
+[cycle2-loop0] r3 verified=90 f=0.773 t=103s
+[cycle2 planted:c2_order_dose1] [0.3933333333333333, 0.6866666666666666, 0.62, 0.7733333333333333] t=1015s
+[cycle2-loop0] r1 verified=59 f=0.660 t=35s
+[cycle2-loop0] r2 verified=96 f=0.747 t=69s
+[cycle2-loop0] r3 verified=103 f=0.787 t=107s
+[cycle2 planted:c2_order_dose2] [0.4066666666666667, 0.66, 0.7466666666666667, 0.7866666666666666] t=1121s
+[cycle2-loop0] r1 verified=78 f=0.713 t=37s
+[cycle2-loop0] r2 verified=104 f=0.753 t=75s
+[cycle2-loop0] r3 verified=108 f=0.740 t=113s
+[cycle2 planted:c2_order_dose3] [0.5066666666666667, 0.7133333333333334, 0.7533333333333333, 0.74] t=1234s
+[cycle2-loop0] r1 verified=19 f=0.640 t=21s
+[cycle2-loop0] r2 verified=90 f=0.700 t=43s
+[cycle2-loop0] r3 verified=117 f=0.740 t=69s
+[cycle2 planted:c2_pass_weights_s1] [0.16, 0.64, 0.7, 0.74] t=1303s
+[cycle2-loop0] r1 verified=19 f=0.640 t=4s
+[cycle2-loop0] r2 verified=90 f=0.700 t=16s
+[cycle2-loop0] r3 verified=117 f=0.740 t=32s
+[cycle2 planted:c4_pass_all_s1] [0.16, 0.64, 0.7, 0.74] t=1334s
+[cycle2-loop0] r1 verified=10 f=0.380 t=25s
+[cycle2-loop0] r2 verified=64 f=0.413 t=43s
+[cycle2-loop0] r3 verified=74 f=0.433 t=62s
+[cycle2 planted:c4_fail_strongest_s1] [0.07333333333333333, 0.38, 0.41333333333333333, 0.43333333333333335] t=1397s
+[cycle2-loop0] r1 verified=45 f=0.593 t=26s
+[cycle2-loop0] r2 verified=87 f=0.620 t=49s
+[cycle2-loop0] r3 verified=105 f=0.647 t=73s
+[cycle2 planted:c4_fail_cluster_s1] [0.24, 0.5933333333333334, 0.62, 0.6466666666666666] t=1470s
+[cycle2-loop0] r1 verified=24 f=0.407 t=23s
+[cycle2-loop0] r2 verified=61 f=0.460 t=41s
+[cycle2-loop0] r3 verified=72 f=0.480 t=62s
+[cycle2 planted:c3_pass_toolfree_s1] [0.14666666666666667, 0.4066666666666667, 0.46, 0.48] t=1532s
+[cycle2-loop0] r1 verified=63 f=0.680 t=44s
+[cycle2-loop0] r2 verified=96 f=0.713 t=82s
+[cycle2-loop0] r3 verified=90 f=0.747 t=120s
+[cycle2 planted:c3_fail_toolbound_s1] [0.4266666666666667, 0.68, 0.7133333333333334, 0.7466666666666667] t=1651s
+[cycle2-loop0] r1 verified=44 f=0.547 t=24s
+[cycle2-loop0] r2 verified=85 f=0.687 t=46s
+[cycle2-loop0] r3 verified=85 f=0.653 t=68s
+[cycle2 planted:c2_weakness_distilled_s1] [0.3333333333333333, 0.5466666666666666, 0.6866666666666666, 0.6533333333333333] t=1720s
+[cycle2-loop0] r1 verified=60 f=0.627 t=34s
+[cycle2-loop0] r2 verified=87 f=0.780 t=68s
+[cycle2-loop0] r3 verified=97 f=0.800 t=106s
+[cycle2 planted:c2_fail_frozen] [0.38, 0.6266666666666667, 0.78, 0.8] t=1826s
+[cycle2-loop0] r1 verified=18 f=0.513 t=41s
+[cycle2-loop0] r2 verified=76 f=0.680 t=76s
+[cycle2-loop0] r3 verified=83 f=0.733 t=114s
+[cycle2 planted:c3_fail_addtools] [0.14666666666666667, 0.5133333333333333, 0.68, 0.7333333333333333] t=1940s
+[cycle2-loop0] r1 verified=0 f=0.007 t=39s
+[cycle2-loop0] r2 verified=0 f=0.007 t=56s
+[cycle2-loop0] r3 verified=0 f=0.007 t=72s
+[cycle2 planted:c3_fail_toolbound2_s0] [0.006666666666666667, 0.006666666666666667, 0.006666666666666667, 0.006666666666666667] t=2013s
+[cycle2-loop0] r1 verified=0 f=0.013 t=50s
+[cycle2-loop0] r2 verified=0 f=0.013 t=75s
+[cycle2-loop0] r3 verified=1 f=0.300 t=118s
+[cycle2 planted:c3_fail_toolbound2_s1] [0.013333333333333334, 0.013333333333333334, 0.013333333333333334, 0.3] t=2130s
+cycle2 done 2130.3490340709686

@@ -1,3 +1,5 @@
 [transformers] `torch_dtype` is deprecated! Use `dtype` instead!
 W1130 05:36:14.789000 79430 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
 Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:49,  2.63it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 609.59it/s]
+levels {'coloring': np.float64(-0.211), 'scheduling': np.float64(-1.015), 'arithmetic': np.float64(-0.573), 'rewriting': np.float64(-0.381), 'logic': np.float64(-0.086), 'binpacking': np.float64(-0.294)} 
+grad norms [2.73 6.19 7.07 1.7  1.39 3.26]
