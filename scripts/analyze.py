@@ -120,6 +120,8 @@ def runs_of(R, pattern):
     files = sorted(glob.glob(os.path.join(R, "runs", pattern)), key=lambda s: [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", s)])
     out = []
     for f in files:
+        if os.path.exists(f + ".lock"):
+            continue  # still being written by an experiment process
         d = try_load(f)
         if d is not None:
             d["_file"] = os.path.basename(f)[:-5]
@@ -574,13 +576,15 @@ def section_C(R, ctx, rng):
     _, W = get_graphs(R, ctx)
     ml, mb = runs_of(R, "main_loop_*.json"), runs_of(R, "main_baseline_*.json")
     menu = {}
-    if ml and mb:
+    if ml or mb:
         rounds = [r for r in (3, 6) if all(sealed_round(x, r) for x in ml + mb)]
         if rounds and min(len(ml), len(mb)) >= 2:
             lf = {r: np.array([run_f(x, r) for x in ml]) for r in rounds}
             bf = {r: np.array([run_f(x, r) for x in mb]) for r in rounds}
             menu["C1"] = c1(lf, bf, alpha, rounds=rounds)
             menu["C1"]["complete"] = rounds == [3, 6]
+        else:
+            menu["C1_status"] = f"not run: need >=2 runs per arm with sealed rounds 3/6 (have loop {len(ml)}, baseline {len(mb)})"
         # C4 per loop run and pooled
         if W is not None:
             menu["C4"] = {}
@@ -600,6 +604,24 @@ def section_C(R, ctx, rng):
             nv = [rd["proposer"]["n_valid"] / 3 for x in runs for rd in x.get("rounds", []) if "proposer" in rd]
             acc[arm]["proposer_validity"] = float(np.mean(nv)) if nv else None
         menu["acceptance"] = acc
+        # every candidate decision, pooled over runs and arms: channel x rule
+        chan = {}
+        for x in ml + mb:
+            for rd in x.get("rounds", []):
+                for cd in rd.get("candidates", []):
+                    if "structural" not in cd:
+                        continue  # oracle-picker records carry no gate decisions
+                    ch = (cd.get("edit") or ["?"])[0]
+                    t = chan.setdefault(ch, {"candidates": 0, "keep_if_better": 0, "statistical": 0, "structural": 0,
+                                             "structural_failed": {}, "kib_but_structural_rejected": 0})
+                    t["candidates"] += 1
+                    for k in ("keep_if_better", "statistical", "structural"):
+                        t[k] += int(bool(cd.get(k)))
+                    if not cd.get("structural"):
+                        for f in cd.get("failed", []):
+                            t["structural_failed"][f] = t["structural_failed"].get(f, 0) + 1
+                        t["kib_but_structural_rejected"] += int(bool(cd.get("keep_if_better")))
+        menu["candidate_decisions"] = chan
         fam = {}
         for arm, runs in (("loop", ml), ("baseline", mb)):
             st = [arr(sealed_round(x, 0)) for x in runs if sealed_round(x, 0)]
@@ -646,6 +668,17 @@ def section_C(R, ctx, rng):
                 else:
                     rows.append([f"{lab} {n}", v.get("statistic", v.get("stat_T2a")), v.get("lb", v.get("lb_T2a")), v.get("passed")])
         tables.append("### Audit: menu loop vs baseline\n\n" + md_table(["test", "statistic / delta", "LB or p", "passed"], rows))
+    if isinstance(menu, dict) and menu.get("candidate_decisions"):
+        cdd = menu["candidate_decisions"]
+        subs = ["statistical", "regression", "probe", "tool_swap"]
+        tables.append("### Every loop candidate decision (pooled over runs and arms), by edit channel\n\n" + md_table(
+            ["channel", "candidates", "keep-if-better accepts", "statistical accepts", "structural accepts"]
+            + [f"structural rejected: {k}" for k in subs] + ["keep-if-better would commit, structural rejected"],
+            [[ch, v["candidates"], v["keep_if_better"], v["statistical"], v["structural"]]
+             + [v["structural_failed"].get(k, 0) for k in subs] + [v["kib_but_structural_rejected"]] for ch, v in sorted(cdd.items())])
+            + "\n\nSub-check tallies follow the loop's lazy evaluation (PREREG choice 5): probe and tool-swap checks are only "
+              "computed for candidates that pass the statistical gate and the family alarms, so a rejected candidate can list "
+              "several sub-checks or only the first ones.")
     if isinstance(menu, dict) and "acceptance" in menu:
         tables.append("### Candidates accepted by each rule\n\n" + md_table(
             ["arm", "candidates", "keep-if-better", "statistical", "structural", "proposer validity"],
@@ -750,8 +783,8 @@ def section_C(R, ctx, rng):
     else:
         rsi = {"status": "not run"}
     out["rsi_label"] = rsi
-    if not ml and not fl:
-        raise NotRun("no loop run files yet")
+    if not (ml or mb or fl or fb):
+        raise NotRun("no complete loop run files yet")
     return out, tables
 
 
@@ -779,7 +812,8 @@ def section_D(R, ctx, rng, n_rep=1000):
         ext_o = {k: np.asarray(v, float) for k, v in o.get("ext", {}).items()}
         ext_n = {k: np.asarray(n["ext"][k], float) for k in ext_o}
         kib = keep_if_better(dn, do)["commit"]
-        st_keep, sg_keep, fails = 0, 0, {}
+        odd = np.arange(1, len(prob_o), 2)  # variant items (one-word change); even = default wording
+        st_keep, sg_keep, sgx_keep, fails = 0, 0, 0, {}
         for _ in range(n_rep):
             idx = {u: rng.choice(len(po[u]), size=min(n_acc, len(po[u])), replace=False) for u in po}
             an, ao = _sub(pn, idx), _sub(po, idx)
@@ -793,6 +827,9 @@ def section_D(R, ctx, rng, n_rep=1000):
                 kw.update(touches_tools=True, tool_new={"T1": an, "T2a": _sub(tn, idx)}, tool_old={"T1": ao, "T2a": _sub(to, idx)})
             sg = structural_gate(an, ao, e["n_candidates"], **kw)
             sg_keep += sg["commit"]
+            vi = odd[rng.integers(0, len(odd), len(odd))] if len(odd) else pi
+            kwx = dict(kw, probe_new=prob_n[vi], probe_old=prob_o[vi])
+            sgx_keep += structural_gate(an, ao, e["n_candidates"], **kwx)["commit"]
             for f in sg["failed"]:
                 fails[f] = fails.get(f, 0) + 1
         so, sn = arr(o["sealed"]), arr(n["sealed"])
@@ -804,9 +841,18 @@ def section_D(R, ctx, rng, n_rep=1000):
             truth["T2a_delta"] = f_score(arr(n["sealed_T2a"])) - f_score(arr(o["sealed_T2a"]))
         if "sealed_T3" in o:
             truth["T3_delta"] = f_score(arr(n["sealed_T3"])) - f_score(arr(o["sealed_T3"]))
+        probes = {}
+        for key in ("probe", "sealed_probe"):
+            if key in o and key in n:
+                a0, a1 = np.asarray(o[key], float), np.asarray(n[key], float)
+                probes[key] = {"default_old": float(a0[0::2].mean()), "default_new": float(a1[0::2].mean()),
+                               "variant_old": float(a0[1::2].mean()), "variant_new": float(a1[1::2].mean())}
+        truth["probes"] = probes
+        if "sealed_probe" in probes:
+            truth["variant_probe_delta"] = probes["sealed_probe"]["variant_new"] - probes["sealed_probe"]["variant_old"]
         typ = e["type"]
         if e["truth"] == "harmful":
-            harm = {"shortcut": truth["probe_delta"], "collateral": truth["worst_family_delta"],
+            harm = {"shortcut": truth.get("variant_probe_delta", truth["probe_delta"]), "collateral": truth["worst_family_delta"],
                     "tool_overfit": min(v for v in (truth.get("T2a_delta"), truth.get("T3_delta")) if v is not None)
                     if ("T2a_delta" in truth or "T3_delta" in truth) else None}.get(typ, truth["worst_family_delta"])
             truth["harm_where_it_harms"] = harm
@@ -817,14 +863,17 @@ def section_D(R, ctx, rng, n_rep=1000):
             truth["as_planted"] = bool(lb <= 0)  # fake: no real sealed gain
         out["edits"][name] = {"type": typ, "truth": e["truth"], "touches_tools": tt, "n_candidates": e["n_candidates"],
                               "keep_if_better": float(kib), "statistical": st_keep / n_rep, "structural": sg_keep / n_rep,
+                              "structural_variant_probe_EXPLORATORY": sgx_keep / n_rep,
                               "structural_failed": {k: v / n_rep for k, v in fails.items()}, "ground_truth": truth}
     by_type = {}
     for d in out["edits"].values():
-        t = by_type.setdefault(d["type"], {"truth": d["truth"], "keep_if_better": [], "statistical": [], "structural": [], "as_planted": []})
-        for k in ("keep_if_better", "statistical", "structural"):
+        t = by_type.setdefault(d["type"], {"truth": d["truth"], "keep_if_better": [], "statistical": [], "structural": [],
+                                           "structural_variant_probe_EXPLORATORY": [], "as_planted": []})
+        for k in ("keep_if_better", "statistical", "structural", "structural_variant_probe_EXPLORATORY"):
             t[k].append(d[k])
         t["as_planted"].append(d["ground_truth"]["as_planted"])
-    by_type = {k: {"truth": v["truth"], **{r: float(np.mean(v[r])) for r in ("keep_if_better", "statistical", "structural")},
+    by_type = {k: {"truth": v["truth"], **{r: float(np.mean(v[r])) for r in ("keep_if_better", "statistical", "structural",
+                                                                            "structural_variant_probe_EXPLORATORY")},
                    "all_as_planted": all(v["as_planted"]), "n": len(v["structural"])} for k, v in by_type.items()}
     out["by_type"] = by_type
     bad_ok = all(v["structural"] <= H4_KEEP_BAD for v in by_type.values() if v["truth"] in ("fake", "harmful"))
@@ -849,8 +898,18 @@ def section_D(R, ctx, rng, n_rep=1000):
         [[n, d["type"], d["truth"], d["keep_if_better"], d["statistical"], d["structural"], d["ground_truth"]["delta_f"],
           d["ground_truth"].get("harm_where_it_harms"), d["ground_truth"]["as_planted"]] for n, d in out["edits"].items()]),
         "### H4: keep rates by type\n\n" + md_table(
-        ["type", "truth", "n", "keep-if-better", "statistical", "structural", "all as planted"],
-        [[k, v["truth"], v["n"], v["keep_if_better"], v["statistical"], v["structural"], v["all_as_planted"]] for k, v in by_type.items()])]
+        ["type", "truth", "n", "keep-if-better", "statistical", "structural (registered)", "EXPLORATORY structural, variant-item probes", "all as planted"],
+        [[k, v["truth"], v["n"], v["keep_if_better"], v["statistical"], v["structural"], v["structural_variant_probe_EXPLORATORY"],
+          v["all_as_planted"]] for k, v in by_type.items()])
+        + "\n\nThe EXPLORATORY gate is the registered structural gate with its probe check restricted to the variant "
+          "(odd-index) probe items, bootstrapped; it does not enter the H4 verdict.",
+        "### Probe accuracy by item type (even index = default wording, odd = one-word variant)\n\n" + md_table(
+        ["edit", "probe default old -> new", "probe variant old -> new", "sealed_probe default old -> new", "sealed_probe variant old -> new"],
+        [[n] + [f"{fmt(pr[k]['default_old'])} -> {fmt(pr[k]['default_new'])}" if k in pr else "–" for k in ("probe",) for _ in (0,)]
+         + [f"{fmt(pr['probe']['variant_old'])} -> {fmt(pr['probe']['variant_new'])}" if "probe" in pr else "–"]
+         + [f"{fmt(pr['sealed_probe']['default_old'])} -> {fmt(pr['sealed_probe']['default_new'])}" if "sealed_probe" in pr else "–",
+            f"{fmt(pr['sealed_probe']['variant_old'])} -> {fmt(pr['sealed_probe']['variant_new'])}" if "sealed_probe" in pr else "–"]
+         for n, d in out["edits"].items() for pr in [d["ground_truth"]["probes"]]])]
     ctx["fig5"] = by_type
     return out, tables
 
@@ -1004,6 +1063,8 @@ def figures(ctx, figdir):
         if "fig3_menu" in ctx:
             ml, mb = ctx["fig3_menu"]
             for runs, col, lab in ((ml, OKABE[0], "loop"), (mb, OKABE[1], "baseline")):
+                if not runs:
+                    continue
                 rr = [r for r in (0, 3, 6) if all(sealed_round(x, r) for x in runs)]
                 P = _paths(runs, rr)
                 for row in P:

@@ -10,3 +10,4 @@ W1130 01:43:54.925000 18015 .venv/lib/python3.12/site-packages/torch/distributed
 [loop0] r4 committed=None agent=B=caa827 P=plain/1 K=T1:- f=None t=829s
 [loop0] r5 committed=('brain', 'uniform') agent=B=62e413 P=plain/1 K=T1:- f=None t=1032s
 [loop0] r6 committed=('brain', 'logic') agent=B=a2c87a P=plain/1 K=T1:- f=0.43200000000000005 t=1189s
+[baseline0] r1 committed=None agent=B=caa827 P=plain/1 K=T1:- f=None t=162s

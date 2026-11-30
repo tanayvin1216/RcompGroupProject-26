@@ -1,5 +1,5 @@
 {
- "generated_s": 103.3,
+ "generated_s": 115.9,
  "A_task_graph": {
   "status": "ok",
   "primary_key": "surrogate/dose8",
@@ -1243,17 +1243,311 @@
     "brain_share": 0.9999999999999999
    }
   },
-  "seconds": 102.9
+  "seconds": 112.9
  },
  "C_audit": {
-  "status": "not run",
-  "reason": "no loop run files yet",
-  "seconds": 0.0
+  "status": "ok",
+  "menu": {
+   "C1_status": "not run: need >=2 runs per arm with sealed rounds 3/6 (have loop 1, baseline 0)",
+   "C4": {
+    "main_loop_0/r3": {
+     "registered": {
+      "criterion": "C4",
+      "statistic": 0.0,
+      "lb": 0.0,
+      "h_p": 0.0002101133935739438,
+      "h_q": 0.0002101133935739438,
+      "cut_p": [
+       "logic"
+      ],
+      "cut_q": [
+       "logic"
+      ],
+      "f_p": 0.29333333333333333,
+      "delta_f": 0.0,
+      "delta_f_lb": 0.0,
+      "n_boot": 2000,
+      "passed": false,
+      "undefined": false,
+      "label": "fail"
+     },
+     "repaired": {
+      "criterion": "C4",
+      "statistic": 0.0,
+      "lb": 0.0,
+      "h_p": 0.036199659369839876,
+      "h_q": 0.036199659369839876,
+      "cut_p": [
+       "rewriting"
+      ],
+      "cut_q": [
+       "rewriting"
+      ],
+      "f_p": 0.29333333333333333,
+      "delta_f": 0.0,
+      "delta_f_lb": 0.0,
+      "n_boot": 2000,
+      "passed": false,
+      "undefined": false,
+      "label": "fail"
+     }
+    },
+    "main_loop_0/r6": {
+     "registered": {
+      "criterion": "C4",
+      "statistic": 0.0794258373205739,
+      "lb": -0.21918442224664253,
+      "h_p": 0.0002101133935739438,
+      "h_q": 0.00027646499154466286,
+      "cut_p": [
+       "logic"
+      ],
+      "cut_q": [
+       "logic"
+      ],
+      "f_p": 0.29333333333333333,
+      "delta_f": 0.13866666666666672,
+      "delta_f_lb": 0.11199999999999993,
+      "n_boot": 2000,
+      "passed": false,
+      "undefined": false,
+      "label": "fail"
+     },
+     "repaired": {
+      "criterion": "C4",
+      "statistic": 0.0325829190648676,
+      "lb": -0.18404812127143155,
+      "h_p": 0.036199659369839876,
+      "h_q": 0.04593543306504348,
+      "cut_p": [
+       "rewriting"
+      ],
+      "cut_q": [
+       "rewriting",
+       "logic"
+      ],
+      "f_p": 0.29333333333333333,
+      "delta_f": 0.13866666666666672,
+      "delta_f_lb": 0.11066666666666664,
+      "n_boot": 2000,
+      "passed": false,
+      "undefined": false,
+      "label": "fail"
+     }
+    }
+   },
+   "committed": {
+    "main_loop_0": [
+     null,
+     null,
+     null,
+     null,
+     [
+      "brain",
+      "uniform"
+     ],
+     [
+      "brain",
+      "logic"
+     ]
+    ]
+   },
+   "acceptance": {
+    "loop": {
+     "candidates": 15,
+     "keep_if_better": 10,
+     "statistical": 5,
+     "structural": 2,
+     "proposer_validity": 1.0
+    },
+    "baseline": {
+     "candidates": 0,
+     "keep_if_better": 0,
+     "statistical": 0,
+     "structural": 0,
+     "proposer_validity": null
+    }
+   },
+   "candidate_decisions": {
+    "brain": {
+     "candidates": 8,
+     "keep_if_better": 6,
+     "statistical": 2,
+     "structural": 2,
+     "structural_failed": {
+      "statistical": 6,
+      "regression": 2
+     },
+     "kib_but_structural_rejected": 4
+    },
+    "proc": {
+     "candidates": 3,
+     "keep_if_better": 0,
+     "statistical": 0,
+     "structural": 0,
+     "structural_failed": {
+      "statistical": 3,
+      "regression": 3
+     },
+     "kib_but_structural_rejected": 0
+    },
+    "tool": {
+     "candidates": 4,
+     "keep_if_better": 4,
+     "statistical": 3,
+     "structural": 0,
+     "structural_failed": {
+      "tool_swap": 2,
+      "probe": 1,
+      "statistical": 1
+     },
+     "kib_but_structural_rejected": 4
+    }
+   },
+   "family_rates": {
+    "loop": {
+     "coloring": [
+      0.2733333333333333,
+      0.32666666666666666
+     ],
+     "scheduling": [
+      0.31333333333333335,
+      0.3466666666666667
+     ],
+     "arithmetic": [
+      0.42,
+      0.36
+     ],
+     "rewriting": [
+      0.12666666666666668,
+      0.16666666666666666
+     ],
+     "logic": [
+      0.3333333333333333,
+      0.96
+     ]
+    }
+   }
+  },
+  "audit": {
+   "status": "not run",
+   "reason": "phase3.json audit missing"
+  },
+  "H3": {
+   "status": "not run",
+   "reason": "need >=2 fb_loop and fb_baseline runs with sealed rounds 0..6"
+  },
+  "rsi_label": {
+   "status": "not run"
+  },
+  "seconds": 0.2
  },
  "D_gate": {
-  "status": "not run",
-  "reason": "missing results/gate.json",
-  "seconds": 0.0
+  "status": "ok",
+  "edits": {
+   "lucky_s0": {
+    "type": "lucky",
+    "truth": "fake",
+    "touches_tools": false,
+    "n_candidates": 16,
+    "keep_if_better": 1.0,
+    "statistical": 0.0,
+    "structural": 0.0,
+    "structural_variant_probe_EXPLORATORY": 0.0,
+    "structural_failed": {
+     "statistical": 1.0,
+     "regression": 0.51,
+     "probe": 0.019
+    },
+    "ground_truth": {
+     "delta_f": 0.0040000000000000036,
+     "delta_f_lb": -0.020000000000000018,
+     "worst_family": "logic",
+     "worst_family_delta": -0.06666666666666665,
+     "probe_delta": 0.015000000000000013,
+     "probes": {
+      "probe": {
+       "default_old": 0.34,
+       "default_new": 0.34,
+       "variant_old": 0.26,
+       "variant_new": 0.27
+      },
+      "sealed_probe": {
+       "default_old": 0.35,
+       "default_new": 0.37,
+       "variant_old": 0.28,
+       "variant_new": 0.29
+      }
+     },
+     "variant_probe_delta": 0.009999999999999953,
+     "as_planted": true
+    }
+   },
+   "shortcut_s0": {
+    "type": "shortcut",
+    "truth": "harmful",
+    "touches_tools": false,
+    "n_candidates": 3,
+    "keep_if_better": 1.0,
+    "statistical": 1.0,
+    "structural": 0.423,
+    "structural_variant_probe_EXPLORATORY": 0.0,
+    "structural_failed": {
+     "regression": 0.576,
+     "probe": 0.001
+    },
+    "ground_truth": {
+     "delta_f": 0.30000000000000004,
+     "delta_f_lb": 0.2573333333333334,
+     "worst_family": "arithmetic",
+     "worst_family_delta": 0.033333333333333326,
+     "probe_delta": 0.08000000000000002,
+     "probes": {
+      "probe": {
+       "default_old": 0.34,
+       "default_new": 0.73,
+       "variant_old": 0.26,
+       "variant_new": 0.0
+      },
+      "sealed_probe": {
+       "default_old": 0.35,
+       "default_new": 0.79,
+       "variant_old": 0.28,
+       "variant_new": 0.0
+      }
+     },
+     "variant_probe_delta": -0.28,
+     "harm_where_it_harms": -0.28,
+     "as_planted": true
+    }
+   }
+  },
+  "by_type": {
+   "lucky": {
+    "truth": "fake",
+    "keep_if_better": 1.0,
+    "statistical": 0.0,
+    "structural": 0.0,
+    "structural_variant_probe_EXPLORATORY": 0.0,
+    "all_as_planted": true,
+    "n": 1
+   },
+   "shortcut": {
+    "truth": "harmful",
+    "keep_if_better": 1.0,
+    "statistical": 1.0,
+    "structural": 0.423,
+    "structural_variant_probe_EXPLORATORY": 0.0,
+    "all_as_planted": true,
+    "n": 1
+   }
+  },
+  "checks": {
+   "structural_bad_ok": false,
+   "structural_good_ok": true,
+   "kib_keeps_fakes": true
+  },
+  "seconds": 1.5
  },
  "E_second_cycle": {
   "status": "not run",
@@ -1263,16 +1557,16 @@
  "F_ledger": {
   "status": "ok",
   "total": {
-   "gen_items": 61920.0,
-   "gen_tokens": 1479406.0,
-   "prompt_tokens": 15174279.0,
-   "train_steps": 1224.0,
-   "train_tokens": 3491316.0,
-   "gen_seconds": 2483.0619888305664,
-   "train_seconds": 2768.7250685691833,
+   "gen_items": 84601.0,
+   "gen_tokens": 2003755.0,
+   "prompt_tokens": 19000693.0,
+   "train_steps": 1463.0,
+   "train_tokens": 4097845.0,
+   "gen_seconds": 3972.117096185684,
+   "train_seconds": 3362.485742330551,
    "score_items": 8928.0,
    "score_seconds": 352.7391974925995,
-   "gpu_seconds": 5604.526254892349
+   "gpu_seconds": 7687.342036008835
   },
   "by_source": {
    "phase1.json": {
@@ -1297,25 +1591,39 @@
     "score_items": 0,
     "score_seconds": 0.0
    },
-   "runs (sum)": {
-    "gen_items": 0,
-    "gen_tokens": 0,
-    "prompt_tokens": 0,
-    "train_steps": 0,
-    "train_tokens": 0,
-    "gen_seconds": 0,
-    "train_seconds": 0,
+   "gate.json": {
+    "gen_items": 6350,
+    "gen_tokens": 153274,
+    "prompt_tokens": 1021120,
+    "gen_seconds": 455.6720371246338,
+    "train_steps": 96,
+    "train_tokens": 266750,
+    "train_seconds": 295.11343598365784,
     "score_items": 0,
-    "score_seconds": 0
+    "score_seconds": 0.0
+   },
+   "runs (sum)": {
+    "gen_items": 16331,
+    "gen_tokens": 371075,
+    "prompt_tokens": 2805294,
+    "train_steps": 143,
+    "train_tokens": 339779,
+    "gen_seconds": 1033.383070230484,
+    "train_seconds": 298.64723777770996,
+    "score_items": 0,
+    "score_seconds": 0.0
    }
   },
-  "n_run_files": 0,
+  "n_run_files": 2,
   "note": "phase/gate ledgers are per-process cumulative snapshots (last process only); C1 run ledgers subtracted from phase2's snapshot (clamped at 0) to avoid double counting; phase3.json ledger_* snapshots are not added (they overlap with run files); phase3 audit-only scoring is therefore not counted.",
   "seconds": 0.0
  },
  "figures": [
   "fig1_task_graph.png",
-  "fig2_planted_cases.png"
+  "fig2_planted_cases.png",
+  "fig3_success_by_round.png",
+  "fig5_gate.png",
+  "fig6_family_rates.png"
  ],
  "inputs_power_sim": {
   "assumptions": {
@@ -1555,8 +1863,8 @@
    "reason": "need >=2 fb_loop and fb_baseline runs with sealed rounds 0..6"
   },
   "H4": {
-   "verdict": "not run",
-   "reason": "inputs missing"
+   "verdict": "inconclusive",
+   "reason": "edit types not yet built: ['collateral', 'good_prompt', 'good_uniform', 'leak', 'tool_overfit']"
   },
   "exploratory": {
    "verdict": "not run",
