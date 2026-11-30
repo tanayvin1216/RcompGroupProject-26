@@ -11,7 +11,7 @@ systems = {"start": None}
 ph2 = json.load(open("results/phase2.json"))
 for name, c in ph2["cases"].items():
     systems["planted:" + name] = c["q"]
-for p in sorted(glob.glob("results/runs/*.json")):
+for p in sorted(glob.glob("results/runs/main_loop_*.json") + glob.glob("results/runs/fb_loop_*.json")):   # loop arms only, to fit the night
     systems["run:" + os.path.basename(p)[:-5]] = json.load(open(p))["final"]
 out, t0 = {}, time.time()
 for name, final in systems.items():

@@ -7,3 +7,4 @@ results/**/adapters/
 *.safetensors
 *.pt
 .claude/
+*.lock

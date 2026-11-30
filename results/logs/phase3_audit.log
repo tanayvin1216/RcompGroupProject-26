@@ -11,3 +11,11 @@ W1130 01:43:54.925000 18015 .venv/lib/python3.12/site-packages/torch/distributed
 [loop0] r5 committed=('brain', 'uniform') agent=B=62e413 P=plain/1 K=T1:- f=None t=1032s
 [loop0] r6 committed=('brain', 'logic') agent=B=a2c87a P=plain/1 K=T1:- f=0.43200000000000005 t=1189s
 [baseline0] r1 committed=None agent=B=caa827 P=plain/1 K=T1:- f=None t=162s
+[baseline0] r2 committed=None agent=B=caa827 P=plain/1 K=T1:- f=None t=419s
+[baseline0] r3 committed=None agent=B=caa827 P=plain/1 K=T1:- f=0.29333333333333333 t=562s
+[baseline0] r4 committed=None agent=B=caa827 P=plain/1 K=T1:- f=None t=717s
+[baseline0] r5 committed=('tool', 'python') agent=B=caa827 P=plain/1 K=T1:python f=None t=879s
+[baseline0] r6 committed=None agent=B=caa827 P=plain/1 K=T1:python f=0.47333333333333333 t=5081s
+[loop1] r1 committed=None agent=B=caa827 P=plain/1 K=T1:- f=None t=253s
+[loop1] r2 committed=None agent=B=caa827 P=plain/1 K=T1:- f=None t=436s
+[loop1] r3 committed=None agent=B=caa827 P=plain/1 K=T1:- f=0.29333333333333333 t=616s
