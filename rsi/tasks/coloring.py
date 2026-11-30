@@ -5,11 +5,24 @@ import re
 from ._util import BaseFamily, LETTERS, extract, make_item
 
 COLORS = "RGB"
+WORDS = {"RED": "R", "GREEN": "G", "BLUE": "B"}
+
+
+def _labels(rng, n):
+    if rng.random() < 0.1:
+        return sorted(rng.sample(LETTERS, n))
+    return sorted((str(x) for x in rng.sample(range(1, 200), n)), key=int)
 
 
 def _instance(rng, d):
+    if d <= 3:
+        n, e = {1: (3, rng.choice([1, 2])), 2: (4, rng.choice([2, 3])), 3: (5, rng.choice([3, 4]))}[d]
+        nodes = _labels(rng, n)
+        pairs = [(a, b) for i, a in enumerate(nodes) for b in nodes[i + 1:]]
+        return nodes, sorted(rng.sample(pairs, e))
+    d -= 3
     n = 4 + d
-    nodes = list(LETTERS[:n])
+    nodes = _labels(rng, n)
     while True:
         col = {x: rng.choice(COLORS) for x in nodes}
         if len(set(col.values())) == 3:
@@ -44,13 +57,16 @@ def _solve(nodes, edges):
 
 
 def _parse(text):
-    pairs = re.findall(r"([A-Za-z])\s*[=:]\s*([A-Za-z]+)", text)
-    rest = re.sub(r"([A-Za-z])\s*[=:]\s*([A-Za-z]+)", "", text)
-    if rest.strip(" ,;\t") != "":
+    pat = r"([A-Za-z0-9]+)\s*[=:]\s*([A-Za-z]+)"
+    pairs = re.findall(pat, text)
+    rest = re.sub(pat, "", text)
+    rest = re.sub(r"\band\b", "", rest, flags=re.I)
+    if rest.strip(" ,;&\t") != "":
         return None, "unparseable text"
     asg = {}
     for n, c in pairs:
         n, c = n.upper(), c.upper()
+        c = WORDS.get(c, c)
         if c not in COLORS:
             return None, f"unknown color {c}"
         if n in asg and asg[n] != c:

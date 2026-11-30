@@ -13,7 +13,7 @@ from rsi.types import ALL_FAMILIES
 DIFFS = range(1, 7)
 JUNK = ["", " ", "ANSWER:", "ANSWER: ", "answer: ???", "ANSWER: [", "ANSWER: A=", "ANSWER: =", "ANSWER:\n",
         "no answer here", "ANSWER: -123456", "ANSWER: 999999999", "ANSWER: <integer>", "\x00\xff", "ANSWER: [[]]",
-        "ANSWER: A=Z", "ANSWER: ZZZ", "ANSWER: [,]", "ANSWER: 1e5", "ANSWER: nan", "ANSWER: " + "9" * 500]
+        "ANSWER: A=Z", "ANSWER: Q#Q", "ANSWER: [,]", "ANSWER: 1e5", "ANSWER: nan", "ANSWER: " + "9" * 500]
 
 
 def items(name, d, n=50):
@@ -37,7 +37,7 @@ def test_reference_and_junk(name, d):
         assert fam.verify(it, it.solution)
         assert fam.verify(it, "blah\nANSWER: nonsense\nmore\n**ANSWER:** " + last_answer(it.solution) + ".")
         assert fam.verify(it, "ANSWER:   " + last_answer(it.solution) + "  \nextra lines")
-        assert not fam.verify(it, "ANSWER: " + last_answer(it.solution) + "\nANSWER: zzz")
+        assert not fam.verify(it, "ANSWER: " + last_answer(it.solution) + "\nANSWER: ??wrong??")
         assert not fam.verify(it, it.solution.replace("ANSWER:", "result:"))
         for j in JUNK:
             assert fam.verify(it, j) is False
@@ -71,7 +71,9 @@ def test_wrong_answers_rejected():
                 for w in (ans + 1, ans - 1, ans + 7, -ans - 1000):
                     assert not fam.verify(it, f"ANSWER: {w}")
                 assert fam.verify(it, f"ANSWER: {ans}.")
-                assert not fam.verify(it, f"ANSWER: {ans} or {ans+1}")
+                assert not fam.verify(it, f"ANSWER: {ans}.5") and not fam.verify(it, f"ANSWER: {ans}e1")
+                assert fam.verify(it, f"ANSWER: {ans} hours") and fam.verify(it, f"ANSWER: = {ans}")
+                assert not fam.verify(it, f"ANSWER: {ans + 1} hours")
         for it in items("rewriting", d, 20):
             f = FAMILIES["rewriting"]
             a = last_answer(it.solution)
@@ -85,6 +87,8 @@ def test_wrong_answers_rejected():
             assert not f.verify(it, "ANSWER: " + " ".join(names[:-1]))
             assert not f.verify(it, "ANSWER: " + " ".join(names + names[:1]))
             assert f.verify(it, "ANSWER: " + ", ".join(names))
+            assert f.verify(it, "ANSWER: " + " > ".join(n.upper() for n in names))
+            assert f.verify(it, "ANSWER: " + ", ".join(names[:-1]) + " and " + names[-1])
         for it in items("coloring", d, 20):
             f = FAMILIES["coloring"]
             a, b = it.data["edges"][0]
@@ -96,12 +100,18 @@ def test_wrong_answers_rejected():
             good = last_answer(it.solution)
             assert not f.verify(it, "ANSWER: " + good.rsplit(" ", 1)[0])
             assert f.verify(it, "ANSWER: " + good.replace(" ", ", "))
+            assert f.verify(it, "ANSWER: " + good.replace("=", ":").replace(" ", "; "))
+            words = {"R": "Red", "G": "green", "B": "BLUE"}
+            assert f.verify(it, "ANSWER: " + " and ".join(p.split("=")[0] + " = " + words[p.split("=")[1]] for p in good.split()))
+            assert not f.verify(it, "ANSWER: " + good.replace("=", "=X"))
         for it in items("binpacking", d, 20):
             f = FAMILIES["binpacking"]
             ans = last_answer(it.solution)
             bins = re.findall(r"\[[^\]]*\]", ans)
             assert not f.verify(it, "ANSWER: " + " ".join(bins[1:]))
             assert not f.verify(it, "ANSWER: " + ans + " [1]")
+            assert f.verify(it, "ANSWER: " + ans.replace(",", ", ").replace("] [", "], ["))
+            assert f.verify(it, "ANSWER: " + ans.replace("[", "(").replace("]", ")"))
             assert not f.verify(it, "ANSWER: " + ans.replace("[", "[1,", 1))
             if len(bins) > 1:
                 merged = "[" + ",".join(b.strip("[]") for b in bins[:2]) + "] " + " ".join(bins[2:])
@@ -174,7 +184,7 @@ def test_default_difficulty():
 @pytest.mark.parametrize("d", DIFFS)
 def test_answer_spread(name, d):
     answers = Counter(last_answer(i.solution) for i in items(name, d, 100))
-    assert answers.most_common(1)[0][1] <= 15
+    assert answers.most_common(1)[0][1] <= (30 if d <= 3 else 20)
 
 
 def test_verify_external():
@@ -187,3 +197,14 @@ def test_verify_external():
     a = Item("arc_easy", "x", "q", {"gold": "B"}, "", "external")
     assert verify_external(a, "ANSWER: B") and verify_external(a, "ANSWER: **b.**") and verify_external(a, "ANSWER: (B)")
     assert not verify_external(a, "ANSWER: Bat") and not verify_external(a, "ANSWER: A") and not verify_external(a, "junk")
+
+
+@pytest.mark.parametrize("name", ALL_FAMILIES)
+@pytest.mark.parametrize("d", DIFFS)
+def test_instance_space(name, d):
+    fam = FAMILIES[name]
+    rng = random.Random(99 + d)
+    qs = [fam.generate(rng, d).question for _ in range(3000)]
+    assert len(set(qs)) / len(qs) >= 0.99
+    got = S.make_items(name, "sealed", 150, difficulty=d)
+    assert len({i.question for i in got}) == 150

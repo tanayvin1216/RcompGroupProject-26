@@ -2,10 +2,29 @@ from __future__ import annotations
 
 import re
 
-from ._util import BaseFamily, extract, make_item
+from ._util import BaseFamily, extract, make_item, parse_int
+
+
+VERBS = ["Pack", "Fit", "Place", "Put"]
 
 
 def _instance(rng, d):
+    if d <= 3:
+        k, n = {1: (2, rng.choice([3, 4])), 2: (2, rng.choice([4, 5])),
+                3: (rng.choice([2, 3]), rng.choice([5, 6]))}[d]
+        cap = rng.randint(10, 60)
+        lo, hi = {1: (0.55, 0.75), 2: (0.65, 0.85), 3: (0.75, 0.95)}[d]
+        counts = [1] * k
+        for _ in range(n - k):
+            counts[rng.randrange(k)] += 1
+        items = []
+        for m in counts:
+            fill = max(m, int(cap * rng.uniform(lo, hi)))
+            cuts = sorted(rng.sample(range(1, fill), m - 1))
+            items += [y - x for x, y in zip([0] + cuts, cuts + [fill])]
+        rng.shuffle(items)
+        return cap, k, items
+    d -= 3
     k = 2 + (d + 1) // 2
     cap = rng.randint(9, 12) + d // 2
     items = []
@@ -50,15 +69,16 @@ def _fmt(bins):
 
 
 def _problem(data, ans):
-    inner = re.findall(r"\[([^\[\]]*)\]", ans)
-    rest = re.sub(r"\[[^\[\]]*\]", "", ans)
+    pat = r"[\[(]([^\[\]()]*)[\])]"
+    inner = re.findall(pat, ans)
+    rest = re.sub(r"\band\b", "", re.sub(pat, "", ans), flags=re.I)
     if not inner or rest.strip(" ,;\t") != "":
         return "unparseable"
     bins = []
     for s in inner:
-        if not re.fullmatch(r"\s*\d+(\s*,\s*\d+)*\s*", s):
+        if not re.fullmatch(r"\s*\d+(\s*[,\s]\s*\d+)*\s*", s):
             return "bad bin contents"
-        bins.append([int(x) for x in s.split(",")])
+        bins.append([int(x) for x in re.findall(r"\d+", s)])
     if len(bins) > data["k"]:
         return f"uses {len(bins)} bins, max {data['k']}"
     for b in bins:
@@ -76,7 +96,7 @@ class BinPacking(BaseFamily):
     def generate(self, rng, difficulty):
         cap, k, items = _instance(rng, difficulty)
         bins = _solve(items, cap, k)
-        body = (f"Pack items of sizes {' '.join(map(str, items))} into at most {k} bins of capacity {cap}. "
+        body = (f"{rng.choice(VERBS)} items of sizes {' '.join(map(str, items))} into at most {k} bins of capacity {cap}. "
                 f"Every item goes in exactly one bin.")
         data = {"kind": "pack", "cap": cap, "k": k, "items": items}
         return make_item(self.name, body, "the bins as bracketed lists, e.g. [4,3] [5,2] [6]", data,
@@ -85,10 +105,7 @@ class BinPacking(BaseFamily):
 
     def _problem(self, data, ans):
         if data["kind"] == "sumpair":
-            try:
-                return None if int(ans.strip()) == data["answer"] else "wrong"
-            except ValueError:
-                return "not an integer"
+            return None if parse_int(ans) == data["answer"] else "wrong"
         return _problem(data, ans)
 
     def _verify(self, data, ans):

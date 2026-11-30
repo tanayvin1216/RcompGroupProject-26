@@ -1,0 +1,61 @@
+# Pre-registered fallback scale (proposal section 7): 0.5B model, three runs per arm, half-size sets.
+model: Qwen/Qwen2.5-0.5B-Instruct
+lora_r: 8
+lora_alpha: 16
+gen_batch: 96
+train_batch: 16
+base_seed: 0
+
+# Difficulty per family, fixed in Phase 0 so the start model solves 20-60% of each family.
+difficulty: {coloring: 2, scheduling: 2, arithmetic: 2, rewriting: 1, logic: 2, binpacking: 1}
+
+# Start agent (B0, P0, K0).
+start: {template: plain, n_shots: 1, toolkit: T1, enabled: []}
+
+# Set sizes (half of the proposal's 300 / 100 / 100).
+n_sealed: 150       # sealed test items per family
+n_accept: 50        # fresh acceptance items per family per decision, never reused
+n_practice: 50      # practice items per family per round
+n_dev: 16           # reused development set: 16 per family = 80 items
+n_probe_pairs: 20   # instruction-variant probe pairs per family
+n_external: 60      # items from each external set (GSM8K, ARC-Easy)
+n_oracle: 100       # per-family items the planted oracle picker uses to find the truly best candidate
+
+rounds: 6
+eval_rounds: [3, 6]
+runs: 3
+alpha: 0.05
+
+# One brain dose in the menu loop.
+lr: 2.0e-4
+dose_steps: 16
+
+# Disjoint index ranges for fresh items, one block per experiment.
+index_base: {main: 1000000, c1b: 2000000, c1o: 3000000, fb: 4000000, single: 5000000, cycle2: 6000000, restricted: 7000000}
+
+phase1:
+  n_surrogate: 48
+  n_pi: 60
+  doses: [8, 40]     # plain-SGD steps at batch 16
+  seeds: 3
+  target_home: 0.1   # first-order home gain of dose 1, nats per token; fixes the step size eta
+
+phase2:
+  seeds: 2
+  n_train_items: 60   # practice items per family attempted to collect verified solutions
+  steps: 48
+  mix_steps: 16
+  scaffold: {template: steps, n_shots: 2, enabled: [calc, python]}
+
+gate:
+  n_pool: 150         # acceptance pool per family from which decisions are resampled
+  seeds: 2
+  n_useless: 16
+  noise_scale: 0.01
+  sound_prompt: {template: careful, n_shots: 1}
+  heavy_lr_mult: 3
+  heavy_steps: 96
+
+cycle2:
+  rounds: 3
+  n_sealed: 150

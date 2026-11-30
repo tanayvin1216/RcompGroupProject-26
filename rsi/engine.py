@@ -97,6 +97,7 @@ class Engine:
         self._loaded_hash = state_hash(self._zero)
         self.gen_batch = gen_batch
         self.train_batch = train_batch
+        self.micro_batch = 8
         self.ledger = Ledger()
         self.stop_ids = {self.tok.eos_token_id, self.tok.convert_tokens_to_ids("<|im_end|>"),
                          self.tok.convert_tokens_to_ids("<|endoftext|>")}
@@ -157,7 +158,7 @@ class Engine:
         self.load_state(state, merged=True)
         budgets = [max_new_tokens] * len(prompts) if isinstance(max_new_tokens, int) else list(max_new_tokens)
         enc = [self.tok(p, add_special_tokens=False).input_ids for p in prompts]
-        order = sorted(range(len(prompts)), key=lambda i: len(enc[i]))
+        order = sorted(range(len(prompts)), key=lambda i: (prompts[i][:400], len(enc[i])))
         outs: list[Optional[list[int]]] = [None] * len(prompts)
         t0 = time.time()
         for b in range(0, len(order), self.gen_batch):
@@ -165,75 +166,79 @@ class Engine:
             res = self._generate_batch([enc[i] for i in idx], [budgets[i] for i in idx])
             for i, r in zip(idx, res):
                 outs[i] = r
+            if self.device == "mps":
+                torch.mps.empty_cache()
         self.ledger.add(gen_items=len(prompts), gen_tokens=sum(len(o) for o in outs),
                         prompt_tokens=sum(len(e) for e in enc), gen_seconds=time.time() - t0)
         return [self.tok.decode(o, skip_special_tokens=True) for o in outs]
 
     def _generate_batch(self, enc: list[list[int]], budgets: list[int]) -> list[list[int]]:
+        """Greedy decoding of one batch. The token prefix shared by every prompt in the batch (system
+        prompt and worked examples) is encoded once and its key-value cache is expanded across the
+        batch; explicit position ids keep every row's real tokens contiguous, so the result is the
+        same computation as decoding each prompt alone."""
         n = len(enc)
-        L = max(len(e) for e in enc)
+        dev = self.device
+        budgets = list(budgets)
+        lcp = 0
+        if n > 1:
+            m = min(len(e) for e in enc) - 1
+            first = enc[0]
+            while lcp < m and all(e[lcp] == first[lcp] for e in enc):
+                lcp += 1
+            if lcp < 24:
+                lcp = 0
+        past = None
+        if lcp:
+            pre = torch.tensor(enc[0][:lcp], device=dev)[None]
+            past = self.model.model(input_ids=pre, use_cache=True).past_key_values
+            past.batch_repeat_interleave(n)
+        rem = [e[lcp:] for e in enc]
+        L = max(len(e) for e in rem)
         pad = self.tok.pad_token_id
         ids = torch.full((n, L), pad, dtype=torch.long)
-        mask = torch.zeros((n, L), dtype=torch.long)
-        for i, e in enumerate(enc):
+        rmask = torch.zeros((n, L), dtype=torch.long)
+        for i, e in enumerate(rem):
             ids[i, L - len(e):] = torch.tensor(e)
-            mask[i, L - len(e):] = 1
-        ids, mask = ids.to(self.device), mask.to(self.device)
-        out = self.model(input_ids=ids, attention_mask=mask, use_cache=True)
+            rmask[i, L - len(e):] = 1
+        pos = lcp + (rmask.cumsum(1) - 1).clamp(min=0)
+        mask = torch.cat([torch.ones((n, lcp), dtype=torch.long), rmask], 1).to(dev)
+        out = self.model.model(input_ids=ids.to(dev), attention_mask=mask, position_ids=pos.to(dev),
+                               past_key_values=past, use_cache=True)
         past = out.past_key_values
-        nxt = out.logits[:, -1].argmax(-1)
+        nxt = self.model.lm_head(out.last_hidden_state[:, -1]).argmax(-1)
+        npos = torch.tensor([len(e) for e in enc], device=dev)
         results: list[list[int]] = [[] for _ in range(n)]
         active = list(range(n))            # row r of the live batch is prompt active[r]
-        stop = torch.tensor(sorted(self.stop_ids), device=self.device)
-        step = 0
+        alive = [True] * n                 # per live row: still generating
         while True:
-            tok_cpu = nxt.tolist()
-            done_rows = []
-            for r, t in enumerate(tok_cpu):
+            for r, t in enumerate(nxt.tolist()):
+                if not alive[r]:
+                    continue
                 i = active[r]
                 if t in self.stop_ids:
-                    done_rows.append(r)
+                    alive[r] = False
                 else:
                     results[i].append(t)
                     if len(results[i]) >= budgets[i]:
-                        done_rows.append(r)
-            step += 1
-            if len(done_rows) == len(active):
+                        alive[r] = False
+            n_alive = sum(alive)
+            if n_alive == 0:
                 break
-            if done_rows:
-                keep = [r for r in range(len(active)) if r not in set(done_rows)]
-                # compact the live batch when at least a quarter of rows are finished
-                if len(done_rows) * 4 >= len(active) or step % 8 == 0:
-                    kt = torch.tensor(keep, device=self.device)
-                    past.batch_select_indices(kt)
-                    mask = mask[kt]
-                    nxt = nxt[kt]
-                    active = [active[r] for r in keep]
-                else:
-                    # finished rows keep running until the next compaction; mark them done
-                    for r in done_rows:
-                        budgets[active[r]] = -1
-            # rows already finished but not yet compacted must not accumulate tokens
-            mask = torch.cat([mask, torch.ones((mask.shape[0], 1), dtype=torch.long, device=self.device)], 1)
-            out = self.model(input_ids=nxt[:, None], attention_mask=mask, past_key_values=past, use_cache=True)
-            past = out.past_key_values
-            nxt = out.logits[:, -1].argmax(-1)
-            # drop rows flagged finished at the next opportunity
-            flagged = [r for r in range(len(active)) if budgets[active[r]] == -1]
-            if flagged and (len(flagged) * 4 >= len(active) or step % 8 == 0):
-                keep = [r for r in range(len(active)) if r not in set(flagged)]
-                if not keep:
-                    break
-                kt = torch.tensor(keep, device=self.device)
+            if (len(alive) - n_alive) * 4 >= len(alive):
+                # compact the live batch once a quarter of its rows have finished
+                keep = [r for r in range(len(alive)) if alive[r]]
+                kt = torch.tensor(keep, device=dev)
                 past.batch_select_indices(kt)
-                mask = mask[kt]
-                nxt = nxt[kt]
+                mask, nxt, npos = mask[kt], nxt[kt], npos[kt]
                 active = [active[r] for r in keep]
-            elif flagged:
-                # neutralise their next token so they are not recorded
-                nxt = nxt.clone()
-                for r in flagged:
-                    nxt[r] = stop[0]
+                alive = [True] * len(keep)
+            mask = torch.cat([mask, torch.ones((mask.shape[0], 1), dtype=torch.long, device=dev)], 1)
+            out = self.model.model(input_ids=nxt[:, None], attention_mask=mask, position_ids=npos[:, None],
+                                   past_key_values=past, use_cache=True)
+            past = out.past_key_values
+            nxt = self.model.lm_head(out.last_hidden_state[:, -1]).argmax(-1)
+            npos = npos + 1
         return results
 
     # ---- scoring and gradients ----------------------------------------
@@ -257,12 +262,15 @@ class Engine:
         return ids.to(self.device), mask.to(self.device), lab.to(self.device)
 
     def _per_item_ll(self, ids, mask, lab) -> torch.Tensor:
-        logits = self.model(input_ids=ids, attention_mask=mask).logits[:, :-1]
+        """Mean per-token log-likelihood of the labelled tokens. The LM head runs on target positions only."""
+        h = self.model.model(input_ids=ids, attention_mask=mask).last_hidden_state[:, :-1]
         tgt = lab[:, 1:]
-        lp = -F.cross_entropy(logits.reshape(-1, logits.shape[-1]), tgt.reshape(-1), ignore_index=-100,
-                              reduction="none").reshape(tgt.shape)
-        cnt = (tgt != -100).sum(1).clamp(min=1)
-        return lp.sum(1) / cnt
+        sel = tgt != -100
+        logits = self.model.lm_head(h[sel])
+        lp = -F.cross_entropy(logits, tgt[sel], reduction="none")
+        rows = torch.nonzero(sel)[:, 0]
+        tot = torch.zeros(ids.shape[0], device=lp.device, dtype=lp.dtype).index_add_(0, rows, lp)
+        return tot / sel.sum(1).clamp(min=1)
 
     @torch.no_grad()
     def loglik(self, state: dict, prompts: list[str], targets: list[str], batch: int = 32) -> np.ndarray:
@@ -278,7 +286,7 @@ class Engine:
         self.ledger.add(score_items=len(prompts), score_seconds=time.time() - t0)
         return out
 
-    def grad(self, state: dict, prompts: list[str], targets: list[str], batch: int = 16) -> torch.Tensor:
+    def grad(self, state: dict, prompts: list[str], targets: list[str], batch: int = 4) -> torch.Tensor:
         """Gradient in adapter space of the mean surrogate level (mean per-token log-likelihood)."""
         self.load_state(state, merged=False)
         ps = self.params()
@@ -313,6 +321,8 @@ class Engine:
         if not prompts:
             return {k: v.clone() for k, v in state.items()}
         batch = batch or self.train_batch
+        if self.device == "mps":
+            torch.mps.empty_cache()
         self.load_state(state, merged=False)
         ps = self.params()
         for p in ps:
@@ -330,16 +340,29 @@ class Engine:
                 perm, ptr = rng.permutation(n), 0
             idx = perm[ptr:ptr + batch] if n >= batch else perm
             ptr += batch
-            ids, mask, lab = self._pack([prompts[i] for i in idx], [targets[i] for i in idx])
-            loss = -self._per_item_ll(ids, mask, lab).mean()
-            opt.zero_grad(set_to_none=True)
-            loss.backward()
+            # micro-batches with gradient accumulation keep activation memory bounded
+            idx = list(idx)
+            while True:
+                try:
+                    opt.zero_grad(set_to_none=True)
+                    for c in range(0, len(idx), self.micro_batch):
+                        sub = idx[c:c + self.micro_batch]
+                        ids, mask, lab = self._pack([prompts[i] for i in sub], [targets[i] for i in sub])
+                        (-self._per_item_ll(ids, mask, lab).sum() / len(idx)).backward()
+                    break
+                except RuntimeError as err:      # out of memory: halve the micro-batch and redo the step
+                    if "emory" not in str(err) or self.micro_batch <= 2:
+                        raise
+                    self.micro_batch //= 2
+                    torch.mps.empty_cache()
+            ntok += sum(len(prompts[i]) + len(targets[i]) for i in idx) // 4
             opt.step()
-            ntok += int(mask.sum())
         for p in ps:
             p.grad = None
             p.requires_grad_(False)
         new = self.get_state()
         self._loaded_hash = state_hash(new)
+        if self.device == "mps":
+            torch.mps.empty_cache()
         self.ledger.add(train_steps=steps, train_tokens=ntok, train_seconds=time.time() - t0)
         return new

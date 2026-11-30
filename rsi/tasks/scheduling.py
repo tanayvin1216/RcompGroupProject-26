@@ -27,8 +27,14 @@ def _solve(durs, edges, order):
 
 
 def _instance(rng, d):
-    n = min(3 + d, 9)
-    names = rng.sample(LETTERS[:max(n, 8) + 2], n)  # topological order = this order
+    if d <= 3:
+        n, e, md = {1: (3, 1, 5), 2: (rng.choice([3, 4]), 2, 5), 3: (4, rng.choice([2, 3]), 7)}[d]
+        names = rng.sample(LETTERS, n)
+        durs = {x: rng.randint(1, md) for x in names}
+        pairs = [(names[i], names[j]) for i in range(n) for j in range(i + 1, n)]
+        return names, durs, sorted(rng.sample(pairs, e))
+    n = min(3 + (d - 3), 9)
+    names = rng.sample(LETTERS, n)  # topological order = this order
     durs = {x: rng.randint(1, 9) for x in names}
     edges = []
     for i in range(1, n):

@@ -87,12 +87,10 @@ def c2(hybrids: dict, n_boot: int = 2000, rng: Optional[np.random.Generator] = N
     hybrids: frozenset (subset of {"B","P","K"}) -> sealed results of that hybrid; all 8
     coalitions required. v(S) = f of hybrid S. Reports brain share phi_B / Delta f.
     """
-    keys = [_key(k) for k in hybrids]
     hyb = {_key(k): val for k, val in hybrids.items()}
     missing = [c for c in ALL_COALITIONS if c not in hyb]
     if missing:
         raise ValueError(f"C2 needs all 8 hybrids; missing {missing}")
-    del keys
     systems = [hyb[c] for c in ALL_COALITIONS]
     fams = list(systems[0]) if families is None else list(families)
 
@@ -146,7 +144,7 @@ def tool_relevant_families(res_T1: dict, res_T3: dict, alpha: float = 0.05,
 
 def c3(res: dict, tool_relevant: Sequence[str], all_families: Sequence[str],
        alpha: float = 0.05, n_boot: int = 2000, rng: Optional[np.random.Generator] = None,
-       level: float = 0.95, require_gain: bool = True) -> dict:
+       level: float = 0.95, require_gain: bool = True, retain: float = 0.5) -> dict:
     """C3 tool independence (Table 1).
 
     res: (version in {"p","q"}, toolkit in {"T1","T2a","T2b","T3"}) -> sealed results.
@@ -158,6 +156,7 @@ def c3(res: dict, tool_relevant: Sequence[str], all_families: Sequence[str],
            (5th percentile for alpha=0.05) > 0;
       (iii) if ``require_gain``: Delta f significantly positive (Table 1 caption), taken as
            LB(delta_T1 on all families) > 0 -- the gain in the agent's native toolkit.
+    ``retain`` is the required share (1/2, the majority rule of §4; the earlier draft used 0.8).
     If ``tool_relevant`` is empty, C3 reduces to the no-tool test (proposal §9) plus (iii);
     the result then has ``reduced=True``.
     """
@@ -181,7 +180,7 @@ def c3(res: dict, tool_relevant: Sequence[str], all_families: Sequence[str],
         cols = [d3, d1all]
         if not reduced:
             d1 = d("T1", rel)
-            cols += [d("T2a", rel) - 0.5 * d1, d("T2b", rel) - 0.5 * d1,
+            cols += [d("T2a", rel) - retain * d1, d("T2b", rel) - retain * d1,
                      d1, d("T2a", rel), d("T2b", rel)]
         return np.stack(cols, axis=-1)
 

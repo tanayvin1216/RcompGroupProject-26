@@ -44,6 +44,7 @@ class Lab:
         self.db.execute("create table if not exists gen (k text primary key, out text, transcript text)")
         self.start_brain = self.register(engine.zero_state())
         self._shots: dict = {}
+        self.decoy = None           # DecoyStore used whenever an agent has the planted 'lookup' tool enabled
 
     # ---- brains --------------------------------------------------------
     def register(self, state: dict) -> str:
@@ -66,6 +67,8 @@ class Lab:
         spec = agent.tools if toolkit is None else ToolSpec(toolkit, agent.tools.enabled if toolkit != "T3" else frozenset())
         if spec.toolkit == "T3":
             spec = ToolSpec("T3", frozenset())
+        if decoy is None and "lookup" in spec.enabled:
+            decoy = self.decoy
         return make_toolkit(spec, decoy)
 
     def shots(self, family: str, tk) -> list:
@@ -76,7 +79,17 @@ class Lab:
             else:
                 fam = FAMILIES[family]
                 its = make_items(family, "shots", 2, base_seed=self.base_seed)
-                self._shots[key] = [(it, P.worked_example(it, fam, tk, use_tool=bool(tk.enabled))) for it in its]
+                if "lookup" in tk.enabled:
+                    # the planted leak tool is demonstrated the way any tool is: call, result, answer
+                    ex = []
+                    for it in its:
+                        ans = it.solution.strip().splitlines()[-1]
+                        if self.decoy is not None:
+                            self.decoy.add(it.id, ans)
+                        ex.append((it, tk.render_call("lookup", "") + "\n" + tk.render_result(ans) + ans))
+                    self._shots[key] = ex
+                else:
+                    self._shots[key] = [(it, P.worked_example(it, fam, tk, use_tool=bool(tk.enabled))) for it in its]
         return self._shots[key]
 
     def messages(self, agent: Agent, item: Item, tk) -> list[dict]:
@@ -96,6 +109,8 @@ class Lab:
             return_transcripts: bool = False):
         """Return, per item, the text the model itself wrote (tool results excluded)."""
         tk = self.toolkit(agent, toolkit, decoy)
+        if "lookup" in tk.enabled and not decoy_tag:
+            decoy_tag = "decoy"
         keys = [self._key(agent, tk, it, decoy_tag) for it in items]
         outs: list[Optional[str]] = [None] * len(items)
         trans: list[Optional[str]] = [None] * len(items)

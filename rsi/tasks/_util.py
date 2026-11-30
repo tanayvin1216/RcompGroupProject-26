@@ -28,12 +28,13 @@ def extract(output) -> str | None:
 
 
 def parse_int(text: str) -> int | None:
-    t = text.replace("−", "-").strip()
-    if re.fullmatch(r"\d{1,3}(,\d{3})+", t) or re.fullmatch(r"-\d{1,3}(,\d{3})+", t):
-        t = t.replace(",", "")
-    if re.fullmatch(r"[-+]?\d+", t):
-        return int(t)
-    return None
+    """Last integer on the line; None if none or the line has a decimal/exponent/fraction."""
+    t = text.replace("\u2212", "-")
+    if re.search(r"\d\.\d|\d[eE][+-]?\d|\d\s*/\s*\d", t):
+        return None
+    t = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", t)
+    nums = re.findall(r"(?<!\d)-?\d+", t)
+    return int(nums[-1]) if nums else None
 
 
 def make_item(family: str, body: str, fmt: str, data: dict, solution_lines: list[str],
@@ -66,3 +67,4 @@ class BaseFamily(Family):
 
 
 LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+LOWER = "abcdefghijklmnopqrstuvwxyz"

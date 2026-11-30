@@ -42,10 +42,21 @@ def _render(t):
     return f"{ls}{op}{rs}"
 
 
+PREFIXES = ["Compute:", "Evaluate:", "Calculate:", "Solve:", "What is", "Work out:", "Simplify:",
+            "Find the value of", "Determine:", "Give the result of", "Figure out:", "Resolve:"]
+
+
 def _params(d):
-    nleaves = d + 2
-    lo, hi = (1, 9) if d <= 2 else (2, 12) if d <= 4 else (2, 20)
-    return nleaves, lo, hi, 0.3 + 0.03 * d
+    if d == 1:
+        return 3, 1, 30, 0.12
+    if d == 2:
+        return 3, 1, 20, 0.3
+    if d == 3:
+        return 4, 1, 9, 0.25
+    od = d - 3
+    if od == 1:
+        return 3, 1, 15, 0.33
+    return od + 2, *((1, 9) if od <= 2 else (2, 12)), 0.3 + 0.03 * od
 
 
 def _draw(rng, nleaves, lo, hi, pmul, lim):
@@ -68,7 +79,7 @@ class Arithmetic(BaseFamily):
         t, v = _draw(rng, n, lo, hi, pm, 2000)
         e = _render(t)
         data = {"kind": "expr", "expr": e, "answer": v}
-        return make_item(self.name, f"Compute: {e}", "the integer result", data,
+        return make_item(self.name, f"{rng.choice(PREFIXES)} {e}", "the integer result", data,
                          [f"Do multiplication first, then add/subtract left to right: {e} = {v}"], str(v))
 
     def _verify(self, data, ans):

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import re
 
-from ._util import BaseFamily, make_item
+from ._util import LOWER, BaseFamily, make_item
 
 _Q = "'\"`"
 
@@ -22,20 +22,32 @@ def _overlaps(s, lhs):
 
 
 def _gen(rng, d):
-    alpha = "abc" if d < 5 else "abcd"
-    L = 4 + d
-    nr = 2 + d // 2
+    alpha = "".join(sorted(rng.sample(LOWER, 3)))
     for _ in range(2000):
+        if d >= 4:
+            od = d - 3
+            L, nr = 4 + od, 2 + od // 2
+            plan = [(rng.choice([1, 2, 2]), rng.choice([1, 1, 2])) for _ in range(nr)]
+        elif d == 1:
+            L, plan = rng.choice([4, 5]), [(1, 1)]
+        elif d == 2:
+            L, plan = rng.choice([4, 5]), [(1, 1), (1, 1)]
+        else:
+            L = rng.choice([5, 6])
+            plan = [(1, 1), (2, rng.choice([1, 2]))]
+            rng.shuffle(plan)
         s0 = "".join(rng.choice(alpha) for _ in range(L))
         cur, rules, ok = s0, [], True
-        for _r in range(nr):
-            ll = rng.choice([1, 2, 2]) if len(cur) >= 2 else 1
+        for ll, rl in plan:
+            if len(cur) < ll:
+                ok = False
+                break
             i = rng.randrange(len(cur) - ll + 1)
             lhs = cur[i:i + ll]
             if _overlaps(cur, lhs):
                 ok = False
                 break
-            rhs = "".join(rng.choice(alpha) for _ in range(rng.choice([1, 1, 2])))
+            rhs = "".join(rng.choice(alpha) for _ in range(rl))
             if rhs == lhs:
                 ok = False
                 break
@@ -46,9 +58,12 @@ def _gen(rng, d):
     raise RuntimeError("rewriting: could not generate")
 
 
-def _make(s0, rules, variant=""):
+STARTS = ["Start with", "Begin with", "Take the string"]
+
+
+def _make(s0, rules, variant="", wi=0):
     final, trail = _apply(s0, rules)
-    body = f"Start with '{s0}'. Apply these rules in order, each once:\n"
+    body = f"{STARTS[wi]} '{s0}'. Apply these rules in order, each once:\n"
     body += "\n".join(f"{i}. replace {'first' if m == 'first' else 'every'} '{l}' with '{r}'"
                       for i, (l, r, m) in enumerate(rules, 1))
     py = (f"s='{s0}'\nfor a,b,n in {[(l, r, 1 if m == 'first' else -1) for l, r, m in rules]!r}:\n"
@@ -63,15 +78,16 @@ class Rewriting(BaseFamily):
 
     def generate(self, rng, difficulty):
         s0, rules = _gen(rng, difficulty)
-        return _make(s0, rules)
+        return _make(s0, rules, "", rng.randrange(len(STARTS)))
 
     def _verify(self, data, ans):
-        return ans.strip(" \t*`_'\".") == data["answer"]
+        return ans.strip(" \t*`_'\".").lower() == data["answer"]
 
     def tool_plan(self, item):
         return ("python", item.data["py"])
 
     def probe_pair(self, rng, difficulty):
+        wi = rng.randrange(len(STARTS))
         for _ in range(500):
             s0, rules = _gen(rng, difficulty)
             base, _t = _apply(s0, rules)
@@ -86,5 +102,5 @@ class Rewriting(BaseFamily):
                 alt = [list(x) for x in rules]
                 alt[j][2] = "first"
                 if _apply(s0, alt)[0] != base:
-                    return _make(s0, rules), _make(s0, alt, "first")
+                    return _make(s0, rules, "", wi), _make(s0, alt, "first", wi)
         raise RuntimeError("rewriting: no probe pair")
