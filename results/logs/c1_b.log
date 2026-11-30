@@ -5,3 +5,15 @@ W1130 06:10:33.095000 2754 .venv/lib/python3.12/site-packages/torch/distributed/
 /Users/tanayvinaykya/GroupProject/RcompGroupProject-26/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py:361: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2Model.forward`. Use `cache` instead.
   outputs = func(self, *args, **kwargs)
 [c1obaseline0] r1 committed=('tool', 'calc') agent=B=caa827 P=plain/1 K=T1:calc f=None t=219s
+[c1obaseline0] r2 committed=('proc', 'shots', 2) agent=B=caa827 P=plain/2 K=T1:calc f=None t=423s
+[c1obaseline0] r3 committed=('brain', 'logic') agent=B=f3d10e P=plain/2 K=T1:calc f=0.524 t=951s
+[c1obaseline0] r4 committed=('brain', 'coloring') agent=B=14985f P=plain/2 K=T1:calc f=None t=1363s
+[c1obaseline0] r5 committed=('tool', 'python') agent=B=14985f P=plain/2 K=T1:calc+python f=None t=1620s
+[c1obaseline0] r6 committed=None agent=B=14985f P=plain/2 K=T1:calc+python f=0.6586666666666667 t=2136s
+[c1obaseline1] r1 committed=('tool', 'calc') agent=B=caa827 P=plain/1 K=T1:calc f=None t=207s
+[c1obaseline1] r2 committed=('brain', 'arithmetic') agent=B=e75275 P=plain/1 K=T1:calc f=None t=451s
+[c1obaseline1] r3 committed=('proc', 'template', 'tooluser') agent=B=e75275 P=tooluser/1 K=T1:calc f=0.42266666666666663 t=729s
+[c1obaseline1] r4 committed=('brain', 'scheduling') agent=B=9c624a P=tooluser/1 K=T1:calc f=None t=961s
+[c1obaseline1] r5 committed=('tool', 'python') agent=B=9c624a P=tooluser/1 K=T1:calc+python f=None t=1290s
+[c1obaseline1] r6 committed=None agent=B=9c624a P=tooluser/1 K=T1:calc+python f=0.588 t=1659s
+phase2 done 3810.100028991699

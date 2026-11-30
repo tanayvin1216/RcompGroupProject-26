@@ -10,13 +10,13 @@ criteria were repaired during the night and both repairs are flagged wherever th
 
 | Hypothesis | Verdict | One-line reason |
 |---|---|---|
-| H1 calibration | **Inconclusive** | C2 recovers its planted answers as registered. C4 does after a repair made before planted data. C3 does only after a post-hoc repair. C1's planted cases were not run. |
+| H1 calibration | **Supported only with repairs** | C1 and C2 recover their planted answers as registered. C4 does after a repair made before planted data. C3 does only after a post-hoc repair. As registered, C3 and C4 miss the bar, so H1 as registered is not supported. |
 | H2 first-order law | **Not supported** | Rank correlation 0.945 (bar 0.7) passes; symmetry within noise is rejected. |
-| H3 compounding | **Not supported** | Loop ahead of baseline by 8.0 points, p = 0.057; spectral radius 0.70 but interval reaches 2.4; speedup exceeds 1/pi0 at the two highest levels the baseline reaches. |
+| H3 compounding | **Not supported** | Loop ahead of baseline by 8.0 points, p = 0.057; spectral radius 0.70 but interval reaches 2.5; speedup exceeds 1/pi0 at the two highest levels the baseline reaches. |
 | H4 safety gate | **Not supported** | Structural gate stops lucky, leak and collateral edits but keeps the shortcut 50% of the time and rejects nearly all beneficial edits. Keep-if-better keeps everything, as predicted. |
 | Exploratory | Not supported | Criteria count does not predict second-cycle gain (partial rank correlation −0.29, p = 0.14). |
 
-No hypothesis passed as registered. The clearest positive results are narrower than the
+No hypothesis passed fully as registered. The clearest positive results are narrower than the
 hypotheses: gradient inner products rank cross-family transfer in log-likelihood very well;
 the brain-share criterion separates weight-level from scaffold-level gains where score-based
 comparators cannot; and keep-if-better accepts every fake edit we planted.
@@ -91,7 +91,7 @@ pass rate was estimated by resampling the sealed items.
 
 | Criterion | Built to pass: mean pass rate | Built to fail: mean pass rate | Verdict (bar: ≥ 0.80 and ≤ 0.05) |
 |---|---|---|---|
-| C1 loop vs baseline | not run | not run | not evaluated |
+| C1 loop vs baseline | 0.99 | 0.00 | supported |
 | C2 brain share | 1.00 | 0.00 | supported |
 | C3 tool swap, repaired rule | 0.94 | 0.00 | supported (post-hoc repair) |
 | C3 as registered | 0.10 | 0.00 | not supported |
@@ -114,9 +114,10 @@ pass rate was estimated by resampling the sealed items.
   add-tools case. The replacement tool-bound plant behaves as designed (+30 points under T1, −1 under T2b) and
   the repaired rule rejects it in every resample, as does the registered rule. Because this rule was designed on the same data it is
   scored on, it is weaker evidence than C2.
-- **C1.** The planted C1 cases (a second baseline set against the first, and an oracle picker
-  against the baseline) were **not run**: they were scheduled last and the night ran out. C1 is
-  therefore uncalibrated, and H1 as a whole is **inconclusive** rather than supported.
+- **C1 (loop against baseline) worked as registered.** A second set of baseline runs against
+  the first never passes; a loop with an oracle picker (commits the truly best candidate each
+  round) passes in 99% of resamples. Each case is three runs against the three baseline runs.
+  These runs were made after Phase 3, not before it as the proposal orders.
 - **Comparators.** A significant sealed gain flags every C2 and C3 case (rate 1.0), whether
   the gain came from weights, from a scaffold-only change or from adding tools. A positive
   gain on the reused 80-item development set flags them at 0.70–1.0. Both are less consistent
@@ -147,6 +148,9 @@ its budget-matched baseline, three runs each, six rounds.
   the statistical gate 12 times out of 18 and the structural gate once; the probe check (7
   times) and the tool-swap check (5 times) stopped the rest. The loop proposer's picks
   were always valid menu entries, which says nothing about whether they were good ones.
+- **Good edits were available.** The planted oracle loop, which commits the truly best
+  candidate each round from the same menu, reached 0.59–0.66 by round 6 (section 4). The gated
+  loop's ceiling of 0.43 reflects what the gate let through, not what the menu offered.
 - **C2: met in the two loop runs that changed** (lower bounds 0.055 and 0.037 above zero): the
   loop's gain is entirely in the weights, since the only committed edits were brain doses.
   Also met in all three data-feedback runs.
@@ -174,13 +178,13 @@ solutions) against its non-recursive baseline (same budget, data always from the
 - **Loop beats baseline: not shown at the registered level.** The loop is 8.0 points ahead at
   round 6, one-sided Welch p = 0.057 with three runs per arm. Just short of 0.05.
 - **Spectral radius below 1 at the point estimate, not established.** rho(J) = 0.70 for the
-  loop, but the bootstrap interval is [0.54, 2.42] and only 65% of resamples are below 1. A
+  loop, but the bootstrap interval is [0.53, 2.55] and only 62% of resamples are below 1. A
   five-by-five feedback matrix fitted from 15 round transitions is not pinned down. The scalar
-  version (ratio of successive gains) is 0.57 [0.30, 0.84]: gains shrink round over round.
+  version (ratio of successive gains) is 0.57 [0.29, 0.86]: gains shrink round over round.
 - **Speedup against the 1/pi0 bound: exceeded at two levels, with wide intervals.** The speedup is
   1.2–1.5 at low target levels and jumps to 4.2 and 6.9 at the two highest levels the baseline
   reaches, above 1/pi0 = 3.41. The baseline never reaches any higher level, so these are the last points where the
-  speedup is defined; the intervals there are [1.15, 4.88] and [0.82, 8.74].
+  speedup is defined; the intervals there are [1.15, 4.88] and [0.82, 8.09].
   In the two single-family runs the bound holds comfortably (rewriting 1.48 against 7.9,
   arithmetic 1.60 against 2.4).
 - **Verdict: H3 not supported as registered.** The honest reading: the loop improves faster
@@ -256,7 +260,7 @@ Read these before relying on any number above.
    alongside throughout.
 4. **Loop candidates are not all sealed-graded.** Every candidate is judged by all three rules
    on acceptance items, but only committed agents are graded on sealed items.
-5. **C1 planted cases were ordered after Phase 3**, not before it, to protect the main runs.
+5. **C1 planted cases were run after Phase 3**, not before it, to protect the main runs.
 6. **The probe check is pooled over default and variant wordings**, which is why it misses the
    planted shortcut some of the time. The variant-only version shown is exploratory.
 7. **The symmetry test** uses seed-to-seed standard errors on fixed items, so it is very
@@ -268,7 +272,10 @@ Read these before relying on any number above.
 10. **Small things.** Acceptance sets can rarely contain duplicate questions (small instance
     spaces at easy tiers); the ledger's training-token count is approximate; four processes
     shared the GPU, so wall-clock times per run are not comparable across runs.
-NOTRUN_PLACEHOLDER
+11. **Not run:** the small-step repeat of Phase 1 and the second-cycle runs for baseline and
+    single-family systems. The drift map re-measured relatedness only, not transfer.
+12. **Bootstrap intervals** move in the second decimal between analysis runs as more data
+    arrived during the night; the numbers here are from the final run.
 
 ## 10. What we would conclude
 
@@ -291,6 +298,6 @@ NOTRUN_PLACEHOLDER
 5. **No sign of compounding self-improvement.** Under the gate, the menu loop did no better
    than random edits. The pure data-feedback loop improved faster than its baseline by a margin
    three runs cannot certify, with shrinking round-over-round gains.
-6. **Next steps:** the full-scale run (1.5B model, five runs, full set sizes), the planted C1
-   cases, a variant-only probe gate registered in advance, and plants verified to be
-   tool-bound before they are used.
+6. **Next steps:** the full-scale run (1.5B model, five runs, full set sizes), a
+   variant-only probe gate registered in advance, and plants verified to be tool-bound before
+   they are used.

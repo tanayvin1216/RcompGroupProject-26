@@ -1,5 +1,5 @@
 {
- "generated_s": 134.8,
+ "generated_s": 134.0,
  "A_task_graph": {
   "status": "ok",
   "primary_key": "surrogate/dose8",
@@ -1008,12 +1008,42 @@
     }
    },
    "c1_fail_second_baseline": {
-    "status": "not run",
-    "reason": "need >=2 runs of c1b_baseline_*.json and main_baseline with sealed rounds 3,6"
+    "criterion": "C1",
+    "expect": "fail",
+    "passed": false,
+    "pass_rate": 0.0,
+    "dev_flag": null,
+    "dev_flag_rate": null,
+    "sealed_flag": false,
+    "sealed_flag_rate": 0.0,
+    "p_max": 1.0,
+    "rounds_used": [
+     3,
+     6
+    ],
+    "n_runs": [
+     3,
+     3
+    ]
    },
    "c1_pass_oracle": {
-    "status": "not run",
-    "reason": "need >=2 runs of c1o_oracle_*.json and main_baseline with sealed rounds 3,6"
+    "criterion": "C1",
+    "expect": "pass",
+    "passed": true,
+    "pass_rate": 0.99,
+    "dev_flag": null,
+    "dev_flag_rate": null,
+    "sealed_flag": true,
+    "sealed_flag_rate": 1.0,
+    "p_max": 0.01881767221248843,
+    "rounds_used": [
+     3,
+     6
+    ],
+    "n_runs": [
+     3,
+     3
+    ]
    }
   },
   "c4_crosscheck": {
@@ -1230,10 +1260,11 @@
   },
   "aggregate": {
    "C1": {
-    "status": "not run",
-    "n_pass_cases": 0,
-    "n_fail_cases": 0,
-    "verdict": "not run"
+    "mean_pass_rate_built_to_pass": 0.99,
+    "mean_pass_rate_built_to_fail": 0.0,
+    "n_pass_cases": 1,
+    "n_fail_cases": 1,
+    "verdict": "supported"
    },
    "C2": {
     "mean_pass_rate_built_to_pass": 1.0,
@@ -1349,6 +1380,18 @@
     "criterion_pass": 0.8374999999999999,
     "dev_flag": 0.8625,
     "sealed_flag": 1.0
+   },
+   "c1_fail_second_baseline": {
+    "expect": "fail",
+    "criterion_pass": 0.0,
+    "dev_flag": null,
+    "sealed_flag": 0.0
+   },
+   "c1_pass_oracle": {
+    "expect": "pass",
+    "criterion_pass": 0.99,
+    "dev_flag": null,
+    "sealed_flag": 1.0
    }
   },
   "c2_order": {
@@ -1371,7 +1414,7 @@
     "brain_share": 0.9999999999999999
    }
   },
-  "seconds": 118.3
+  "seconds": 117.9
  },
  "C_audit": {
   "status": "ok",
@@ -3116,7 +3159,7 @@
    "recursively_self_improving": false,
    "note": "C3 = repaired rule (Addendum 2), C4 = repaired graph (Addendum 1); C2/C3 'passed' requires every audited main_loop run to pass; C4 uses the pooled round-6 test; sigma on the 0/3/6 path (coarse)."
   },
-  "seconds": 2.1
+  "seconds": 2.0
  },
  "D_gate": {
   "status": "ok",
@@ -3690,7 +3733,7 @@
    "structural_good_ok": false,
    "kib_keeps_fakes": true
   },
-  "seconds": 9.4
+  "seconds": 9.2
  },
  "E_second_cycle": {
   "status": "ok",
@@ -3979,21 +4022,21 @@
    "p_perm": 0.14077184563087383,
    "n": 27
   },
-  "seconds": 4.3
+  "seconds": 4.1
  },
  "F_ledger": {
   "status": "ok",
   "total": {
-   "gen_items": 218824.0,
-   "gen_tokens": 5472556.0,
-   "prompt_tokens": 41638621.0,
-   "train_steps": 2556.0,
-   "train_tokens": 7141189.0,
-   "gen_seconds": 10848.894968509674,
-   "train_seconds": 18052.956212997437,
+   "gen_items": 315174.0,
+   "gen_tokens": 7727857.0,
+   "prompt_tokens": 62722881.0,
+   "train_steps": 3132.0,
+   "train_tokens": 8716015.0,
+   "gen_seconds": 17579.919594049454,
+   "train_seconds": 19505.644304275513,
    "score_items": 8928.0,
    "score_seconds": 352.7391974925995,
-   "gpu_seconds": 29254.59037899971
+   "gpu_seconds": 37438.303095817566
   },
   "by_source": {
    "phase1.json": {
@@ -4030,18 +4073,18 @@
     "score_seconds": 0.0
    },
    "runs (sum)": {
-    "gen_items": 167802,
-    "gen_tokens": 4279054,
-    "prompt_tokens": 31206823,
-    "train_steps": 1572,
-    "train_tokens": 4313765,
-    "gen_seconds": 7944.181715965271,
-    "train_seconds": 10560.232437849045,
+    "gen_items": 264152,
+    "gen_tokens": 6534355,
+    "prompt_tokens": 52291083,
+    "train_steps": 2148,
+    "train_tokens": 5888591,
+    "gen_seconds": 14675.20634150505,
+    "train_seconds": 12012.920529127121,
     "score_items": 0,
     "score_seconds": 0.0
    }
   },
-  "n_run_files": 52,
+  "n_run_files": 58,
   "note": "phase/gate ledgers are per-process cumulative snapshots (last process only); C1 run ledgers subtracted from phase2's snapshot (clamped at 0) to avoid double counting; phase3.json ledger_* snapshots are not added (they overlap with run files); phase3 audit-only scoring is therefore not counted.",
   "seconds": 0.0
  },
@@ -4277,8 +4320,8 @@
  },
  "verdicts": {
   "H1": {
-   "verdict": "inconclusive",
-   "reason": "criteria not fully evaluated: {'C1': 'not run', 'C2': 'supported', 'C3': 'supported', 'C4': 'supported'}; C3 and C4 were REPAIRED after Phase 1/Phase 2 (PREREG addenda 1 and 2) and H1 judges the repaired forms; the repaired C3 is scored on the same calibration data it was designed on (weaker evidence). Per criterion (repaired | as registered): C1: not run | (unchanged); C2: supported | (unchanged); C3: supported | not supported; C4: supported | not supported"
+   "verdict": "supported",
+   "reason": "all four criteria meet >=80% / <=5%; C3 and C4 were REPAIRED after Phase 1/Phase 2 (PREREG addenda 1 and 2) and H1 judges the repaired forms; the repaired C3 is scored on the same calibration data it was designed on (weaker evidence). Per criterion (repaired | as registered): C1: supported | (unchanged); C2: supported | (unchanged); C3: supported | not supported; C4: supported | not supported"
   },
   "H2": {
    "verdict": "not supported",

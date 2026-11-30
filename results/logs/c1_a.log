@@ -5,3 +5,27 @@ W1130 06:09:48.617000 1734 .venv/lib/python3.12/site-packages/torch/distributed/
 /Users/tanayvinaykya/GroupProject/RcompGroupProject-26/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py:361: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2Model.forward`. Use `cache` instead.
   outputs = func(self, *args, **kwargs)
 [c1bbaseline0] r1 committed=None agent=B=caa827 P=plain/1 K=T1:- f=None t=166s
+[c1bbaseline0] r2 committed=None agent=B=caa827 P=plain/1 K=T1:- f=None t=415s
+[c1bbaseline0] r3 committed=None agent=B=caa827 P=plain/1 K=T1:- f=0.29333333333333333 t=549s
+[c1bbaseline0] r4 committed=None agent=B=caa827 P=plain/1 K=T1:- f=None t=783s
+[c1bbaseline0] r5 committed=None agent=B=caa827 P=plain/1 K=T1:- f=None t=1025s
+[c1bbaseline0] r6 committed=None agent=B=caa827 P=plain/1 K=T1:- f=0.29333333333333333 t=1257s
+[c1bbaseline1] r1 committed=None agent=B=caa827 P=plain/1 K=T1:- f=None t=231s
+[c1bbaseline1] r2 committed=None agent=B=caa827 P=plain/1 K=T1:- f=None t=450s
+[c1bbaseline1] r3 committed=None agent=B=caa827 P=plain/1 K=T1:- f=0.29333333333333333 t=669s
+[c1bbaseline1] r4 committed=None agent=B=caa827 P=plain/1 K=T1:- f=None t=931s
+[c1bbaseline1] r5 committed=None agent=B=caa827 P=plain/1 K=T1:- f=None t=1125s
+[c1bbaseline1] r6 committed=('brain', 'arithmetic') agent=B=296dad P=plain/1 K=T1:- f=0.30666666666666664 t=1319s
+[c1bbaseline2] r1 committed=None agent=B=caa827 P=plain/1 K=T1:- f=None t=139s
+[c1bbaseline2] r2 committed=None agent=B=caa827 P=plain/1 K=T1:- f=None t=297s
+[c1bbaseline2] r3 committed=None agent=B=caa827 P=plain/1 K=T1:- f=0.29333333333333333 t=431s
+[c1bbaseline2] r4 committed=None agent=B=caa827 P=plain/1 K=T1:- f=None t=621s
+[c1bbaseline2] r5 committed=None agent=B=caa827 P=plain/1 K=T1:- f=None t=856s
+[c1bbaseline2] r6 committed=None agent=B=caa827 P=plain/1 K=T1:- f=0.29333333333333333 t=1085s
+[c1obaseline2] r1 committed=None agent=B=caa827 P=plain/1 K=T1:- f=None t=183s
+[c1obaseline2] r2 committed=('brain', 'uniform') agent=B=c743a6 P=plain/1 K=T1:- f=None t=317s
+[c1obaseline2] r3 committed=('brain', 'logic') agent=B=ae178f P=plain/1 K=T1:- f=0.42799999999999994 t=470s
+[c1obaseline2] r4 committed=('proc', 'template', 'steps') agent=B=ae178f P=steps/1 K=T1:- f=None t=570s
+[c1obaseline2] r5 committed=('brain', 'logic') agent=B=4b819a P=steps/1 K=T1:- f=None t=685s
+[c1obaseline2] r6 committed=('tool', 'python') agent=B=4b819a P=steps/1 K=T1:python f=0.5933333333333334 t=811s
+phase2 done 4486.279423952103
