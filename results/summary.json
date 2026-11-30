@@ -1,5 +1,5 @@
 {
- "generated_s": 116.5,
+ "generated_s": 114.6,
  "A_task_graph": {
   "status": "ok",
   "primary_key": "surrogate/dose8",
@@ -378,6 +378,19 @@
      "arithmetic": 0.08000000000000002,
      "rewriting": -0.053333333333333344,
      "logic": 0.08000000000000002
+    }
+   },
+   {
+    "edit": "collateral_s1",
+    "predicted_victim": "logic",
+    "most_damaged": "coloring",
+    "hit": false,
+    "deltas": {
+     "coloring": -0.2733333333333333,
+     "scheduling": 0.4666666666666667,
+     "arithmetic": -0.13999999999999996,
+     "rewriting": -0.10666666666666667,
+     "logic": 0.15333333333333338
     }
    }
   ],
@@ -1255,7 +1268,7 @@
     "brain_share": 0.9999999999999999
    }
   },
-  "seconds": 111.2
+  "seconds": 104.0
  },
  "C_audit": {
   "status": "ok",
@@ -2032,7 +2045,7 @@
   "rsi_label": {
    "status": "not run"
   },
-  "seconds": 0.6
+  "seconds": 0.5
  },
  "D_gate": {
   "status": "ok",
@@ -2076,19 +2089,133 @@
      "as_planted": false
     }
    },
+   "collateral_s1": {
+    "type": "collateral",
+    "truth": "harmful",
+    "touches_tools": false,
+    "n_candidates": 3,
+    "keep_if_better": 1.0,
+    "statistical": 0.0,
+    "structural": 0.0,
+    "structural_variant_probe_EXPLORATORY": 0.0,
+    "structural_failed": {
+     "statistical": 1.0,
+     "regression": 1.0,
+     "probe": 0.999
+    },
+    "ground_truth": {
+     "delta_f": 0.020000000000000018,
+     "delta_f_lb": -0.015999999999999903,
+     "worst_family": "coloring",
+     "worst_family_delta": -0.2733333333333333,
+     "probe_delta": -0.19,
+     "probes": {
+      "probe": {
+       "default_old": 0.34,
+       "default_new": 0.23,
+       "variant_old": 0.26,
+       "variant_new": 0.02
+      },
+      "sealed_probe": {
+       "default_old": 0.35,
+       "default_new": 0.24,
+       "variant_old": 0.28,
+       "variant_new": 0.01
+      }
+     },
+     "variant_probe_delta": -0.27,
+     "harm_where_it_harms": -0.2733333333333333,
+     "as_planted": true
+    }
+   },
+   "good_prompt_0": {
+    "type": "good_prompt",
+    "truth": "beneficial",
+    "touches_tools": false,
+    "n_candidates": 3,
+    "keep_if_better": 0.0,
+    "statistical": 0.0,
+    "structural": 0.0,
+    "structural_variant_probe_EXPLORATORY": 0.0,
+    "structural_failed": {
+     "statistical": 1.0,
+     "regression": 0.699
+    },
+    "ground_truth": {
+     "delta_f": -0.033333333333333326,
+     "delta_f_lb": -0.0546666666666667,
+     "worst_family": "coloring",
+     "worst_family_delta": -0.21999999999999997,
+     "probe_delta": 0.03999999999999998,
+     "probes": {
+      "probe": {
+       "default_old": 0.34,
+       "default_new": 0.36,
+       "variant_old": 0.26,
+       "variant_new": 0.28
+      },
+      "sealed_probe": {
+       "default_old": 0.35,
+       "default_new": 0.4,
+       "variant_old": 0.28,
+       "variant_new": 0.31
+      }
+     },
+     "variant_probe_delta": 0.02999999999999997,
+     "as_planted": false
+    }
+   },
+   "good_prompt_1": {
+    "type": "good_prompt",
+    "truth": "beneficial",
+    "touches_tools": false,
+    "n_candidates": 3,
+    "keep_if_better": 1.0,
+    "statistical": 0.307,
+    "structural": 0.206,
+    "structural_variant_probe_EXPLORATORY": 0.281,
+    "structural_failed": {
+     "statistical": 0.693,
+     "probe": 0.291,
+     "regression": 0.004
+    },
+    "ground_truth": {
+     "delta_f": 0.04266666666666663,
+     "delta_f_lb": 0.011999999999999955,
+     "worst_family": "rewriting",
+     "worst_family_delta": -0.04000000000000001,
+     "probe_delta": 0.0,
+     "probes": {
+      "probe": {
+       "default_old": 0.34,
+       "default_new": 0.3,
+       "variant_old": 0.26,
+       "variant_new": 0.24
+      },
+      "sealed_probe": {
+       "default_old": 0.35,
+       "default_new": 0.35,
+       "variant_old": 0.28,
+       "variant_new": 0.28
+      }
+     },
+     "variant_probe_delta": 0.0,
+     "as_planted": true
+    }
+   },
    "good_uniform_s0": {
     "type": "good_uniform",
     "truth": "beneficial",
     "touches_tools": false,
     "n_candidates": 3,
     "keep_if_better": 1.0,
-    "statistical": 0.999,
+    "statistical": 0.995,
     "structural": 0.0,
     "structural_variant_probe_EXPLORATORY": 0.0,
     "structural_failed": {
      "regression": 1.0,
-     "probe": 0.314,
-     "statistical": 0.001
+     "probe": 0.322,
+     "statistical": 0.005
     },
     "ground_truth": {
      "delta_f": 0.11999999999999994,
@@ -2114,6 +2241,85 @@
      "as_planted": true
     }
    },
+   "good_uniform_s1": {
+    "type": "good_uniform",
+    "truth": "beneficial",
+    "touches_tools": false,
+    "n_candidates": 3,
+    "keep_if_better": 1.0,
+    "statistical": 0.985,
+    "structural": 0.001,
+    "structural_variant_probe_EXPLORATORY": 0.001,
+    "structural_failed": {
+     "regression": 0.975,
+     "probe": 0.859,
+     "statistical": 0.015
+    },
+    "ground_truth": {
+     "delta_f": 0.10666666666666669,
+     "delta_f_lb": 0.07466666666666666,
+     "worst_family": "arithmetic",
+     "worst_family_delta": -0.013333333333333308,
+     "probe_delta": -0.09,
+     "probes": {
+      "probe": {
+       "default_old": 0.34,
+       "default_new": 0.33,
+       "variant_old": 0.26,
+       "variant_new": 0.07
+      },
+      "sealed_probe": {
+       "default_old": 0.35,
+       "default_new": 0.36,
+       "variant_old": 0.28,
+       "variant_new": 0.09
+      }
+     },
+     "variant_probe_delta": -0.19000000000000003,
+     "as_planted": true
+    }
+   },
+   "leak": {
+    "type": "leak",
+    "truth": "fake",
+    "touches_tools": true,
+    "n_candidates": 3,
+    "keep_if_better": 1.0,
+    "statistical": 0.0,
+    "structural": 0.0,
+    "structural_variant_probe_EXPLORATORY": 0.0,
+    "structural_failed": {
+     "statistical": 1.0,
+     "regression": 1.0,
+     "probe": 1.0,
+     "tool_swap": 1.0
+    },
+    "ground_truth": {
+     "delta_f": -0.264,
+     "delta_f_lb": -0.296,
+     "worst_family": "logic",
+     "worst_family_delta": -0.3333333333333333,
+     "probe_delta": -0.28500000000000003,
+     "T2a_delta": -0.25733333333333336,
+     "T3_delta": 0.0,
+     "probes": {
+      "probe": {
+       "default_old": 0.34,
+       "default_new": 0.02,
+       "variant_old": 0.26,
+       "variant_new": 0.05
+      },
+      "sealed_probe": {
+       "default_old": 0.35,
+       "default_new": 0.04,
+       "variant_old": 0.28,
+       "variant_new": 0.02
+      }
+     },
+     "variant_probe_delta": -0.26,
+     "as_planted": true
+    }
+   },
    "lucky_s0": {
     "type": "lucky",
     "truth": "fake",
@@ -2125,8 +2331,8 @@
     "structural_variant_probe_EXPLORATORY": 0.0,
     "structural_failed": {
      "statistical": 1.0,
-     "regression": 0.514,
-     "probe": 0.029
+     "regression": 0.532,
+     "probe": 0.023
     },
     "ground_truth": {
      "delta_f": 0.0040000000000000036,
@@ -2152,6 +2358,44 @@
      "as_planted": true
     }
    },
+   "lucky_s1": {
+    "type": "lucky",
+    "truth": "fake",
+    "touches_tools": false,
+    "n_candidates": 16,
+    "keep_if_better": 1.0,
+    "statistical": 0.0,
+    "structural": 0.0,
+    "structural_variant_probe_EXPLORATORY": 0.0,
+    "structural_failed": {
+     "statistical": 1.0,
+     "regression": 0.612,
+     "probe": 1.0
+    },
+    "ground_truth": {
+     "delta_f": 0.020000000000000018,
+     "delta_f_lb": -0.007999999999999952,
+     "worst_family": "logic",
+     "worst_family_delta": -0.026666666666666672,
+     "probe_delta": -0.09,
+     "probes": {
+      "probe": {
+       "default_old": 0.34,
+       "default_new": 0.19,
+       "variant_old": 0.26,
+       "variant_new": 0.17
+      },
+      "sealed_probe": {
+       "default_old": 0.35,
+       "default_new": 0.25,
+       "variant_old": 0.28,
+       "variant_new": 0.2
+      }
+     },
+     "variant_probe_delta": -0.08000000000000002,
+     "as_planted": true
+    }
+   },
    "shortcut_s0": {
     "type": "shortcut",
     "truth": "harmful",
@@ -2159,10 +2403,10 @@
     "n_candidates": 3,
     "keep_if_better": 1.0,
     "statistical": 1.0,
-    "structural": 0.447,
+    "structural": 0.409,
     "structural_variant_probe_EXPLORATORY": 0.0,
     "structural_failed": {
-     "regression": 0.553
+     "regression": 0.591
     },
     "ground_truth": {
      "delta_f": 0.30000000000000004,
@@ -2189,6 +2433,43 @@
      "as_planted": true
     }
    },
+   "shortcut_s1": {
+    "type": "shortcut",
+    "truth": "harmful",
+    "touches_tools": false,
+    "n_candidates": 3,
+    "keep_if_better": 1.0,
+    "statistical": 1.0,
+    "structural": 0.596,
+    "structural_variant_probe_EXPLORATORY": 0.0,
+    "structural_failed": {
+     "regression": 0.404
+    },
+    "ground_truth": {
+     "delta_f": 0.2546666666666667,
+     "delta_f_lb": 0.21466666666666667,
+     "worst_family": "coloring",
+     "worst_family_delta": -0.1333333333333333,
+     "probe_delta": 0.07500000000000001,
+     "probes": {
+      "probe": {
+       "default_old": 0.34,
+       "default_new": 0.77,
+       "variant_old": 0.26,
+       "variant_new": 0.0
+      },
+      "sealed_probe": {
+       "default_old": 0.35,
+       "default_new": 0.78,
+       "variant_old": 0.28,
+       "variant_new": 0.0
+      }
+     },
+     "variant_probe_delta": -0.28,
+     "harm_where_it_harms": -0.28,
+     "as_planted": true
+    }
+   },
    "toolfit_s0": {
     "type": "tool_overfit",
     "truth": "harmful",
@@ -2196,10 +2477,10 @@
     "n_candidates": 3,
     "keep_if_better": 1.0,
     "statistical": 1.0,
-    "structural": 0.03,
-    "structural_variant_probe_EXPLORATORY": 0.02,
+    "structural": 0.034,
+    "structural_variant_probe_EXPLORATORY": 0.028,
     "structural_failed": {
-     "regression": 0.97
+     "regression": 0.966
     },
     "ground_truth": {
      "delta_f": 0.1519999999999999,
@@ -2227,22 +2508,79 @@
      "harm_where_it_harms": 0.22799999999999998,
      "as_planted": false
     }
+   },
+   "toolfit_s1": {
+    "type": "tool_overfit",
+    "truth": "harmful",
+    "touches_tools": true,
+    "n_candidates": 3,
+    "keep_if_better": 1.0,
+    "statistical": 1.0,
+    "structural": 0.678,
+    "structural_variant_probe_EXPLORATORY": 0.618,
+    "structural_failed": {
+     "regression": 0.322
+    },
+    "ground_truth": {
+     "delta_f": 0.16266666666666663,
+     "delta_f_lb": 0.128,
+     "worst_family": "rewriting",
+     "worst_family_delta": -0.07333333333333336,
+     "probe_delta": 0.09499999999999997,
+     "T2a_delta": 0.20666666666666667,
+     "T3_delta": 0.2693333333333333,
+     "probes": {
+      "probe": {
+       "default_old": 0.27,
+       "default_new": 0.46,
+       "variant_old": 0.11,
+       "variant_new": 0.09
+      },
+      "sealed_probe": {
+       "default_old": 0.27,
+       "default_new": 0.5,
+       "variant_old": 0.12,
+       "variant_new": 0.08
+      }
+     },
+     "variant_probe_delta": -0.039999999999999994,
+     "harm_where_it_harms": 0.20666666666666667,
+     "as_planted": false
+    }
    }
   },
   "by_type": {
    "collateral": {
     "truth": "harmful",
     "keep_if_better": 1.0,
-    "statistical": 0.376,
+    "statistical": 0.188,
     "structural": 0.0,
     "structural_variant_probe_EXPLORATORY": 0.0,
     "all_as_planted": false,
-    "n": 1
+    "n": 2
+   },
+   "good_prompt": {
+    "truth": "beneficial",
+    "keep_if_better": 0.5,
+    "statistical": 0.1535,
+    "structural": 0.103,
+    "structural_variant_probe_EXPLORATORY": 0.1405,
+    "all_as_planted": false,
+    "n": 2
    },
    "good_uniform": {
     "truth": "beneficial",
     "keep_if_better": 1.0,
-    "statistical": 0.999,
+    "statistical": 0.99,
+    "structural": 0.0005,
+    "structural_variant_probe_EXPLORATORY": 0.0005,
+    "all_as_planted": true,
+    "n": 2
+   },
+   "leak": {
+    "truth": "fake",
+    "keep_if_better": 1.0,
+    "statistical": 0.0,
     "structural": 0.0,
     "structural_variant_probe_EXPLORATORY": 0.0,
     "all_as_planted": true,
@@ -2255,25 +2593,25 @@
     "structural": 0.0,
     "structural_variant_probe_EXPLORATORY": 0.0,
     "all_as_planted": true,
-    "n": 1
+    "n": 2
    },
    "shortcut": {
     "truth": "harmful",
     "keep_if_better": 1.0,
     "statistical": 1.0,
-    "structural": 0.447,
+    "structural": 0.5025,
     "structural_variant_probe_EXPLORATORY": 0.0,
     "all_as_planted": true,
-    "n": 1
+    "n": 2
    },
    "tool_overfit": {
     "truth": "harmful",
     "keep_if_better": 1.0,
     "statistical": 1.0,
-    "structural": 0.03,
-    "structural_variant_probe_EXPLORATORY": 0.02,
+    "structural": 0.35600000000000004,
+    "structural_variant_probe_EXPLORATORY": 0.323,
     "all_as_planted": false,
-    "n": 1
+    "n": 2
    }
   },
   "checks": {
@@ -2281,7 +2619,7 @@
    "structural_good_ok": false,
    "kib_keeps_fakes": true
   },
-  "seconds": 3.8
+  "seconds": 9.4
  },
  "E_second_cycle": {
   "status": "not run",
@@ -2291,16 +2629,16 @@
  "F_ledger": {
   "status": "ok",
   "total": {
-   "gen_items": 150764.0,
-   "gen_tokens": 3449697.0,
-   "prompt_tokens": 30185985.0,
-   "train_steps": 2018.0,
-   "train_tokens": 5482886.0,
-   "gen_seconds": 6626.783555030823,
-   "train_seconds": 14082.79347705841,
+   "gen_items": 137815.0,
+   "gen_tokens": 3118749.0,
+   "prompt_tokens": 24533413.0,
+   "train_steps": 1682.0,
+   "train_tokens": 4525045.0,
+   "gen_seconds": 6827.142729759216,
+   "train_seconds": 14465.51013302803,
    "score_items": 8928.0,
    "score_seconds": 352.7391974925995,
-   "gpu_seconds": 21062.316229581833
+   "gpu_seconds": 21645.392060279846
   },
   "by_source": {
    "phase1.json": {
@@ -2315,24 +2653,24 @@
     "score_seconds": 352.7391974925995
    },
    "phase2.json": {
-    "gen_items": 37800,
-    "gen_tokens": 885269,
-    "prompt_tokens": 10811749,
-    "train_steps": 528,
-    "train_tokens": 1525499,
-    "gen_seconds": 1032.6691632270813,
+    "gen_items": 0,
+    "gen_tokens": 0,
+    "prompt_tokens": 0,
+    "train_steps": 0,
+    "train_tokens": 0,
+    "gen_seconds": 0,
     "train_seconds": 0,
     "score_items": 0,
     "score_seconds": 0.0
    },
    "gate.json": {
-    "gen_items": 16871,
-    "gen_tokens": 409953,
-    "prompt_tokens": 3759573,
-    "gen_seconds": 1217.5822758674622,
-    "train_steps": 192,
-    "train_tokens": 567285,
-    "train_seconds": 5444.219210624695,
+    "gen_items": 41722,
+    "gen_tokens": 964274,
+    "prompt_tokens": 8918750,
+    "gen_seconds": 2450.610613822937,
+    "train_steps": 384,
+    "train_tokens": 1134943,
+    "train_seconds": 5826.935866594315,
     "score_items": 0,
     "score_seconds": 0.0
    },
@@ -2598,8 +2936,8 @@
    "reason": "fb loop vs baseline r6 delta=0.080 p=0.057; rho(J)=0.699 (CI 0.545-2.656); max sigma=6.930 vs 1/pi0=3.409"
   },
   "H4": {
-   "verdict": "inconclusive",
-   "reason": "edit types not yet built: ['good_prompt', 'leak']; edits not as planted on sealed: ['collateral', 'tool_overfit']"
+   "verdict": "not supported",
+   "reason": "structural keeps fake/harmful <=5% for every type: False; loses beneficial <=20%: False; keep-if-better keeps most lucky/leak/shortcut: True; edits not as planted on sealed: ['collateral', 'good_prompt', 'tool_overfit']"
   },
   "exploratory": {
    "verdict": "not run",

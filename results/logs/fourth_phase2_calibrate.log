@@ -1,3 +1,11 @@
 [transformers] `torch_dtype` is deprecated! Use `dtype` instead!
 W1130 03:38:42.273000 94515 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
 Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:18,  3.66it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 786.14it/s]
+/Users/tanayvinaykya/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+W1130 04:10:07.634000 17626 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:42,  2.81it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 679.97it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/Users/tanayvinaykya/GroupProject/RcompGroupProject-26/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py:361: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)

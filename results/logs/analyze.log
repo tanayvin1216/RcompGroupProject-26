@@ -1,4 +1,4 @@
-analysis done in 116.5 s
+analysis done in 114.6 s
   A_task_graph     ok
   B_planted_cases  ok
   C_audit          ok
@@ -8,5 +8,5 @@ analysis done in 116.5 s
   H1           inconclusive   criteria not fully evaluated: {'C1': 'not run', 'C2': 'supported', 'C3': 'supported', 'C4': 'supported'}; C3 and C4 were REPAIRED after Phase 1/Phase 2 (PREREG addenda 1 and 2) and H1 judges the repaired forms; the repaired C3 is scored on the same calibration data it was designed on (weaker evidence). Per criterion (repaired | as registered): C1: not run | (unchanged); C2: supported | (unchanged); C3: supported | not supported; C4: supported | not supported
   H2           not supported  rank part supported, symmetry-within-noise rejected (surrogate/dose8: rho=0.945 vs 0.7; chi-square p=0.000; effect size: median relative asymmetry 0.421, Pearson(M, M^T)=0.874; off-diagonal slope 0.671, mean home ratio 0.588)
   H3           not supported  fb loop vs baseline r6 delta=0.080 p=0.057; rho(J)=0.699 (CI 0.545-2.656); max sigma=6.930 vs 1/pi0=3.409
-  H4           inconclusive   edit types not yet built: ['good_prompt', 'leak']; edits not as planted on sealed: ['collateral', 'tool_overfit']
+  H4           not supported  structural keeps fake/harmful <=5% for every type: False; loses beneficial <=20%: False; keep-if-better keeps most lucky/leak/shortcut: True; edits not as planted on sealed: ['collateral', 'good_prompt', 'tool_overfit']
   exploratory  not run        inputs missing
