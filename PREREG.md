@@ -96,3 +96,18 @@ candidates in the round (3) and alpha 0.05.
 
 Phase 0 (done) -> Phase 1 map -> Phase 2 planted cases -> Phase 3 audit -> gate -> second
 cycle -> analysis. If the night runs out, later stages are dropped and reported as not run.
+
+## Addendum 1 (after Phase 1, before any Phase 2 or Phase 3 data)
+
+Phase 1 found the five core families nearly orthogonal in adapter space (largest off-diagonal
+relatedness 0.12, several edges negative, the logic family with no positive edge). The frozen
+graph `W = max(kappa, 0)` is therefore disconnected, so the Cheeger constant `h` is 0 for every
+system and `delta_h / h_p` in C4 is undefined: as written, C4 cannot pass anything, whatever
+the planted cases show. This follows from the graph alone. Fixed now, before planted cases
+exist:
+
+- **C4 as registered** is still computed and reported (expected: undefined, counted as fail).
+- **C4 repaired** uses `W' = W + w0` on every off-diagonal edge, with `w0` the mean positive
+  off-diagonal relatedness of the frozen graph. Every pair of families then shares a weak edge,
+  `h` is positive, and the pass rule is unchanged. H1 for C4 is judged on the repaired form and
+  both are shown.
