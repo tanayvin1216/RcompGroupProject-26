@@ -5,3 +5,4 @@ W1130 01:43:54.925000 18015 .venv/lib/python3.12/site-packages/torch/distributed
 /Users/tanayvinaykya/GroupProject/RcompGroupProject-26/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py:361: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2Model.forward`. Use `cache` instead.
   outputs = func(self, *args, **kwargs)
 [loop0] r1 committed=None agent=B=caa827 P=plain/1 K=T1:- f=None t=159s
+[loop0] r2 committed=None agent=B=caa827 P=plain/1 K=T1:- f=None t=373s

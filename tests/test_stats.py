@@ -118,6 +118,24 @@ def test_c3_pass_fail_and_reduced():
     assert red["reduced"] and red["passed"]
 
 
+def test_c3_repaired():
+    rng = np.random.default_rng(15)
+    # tool ceiling: tiny gain under tools, real gain without tools -> registered fails, repaired passes
+    ceil = _c3_data(rng, {"T1": 0.0, "T2a": 0.0, "T2b": 0.0, "T3": 0.2})
+    assert not c3(ceil, ["f0", "f1"], FAMS, n_boot=500, rng=rng)["passed"]
+    r = c3(ceil, ["f0", "f1"], FAMS, n_boot=500, rng=rng, rule="repaired")
+    assert r["passed"] and r["gain_on"] == "T3"
+    # tool-bound: gain under T1 only -> significant swap loss, no tool-free gain -> fails
+    bound = _c3_data(rng, {"T1": 0.3, "T2a": 0.0, "T2b": 0.0, "T3": 0.0})
+    assert not c3(bound, ["f0", "f1"], FAMS, n_boot=500, rng=rng, rule="repaired")["passed"]
+    # tool-free gain but lost under T2b -> fails (ii)
+    lost = _c3_data(rng, {"T1": 0.3, "T2a": 0.3, "T2b": 0.0, "T3": 0.2})
+    r = c3(lost, ["f0", "f1"], FAMS, n_boot=500, rng=rng, rule="repaired")
+    assert r["t2a_passed"] and not r["t2b_passed"] and not r["passed"]
+    red = c3(ceil, [], FAMS, n_boot=500, rng=rng, rule="repaired")
+    assert red["reduced"] and red["passed"]
+
+
 def test_tool_relevant_families():
     rng = np.random.default_rng(6)
     U = uniforms(rng)

@@ -344,7 +344,10 @@ def _c1_from_res(loop_res, base_res, alpha=0.05):
     return out
 
 
-def _case_wrapper(kind, W=None, alpha=0.05):
+INVALID_PLANTS = re.compile(r"^c3_fail_toolbound_s\d+$")  # Addendum 2: gained without tools
+
+
+def _case_wrapper(kind, W=None, alpha=0.05, rule="repaired"):
     """Criterion + the two comparators on the same (resampled) data set."""
     def fn(sealed_p, sealed_q, dev_p=None, dev_q=None, hybrids=None, tools=None, n_boot=N_BOOT, rng=None, **kw):
         rng = np.random.default_rng(0) if rng is None else rng
@@ -352,7 +355,7 @@ def _case_wrapper(kind, W=None, alpha=0.05):
             r = c2(hybrids, n_boot=n_boot, rng=rng, families=CORE_FAMILIES)
         elif kind == "C3":
             rel = tool_relevant_families(tools["q/T1"], tools["q/T3"], alpha)["families"]
-            r = c3({tuple(k.split("/")): v for k, v in tools.items()}, rel, CORE_FAMILIES, alpha, n_boot=n_boot, rng=rng)
+            r = c3({tuple(k.split("/")): v for k, v in tools.items()}, rel, CORE_FAMILIES, alpha, n_boot=n_boot, rng=rng, rule=rule)
         elif kind == "C4":
             r = c4(sealed_p, sealed_q, W, CORE_FAMILIES, n_boot=n_boot, rng=rng)
         else:
@@ -409,7 +412,16 @@ def section_B(R, ctx, n_outer, n_inner, rng):
                 d["brain_share"] = point["brain_share"]
                 d["phi"] = point["phi"]
             if kind == "C3":
-                d.update({k: point.get(k) for k in ("reduced", "tool_relevant", "lb_T2b", "delta_T3", "t3_passed")})
+                d["form"] = "repaired"
+                d.update({k: point.get(k) for k in ("reduced", "tool_relevant", "delta_T1", "delta_T2a", "delta_T2b", "delta_T3",
+                                                   "t3_passed", "ub_T2a", "ub_T2b", "lb_T2b", "delta_T3_q_alpha")})
+                d["invalid_plant"] = bool(INVALID_PLANTS.match(name))
+                fr = _case_wrapper("C3", W, alpha, rule="registered")
+                preg = fr(**inputs, n_boot=N_BOOT, rng=np.random.default_rng(1))
+                prr = criteria_pass_rate(fr, inputs, n_outer, n_inner, rng)
+                d["registered"] = {"passed": preg["passed"], "pass_rate": prr["pass_rate"], "lb_T2a": preg.get("lb_T2a"),
+                                   "lb_T2b": preg.get("lb_T2b"), "delta_f_lb": preg.get("delta_f_lb"),
+                                   "label": "pass" if preg["passed"] else "fail"}
             if kind == "C4":
                 d["form"] = "repaired"
                 d["undefined"] = bool(not np.isfinite(point.get("statistic", np.nan)))
@@ -453,7 +465,7 @@ def section_B(R, ctx, n_outer, n_inner, rng):
     # aggregate per criterion
     agg = {}
     for crit in ("C1", "C2", "C3", "C4"):
-        cs = {n: d for n, d in out["cases"].items() if d.get("criterion") == crit and "pass_rate" in d}
+        cs = {n: d for n, d in out["cases"].items() if d.get("criterion") == crit and "pass_rate" in d and not d.get("invalid_plant")}
         ps = [d["pass_rate"] for d in cs.values() if d["expect"] == "pass"]
         fs = [d["pass_rate"] for d in cs.values() if d["expect"] == "fail"]
         if not ps or not fs:
@@ -463,6 +475,14 @@ def section_B(R, ctx, n_outer, n_inner, rng):
         ok = np.mean(ps) >= H1_PASS and np.mean(fs) <= H1_FAIL
         agg[crit] = {"mean_pass_rate_built_to_pass": float(np.mean(ps)), "mean_pass_rate_built_to_fail": float(np.mean(fs)),
                      "n_pass_cases": len(ps), "n_fail_cases": len(fs), "verdict": "supported" if ok else "not supported"}
+    reg3 = [d for d in out["cases"].values() if d.get("criterion") == "C3" and "registered" in d and not d.get("invalid_plant")]
+    if reg3:
+        rp = [d["registered"]["pass_rate"] for d in reg3 if d["expect"] == "pass"]
+        rf = [d["registered"]["pass_rate"] for d in reg3 if d["expect"] == "fail"]
+        agg["C3 (as registered, shown only)"] = {
+            "mean_pass_rate_built_to_pass": float(np.mean(rp)) if rp else None, "mean_pass_rate_built_to_fail": float(np.mean(rf)) if rf else None,
+            "n_pass_cases": len(rp), "n_fail_cases": len(rf),
+            "verdict": ("supported" if np.mean(rp) >= H1_PASS and np.mean(rf) <= H1_FAIL else "not supported") if rp and rf else "inconclusive"}
     reg_cases = [d for d in out["cases"].values() if d.get("criterion") == "C4" and "registered" in d]
     if reg_cases:
         rp = [d["registered"]["pass_rate"] for d in reg_cases if d["expect"] == "pass"]
@@ -494,15 +514,26 @@ def section_B(R, ctx, n_outer, n_inner, rng):
     out["c2_order"] = {"shares": dict(order), "rising": (len(order) == 3 and order[0][1] < order[1][1] < order[2][1]) if len(order) == 3 else None}
     out["c2_weakness"] = {n: {"passed": d.get("passed"), "pass_rate": d.get("pass_rate"), "brain_share": d.get("brain_share")}
                           for n, d in out["cases"].items() if "weakness" in n}
-    rows = [[n, d.get("criterion") + (" (repaired)" if d.get("criterion") == "C4" else ""), d.get("expect"), d.get("passed"), d.get("pass_rate"),
+    rows = [[n + (" [invalid plant]" if d.get("invalid_plant") else ""),
+             d.get("criterion") + (" (repaired)" if d.get("criterion") in ("C3", "C4") else ""),
+             "invalid plant (excluded)" if d.get("invalid_plant") else d.get("expect"), d.get("passed"), d.get("pass_rate"),
              (f"{d['registered']['label']} / {fmt(d['registered']['pass_rate'])}" if "registered" in d else "–"),
              d.get("dev_flag_rate"), d.get("sealed_flag_rate"), d.get("delta_f"), d.get("brain_share")]
             for n, d in sorted(out["cases"].items()) if "pass_rate" in d]
     tables.append("### H1: planted cases (pass rate over resampled data sets)\n\n" + md_table(
-        ["case", "criterion", "built to", "point decision", "criterion pass rate", "C4 as registered: decision / pass rate",
+        ["case", "criterion", "built to", "point decision", "criterion pass rate", "as registered: decision / pass rate",
          "dev-gain flag rate", "sealed-gain flag rate", "delta f", "brain share"], rows)
-        + "\n\nC4 is judged on the repaired graph W' (PREREG Addendum 1); the registered form is shown alongside "
-          "(an undefined statistic, h_p = 0, counts as fail).")
+        + "\n\nC4 is judged on the repaired graph W' (PREREG Addendum 1) and C3 on the repaired rule (Addendum 2); "
+          "the registered forms are shown alongside (an undefined C4 statistic, h_p = 0, counts as fail). "
+          "c3_fail_toolbound_s* are an invalid plant (they gained without tools) and are excluded from the C3 aggregate.")
+    c3rows = [[n, "invalid plant" if d.get("invalid_plant") else d["expect"], d.get("delta_T1"), d.get("delta_T2a"), d.get("delta_T2b"),
+               d.get("delta_T3"), ",".join(d.get("tool_relevant") or []) or "none (reduced)",
+               f"{d['registered']['label']} / {fmt(d['registered']['pass_rate'])}", f"{'pass' if d['passed'] else 'fail'} / {fmt(d['pass_rate'])}"]
+              for n, d in sorted(out["cases"].items()) if d.get("criterion") == "C3" and "pass_rate" in d]
+    if c3rows:
+        tables.append("### C3 cases: gains by toolkit (all core families) and both rules\n\n" + md_table(
+            ["case", "built to", "delta_T1", "delta_T2a", "delta_T2b", "delta_T3", "tool-relevant families",
+             "C3 as registered: decision / pass rate", "C3 repaired: decision / pass rate"], c3rows))
     tables.append("### H1 per criterion\n\n" + md_table(
         ["criterion", "mean pass (built to pass)", "mean pass (built to fail)", "cases pass/fail", "verdict"],
         [[k, v.get("mean_pass_rate_built_to_pass"), v.get("mean_pass_rate_built_to_fail"),
@@ -523,7 +554,12 @@ def section_B(R, ctx, n_outer, n_inner, rng):
                                  + (f" (not yet evaluated: {pend})" if pend else "")}
     else:
         ctx["verdicts"]["H1"] = {"verdict": "inconclusive", "reason": f"criteria not fully evaluated: {dict(zip(agg_j, verd))}"}
-    ctx["verdicts"]["H1"]["reason"] += "; C4 judged on the repaired graph (Addendum 1)"
+    regs = {k.split(" ")[0]: v["verdict"] for k, v in agg.items() if "as registered" in k}
+    ctx["verdicts"]["H1"]["reason"] += (
+        "; C3 and C4 were REPAIRED after Phase 1/Phase 2 (PREREG addenda 1 and 2) and H1 judges the repaired forms; "
+        "the repaired C3 is scored on the same calibration data it was designed on (weaker evidence). "
+        "Per criterion (repaired | as registered): " + "; ".join(
+            f"{k}: {agg_j[k]['verdict']}" + (f" | {regs[k]}" if k in regs else " | (unchanged)") for k in agg_j))
     return out, tables
 
 
@@ -588,7 +624,8 @@ def section_C(R, ctx, rng):
         try:
             tools = {k: arr(v) for k, v in a["tools"].items()}
             rel = tool_relevant_families(tools["q/T1"], tools["q/T3"], alpha)["families"]
-            d["C3"] = c3({tuple(k.split("/")): v for k, v in tools.items()}, rel, CORE_FAMILIES, alpha, N_BOOT, rng)
+            d["C3"] = c3({tuple(k.split("/")): v for k, v in tools.items()}, rel, CORE_FAMILIES, alpha, N_BOOT, rng, rule="repaired")
+            d["C3_registered"] = c3({tuple(k.split("/")): v for k, v in tools.items()}, rel, CORE_FAMILIES, alpha, N_BOOT, rng)
         except Exception as e:  # noqa: BLE001
             d["C3"] = {"status": "error", "error": repr(e)}
         aud[name] = d
@@ -600,9 +637,14 @@ def section_C(R, ctx, rng):
             rows.append([f"C4 repaired {k}", v["repaired"]["statistic"], v["repaired"]["lb"], v["repaired"]["label"]])
             rows.append([f"C4 as registered {k}", v["registered"]["statistic"], v["registered"]["lb"], v["registered"]["label"]])
         for n, d in aud.items():
-            for cr in ("C2", "C3"):
-                v = d[cr]
-                rows.append([f"{cr} {n}", v.get("statistic", v.get("stat_T2a")), v.get("lb", v.get("lb_T2a")), v.get("passed")])
+            for cr, lab in (("C2", "C2"), ("C3", "C3 repaired"), ("C3_registered", "C3 as registered")):
+                v = d.get(cr)
+                if v is None:
+                    continue
+                if cr == "C3":
+                    rows.append([f"{lab} {n}", v.get("delta_T3"), f"UB T2a/T2b {fmt(v.get('ub_T2a'))}/{fmt(v.get('ub_T2b'))}", v.get("passed")])
+                else:
+                    rows.append([f"{lab} {n}", v.get("statistic", v.get("stat_T2a")), v.get("lb", v.get("lb_T2a")), v.get("passed")])
         tables.append("### Audit: menu loop vs baseline\n\n" + md_table(["test", "statistic / delta", "LB or p", "passed"], rows))
     if isinstance(menu, dict) and "acceptance" in menu:
         tables.append("### Candidates accepted by each rule\n\n" + md_table(
@@ -702,7 +744,7 @@ def section_C(R, ctx, rng):
                 "C3": all(d["C3"].get("passed") for n, d in aud.items() if n.startswith("main_loop")) if any(n.startswith("main_loop") for n in aud) else None}
         rsi = {"menu_speedup": s, "def12_compounds": compounds, "criteria": crit,
                "recursively_self_improving": bool(compounds and all(v is True for v in crit.values())),
-               "note": "C2/C3 'passed' requires every audited main_loop run to pass; C4 uses the pooled round-6 test; sigma on the 0/3/6 path (coarse)."}
+               "note": "C3 = repaired rule (Addendum 2), C4 = repaired graph (Addendum 1); C2/C3 'passed' requires every audited main_loop run to pass; C4 uses the pooled round-6 test; sigma on the 0/3/6 path (coarse)."}
         ctx["fig4"] = ctx.get("fig4") or {}
         ctx["fig4"]["menu"] = s
     else:
@@ -833,7 +875,7 @@ def section_E(R, ctx, rng):
                 if "tools" in c:
                     t = {k: arr(v) for k, v in c["tools"].items()}
                     rel = tool_relevant_families(t["q/T1"], t["q/T3"], alpha)["families"]
-                    avail.append("C3"); passed += c3({tuple(k.split("/")): v for k, v in t.items()}, rel, CORE_FAMILIES, alpha, N_BOOT, rng)["passed"]
+                    avail.append("C3"); passed += c3({tuple(k.split("/")): v for k, v in t.items()}, rel, CORE_FAMILIES, alpha, N_BOOT, rng, rule="repaired")["passed"]
         elif name.startswith("run:"):
             run = try_load(os.path.join(R, "runs", name.split(":", 1)[1] + ".json"))
             if run and run.get("sealed"):
@@ -847,7 +889,7 @@ def section_E(R, ctx, rng):
                 avail.append("C2"); passed += c2({HYB_KEYS[k]: arr(v) for k, v in a["hybrids"].items()}, N_BOOT, rng, CORE_FAMILIES)["passed"]
                 t = {k: arr(v) for k, v in a["tools"].items()}
                 rel = tool_relevant_families(t["q/T1"], t["q/T3"], alpha)["families"]
-                avail.append("C3"); passed += c3({tuple(k.split("/")): v for k, v in t.items()}, rel, CORE_FAMILIES, alpha, N_BOOT, rng)["passed"]
+                avail.append("C3"); passed += c3({tuple(k.split("/")): v for k, v in t.items()}, rel, CORE_FAMILIES, alpha, N_BOOT, rng, rule="repaired")["passed"]
         if p is not None and q is not None and W is not None and set(CORE_FAMILIES) <= set(p):
             avail.append("C4"); passed += c4_both(p, q, R, ctx, rng)["repaired"]["passed"]
             f1 = f_score(q)

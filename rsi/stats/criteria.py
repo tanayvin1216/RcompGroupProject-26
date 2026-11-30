@@ -146,8 +146,9 @@ def tool_relevant_families(res_T1: dict, res_T3: dict, alpha: float = 0.05,
 
 def c3(res: dict, tool_relevant: Sequence[str], all_families: Sequence[str],
        alpha: float = 0.05, n_boot: int = 2000, rng: Optional[np.random.Generator] = None,
-       level: float = 0.95, require_gain: bool = True, retain: float = 0.5) -> dict:
-    """C3 tool independence (Table 1).
+       level: float = 0.95, require_gain: bool = True, retain: float = 0.5,
+       rule: str = "registered") -> dict:
+    """C3 tool independence (Table 1; ``rule="repaired"``: PREREG Addendum 2).
 
     res: (version in {"p","q"}, toolkit in {"T1","T2a","T2b","T3"}) -> sealed results.
     delta_T = f(q, T) - f(p, T).
@@ -161,7 +162,20 @@ def c3(res: dict, tool_relevant: Sequence[str], all_families: Sequence[str],
     ``retain`` is the required share (1/2, the majority rule of §4; the earlier draft used 0.8).
     If ``tool_relevant`` is empty, C3 reduces to the no-tool test (proposal §9) plus (iii);
     the result then has ``reduced=True``.
+
+    ``rule="repaired"`` (PREREG Addendum 2, after the Phase 2 stop-and-fix point): pass iff
+      (i)  delta_T3 > 0 one-sided at alpha (unchanged), AND
+      (ii) for BOTH T2a and T2b the UPPER end (e.g. 97.5th percentile) of the bootstrap
+           interval of delta_T2 - retain*delta_T1 on tool-relevant families is >= 0
+           (no significant swap loss), AND
+      (iii) if ``require_gain``: Delta f significantly positive evaluated on T3 (the tool-free
+           gain), LB(delta_T3 on all families) > 0 -- so a system is not failed merely because
+           delta_T1 is near zero at a tool ceiling.
+    With no tool-relevant families it reduces to (i) and (iii). Also reported for both rules:
+    delta_T1/T2a/T2b/T3 on all families.
     """
+    if rule not in ("registered", "repaired"):
+        raise ValueError("rule must be 'registered' or 'repaired'")
     rel = list(tool_relevant)
     allf = list(all_families)
     reduced = len(rel) == 0
@@ -181,6 +195,8 @@ def c3(res: dict, tool_relevant: Sequence[str], all_families: Sequence[str],
         d1all = d("T1", allf)
         cols = [d3, d1all]
         if not reduced:
+            cols += [d("T2a", allf), d("T2b", allf)]
+        if not reduced:
             d1 = d("T1", rel)
             cols += [d("T2a", rel) - retain * d1, d("T2b", rel) - retain * d1,
                      d1, d("T2a", rel), d("T2b", rel)]
@@ -189,21 +205,32 @@ def c3(res: dict, tool_relevant: Sequence[str], all_families: Sequence[str],
     pt = point_stat(stat, systems, allf)
     reps = paired_bootstrap(stat, systems, n_boot, rng, allf)
     lb = percentile_lb(reps, level)
+    ub = np.percentile(reps, 100 * (1 + level) / 2, axis=0)
     q_alpha = np.percentile(reps[:, 0], 100 * alpha)
     t3_ok = bool(q_alpha > 0)
-    gain_ok = bool(lb[1] > 0) if require_gain else True
-    out = {"criterion": "C3", "reduced": reduced, "tool_relevant": rel,
+    if rule == "registered":
+        gain_ok = bool(lb[1] > 0) if require_gain else True
+        dfv, dflb = float(pt[1]), float(lb[1])
+    else:
+        gain_ok = bool(lb[0] > 0) if require_gain else True
+        dfv, dflb = float(pt[0]), float(lb[0])
+    out = {"criterion": "C3", "rule": rule, "reduced": reduced, "tool_relevant": rel,
            "delta_T3": float(pt[0]), "delta_T3_q_alpha": float(q_alpha), "t3_passed": t3_ok,
-           "delta_f": float(pt[1]), "delta_f_lb": float(lb[1]), "gain_passed": gain_ok,
-           "n_boot": n_boot}
+           "delta_T1": float(pt[1]),
+           "delta_f": dfv, "delta_f_lb": dflb, "gain_passed": gain_ok,
+           "gain_on": "T1" if rule == "registered" else "T3", "n_boot": n_boot}
     if reduced:
         out["passed"] = t3_ok and gain_ok
         return out
-    t2a_ok, t2b_ok = bool(lb[2] > 0), bool(lb[3] > 0)
-    out.update({"stat_T2a": float(pt[2]), "lb_T2a": float(lb[2]), "t2a_passed": t2a_ok,
-                "stat_T2b": float(pt[3]), "lb_T2b": float(lb[3]), "t2b_passed": t2b_ok,
-                "delta_T1_rel": float(pt[4]), "delta_T2a_rel": float(pt[5]),
-                "delta_T2b_rel": float(pt[6]),
+    out.update({"delta_T2a": float(pt[2]), "delta_T2b": float(pt[3])})
+    if rule == "registered":
+        t2a_ok, t2b_ok = bool(lb[4] > 0), bool(lb[5] > 0)
+    else:
+        t2a_ok, t2b_ok = bool(ub[4] >= 0), bool(ub[5] >= 0)
+    out.update({"stat_T2a": float(pt[4]), "lb_T2a": float(lb[4]), "ub_T2a": float(ub[4]), "t2a_passed": t2a_ok,
+                "stat_T2b": float(pt[5]), "lb_T2b": float(lb[5]), "ub_T2b": float(ub[5]), "t2b_passed": t2b_ok,
+                "delta_T1_rel": float(pt[6]), "delta_T2a_rel": float(pt[7]),
+                "delta_T2b_rel": float(pt[8]),
                 "passed": t2a_ok and t2b_ok and t3_ok and gain_ok})
     return out
 

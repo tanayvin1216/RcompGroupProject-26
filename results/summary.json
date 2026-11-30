@@ -1,5 +1,5 @@
 {
- "generated_s": 86.6,
+ "generated_s": 103.3,
  "A_task_graph": {
   "status": "ok",
   "primary_key": "surrogate/dose8",
@@ -542,70 +542,119 @@
     "delta_f": 0.0,
     "statistic": 0.0,
     "lb": 0.0,
+    "form": "repaired",
     "reduced": false,
     "tool_relevant": [
      "coloring",
      "arithmetic",
      "rewriting"
     ],
-    "lb_T2b": 0.0,
+    "delta_T1": 0.0,
+    "delta_T2a": 0.0,
+    "delta_T2b": 0.0,
     "delta_T3": 0.0,
-    "t3_passed": false
+    "t3_passed": false,
+    "ub_T2a": 0.0,
+    "ub_T2b": 0.0,
+    "lb_T2b": 0.0,
+    "delta_T3_q_alpha": 0.0,
+    "invalid_plant": false,
+    "registered": {
+     "passed": false,
+     "pass_rate": 0.0,
+     "lb_T2a": 0.0,
+     "lb_T2b": 0.0,
+     "delta_f_lb": 0.0,
+     "label": "fail"
+    }
    },
    "c3_fail_toolbound_s0": {
     "criterion": "C3",
     "expect": "fail",
-    "passed": false,
-    "pass_rate": 0.22,
+    "passed": true,
+    "pass_rate": 0.945,
     "dev_flag": true,
-    "dev_flag_rate": 1.0,
+    "dev_flag_rate": 0.995,
     "sealed_flag": true,
     "sealed_flag_rate": 1.0,
-    "delta_f": 0.1519999999999999,
+    "delta_f": 0.22799999999999998,
     "statistic": 0.14,
     "lb": 0.08833333333333332,
+    "form": "repaired",
     "reduced": false,
     "tool_relevant": [
      "arithmetic",
      "rewriting"
     ],
-    "lb_T2b": -0.05166666666666664,
+    "delta_T1": 0.1519999999999999,
+    "delta_T2a": 0.2506666666666666,
+    "delta_T2b": 0.1786666666666667,
     "delta_T3": 0.22799999999999998,
-    "t3_passed": true
+    "t3_passed": true,
+    "ub_T2a": 0.19333333333333336,
+    "ub_T2b": 0.040000000000000036,
+    "lb_T2b": -0.05166666666666664,
+    "delta_T3_q_alpha": 0.19599999999999995,
+    "invalid_plant": true,
+    "registered": {
+     "passed": false,
+     "pass_rate": 0.22,
+     "lb_T2a": 0.08833333333333332,
+     "lb_T2b": -0.05166666666666664,
+     "delta_f_lb": 0.11599999999999999,
+     "label": "fail"
+    }
    },
    "c3_fail_toolbound_s1": {
     "criterion": "C3",
     "expect": "fail",
-    "passed": false,
-    "pass_rate": 0.285,
+    "passed": true,
+    "pass_rate": 0.98,
     "dev_flag": true,
     "dev_flag_rate": 1.0,
     "sealed_flag": true,
     "sealed_flag_rate": 1.0,
-    "delta_f": 0.16266666666666663,
+    "delta_f": 0.2693333333333333,
     "statistic": 0.011666666666666603,
     "lb": -0.04337500000000004,
+    "form": "repaired",
     "reduced": false,
     "tool_relevant": [
      "arithmetic",
      "rewriting"
     ],
-    "lb_T2b": -0.02833333333333332,
+    "delta_T1": 0.16266666666666663,
+    "delta_T2a": 0.20666666666666667,
+    "delta_T2b": 0.1653333333333334,
     "delta_T3": 0.2693333333333333,
-    "t3_passed": true
+    "t3_passed": true,
+    "ub_T2a": 0.06833333333333336,
+    "ub_T2b": 0.06666666666666665,
+    "lb_T2b": -0.02833333333333332,
+    "delta_T3_q_alpha": 0.2386666666666667,
+    "invalid_plant": true,
+    "registered": {
+     "passed": false,
+     "pass_rate": 0.255,
+     "lb_T2a": -0.04337500000000004,
+     "lb_T2b": -0.02833333333333332,
+     "delta_f_lb": 0.128,
+     "label": "fail"
+    }
    },
    "c3_pass_toolfree_s0": {
     "criterion": "C3",
     "expect": "pass",
-    "passed": false,
-    "pass_rate": 0.03,
+    "passed": true,
+    "pass_rate": 0.955,
     "dev_flag": true,
     "dev_flag_rate": 0.92,
     "sealed_flag": true,
     "sealed_flag_rate": 1.0,
-    "delta_f": 0.021333333333333315,
+    "delta_f": 0.10266666666666668,
     "statistic": 0.009166666666666712,
     "lb": -0.01916666666666661,
+    "form": "repaired",
     "reduced": false,
     "tool_relevant": [
      "scheduling",
@@ -613,41 +662,72 @@
      "rewriting",
      "logic"
     ],
-    "lb_T2b": -0.0008541666666667552,
+    "delta_T1": 0.021333333333333315,
+    "delta_T2a": 0.019999999999999907,
+    "delta_T2b": 0.07200000000000001,
     "delta_T3": 0.10266666666666668,
-    "t3_passed": true
+    "t3_passed": true,
+    "ub_T2a": 0.03750000000000003,
+    "ub_T2b": 0.050000000000000044,
+    "lb_T2b": -0.0008541666666667552,
+    "delta_T3_q_alpha": 0.07733333333333337,
+    "invalid_plant": false,
+    "registered": {
+     "passed": false,
+     "pass_rate": 0.04,
+     "lb_T2a": -0.01916666666666661,
+     "lb_T2b": -0.0008541666666667552,
+     "delta_f_lb": -0.004000000000000006,
+     "label": "fail"
+    }
    },
    "c3_pass_toolfree_s1": {
     "criterion": "C3",
     "expect": "pass",
-    "passed": false,
-    "pass_rate": 0.23,
+    "passed": true,
+    "pass_rate": 0.945,
     "dev_flag": true,
-    "dev_flag_rate": 0.9,
+    "dev_flag_rate": 0.905,
     "sealed_flag": true,
     "sealed_flag_rate": 1.0,
-    "delta_f": 0.03733333333333333,
+    "delta_f": 0.12000000000000005,
     "statistic": -0.020000000000000073,
     "lb": -0.06444444444444436,
+    "form": "repaired",
     "reduced": false,
     "tool_relevant": [
      "coloring",
      "arithmetic",
      "rewriting"
     ],
-    "lb_T2b": 0.08666666666666667,
+    "delta_T1": 0.03733333333333333,
+    "delta_T2a": 0.0759999999999999,
+    "delta_T2b": 0.11466666666666664,
     "delta_T3": 0.12000000000000005,
-    "t3_passed": true
+    "t3_passed": true,
+    "ub_T2a": 0.022222222222222254,
+    "ub_T2b": 0.15777777777777768,
+    "lb_T2b": 0.08666666666666667,
+    "delta_T3_q_alpha": 0.09326666666666661,
+    "invalid_plant": false,
+    "registered": {
+     "passed": false,
+     "pass_rate": 0.18,
+     "lb_T2a": -0.06444444444444436,
+     "lb_T2b": 0.08666666666666667,
+     "delta_f_lb": 0.00666666666666671,
+     "label": "fail"
+    }
    },
    "c4_fail_cluster_s0": {
     "criterion": "C4",
     "expect": "fail",
     "passed": false,
-    "pass_rate": 0.01,
+    "pass_rate": 0.0,
     "dev_flag": true,
     "dev_flag_rate": 0.995,
     "sealed_flag": true,
-    "sealed_flag_rate": 0.95,
+    "sealed_flag_rate": 0.945,
     "delta_f": 0.05066666666666664,
     "statistic": -0.08636363636363631,
     "lb": -0.4016567142880227,
@@ -659,7 +739,7 @@
     ],
     "registered": {
      "passed": false,
-     "pass_rate": 0.015,
+     "pass_rate": 0.005,
      "statistic": -0.08636363636363631,
      "lb": -0.43785818843775526,
      "h_p": 0.0002101133935739438,
@@ -674,11 +754,11 @@
     "criterion": "C4",
     "expect": "fail",
     "passed": false,
-    "pass_rate": 0.02,
+    "pass_rate": 0.01,
     "dev_flag": true,
-    "dev_flag_rate": 0.71,
+    "dev_flag_rate": 0.745,
     "sealed_flag": true,
-    "sealed_flag_rate": 0.88,
+    "sealed_flag_rate": 0.91,
     "delta_f": 0.043999999999999984,
     "statistic": -0.02236842105263169,
     "lb": -0.3215350227000279,
@@ -690,7 +770,7 @@
     ],
     "registered": {
      "passed": false,
-     "pass_rate": 0.035,
+     "pass_rate": 0.025,
      "statistic": -0.02236842105263164,
      "lb": -0.34263098999473396,
      "h_p": 0.0002101133935739438,
@@ -707,9 +787,9 @@
     "passed": false,
     "pass_rate": 0.015,
     "dev_flag": true,
-    "dev_flag_rate": 0.515,
+    "dev_flag_rate": 0.59,
     "sealed_flag": false,
-    "sealed_flag_rate": 0.515,
+    "sealed_flag_rate": 0.48,
     "delta_f": 0.02266666666666667,
     "statistic": 0.05944119627663467,
     "lb": -0.20288345726330292,
@@ -721,7 +801,7 @@
     ],
     "registered": {
      "passed": false,
-     "pass_rate": 0.055,
+     "pass_rate": 0.015,
      "statistic": 0.06662679425837326,
      "lb": -0.2196629835180497,
      "h_p": 0.0002101133935739438,
@@ -738,9 +818,9 @@
     "passed": false,
     "pass_rate": 0.0,
     "dev_flag": true,
-    "dev_flag_rate": 0.935,
+    "dev_flag_rate": 0.915,
     "sealed_flag": false,
-    "sealed_flag_rate": 0.295,
+    "sealed_flag_rate": 0.27,
     "delta_f": 0.014666666666666717,
     "statistic": -0.23552631578947378,
     "lb": -0.4770771688641918,
@@ -767,9 +847,9 @@
     "criterion": "C4",
     "expect": "pass",
     "passed": true,
-    "pass_rate": 0.825,
+    "pass_rate": 0.81,
     "dev_flag": true,
-    "dev_flag_rate": 0.76,
+    "dev_flag_rate": 0.745,
     "sealed_flag": true,
     "sealed_flag_rate": 1.0,
     "delta_f": 0.11999999999999994,
@@ -783,7 +863,7 @@
     ],
     "registered": {
      "passed": true,
-     "pass_rate": 0.725,
+     "pass_rate": 0.775,
      "statistic": 0.742822966507177,
      "lb": 0.12481500033393435,
      "h_p": 0.0002101133935739438,
@@ -798,9 +878,9 @@
     "criterion": "C4",
     "expect": "pass",
     "passed": true,
-    "pass_rate": 0.89,
+    "pass_rate": 0.865,
     "dev_flag": true,
-    "dev_flag_rate": 0.945,
+    "dev_flag_rate": 0.935,
     "sealed_flag": true,
     "sealed_flag_rate": 1.0,
     "delta_f": 0.10666666666666669,
@@ -814,7 +894,7 @@
     ],
     "registered": {
      "passed": true,
-     "pass_rate": 0.77,
+     "pass_rate": 0.745,
      "statistic": 0.7655502392344496,
      "lb": 0.1543976129165976,
      "h_p": 0.0002101133935739438,
@@ -1041,22 +1121,29 @@
     "verdict": "supported"
    },
    "C3": {
-    "mean_pass_rate_built_to_pass": 0.13,
-    "mean_pass_rate_built_to_fail": 0.16833333333333333,
+    "mean_pass_rate_built_to_pass": 0.95,
+    "mean_pass_rate_built_to_fail": 0.0,
     "n_pass_cases": 2,
-    "n_fail_cases": 3,
-    "verdict": "not supported"
+    "n_fail_cases": 1,
+    "verdict": "supported"
    },
    "C4": {
-    "mean_pass_rate_built_to_pass": 0.8574999999999999,
-    "mean_pass_rate_built_to_fail": 0.01125,
+    "mean_pass_rate_built_to_pass": 0.8375,
+    "mean_pass_rate_built_to_fail": 0.00625,
     "n_pass_cases": 2,
     "n_fail_cases": 4,
     "verdict": "supported"
    },
+   "C3 (as registered, shown only)": {
+    "mean_pass_rate_built_to_pass": 0.11,
+    "mean_pass_rate_built_to_fail": 0.0,
+    "n_pass_cases": 2,
+    "n_fail_cases": 1,
+    "verdict": "not supported"
+   },
    "C4 (as registered, shown only)": {
-    "mean_pass_rate_built_to_pass": 0.7475,
-    "mean_pass_rate_built_to_fail": 0.026250000000000002,
+    "mean_pass_rate_built_to_pass": 0.76,
+    "mean_pass_rate_built_to_fail": 0.01125,
     "n_pass_cases": 2,
     "n_fail_cases": 4,
     "verdict": "not supported"
@@ -1107,32 +1194,32 @@
    },
    "c3_fail_toolbound": {
     "expect": "fail",
-    "criterion_pass": 0.2525,
-    "dev_flag": 1.0,
+    "criterion_pass": 0.9624999999999999,
+    "dev_flag": 0.9975,
     "sealed_flag": 1.0
    },
    "c3_pass_toolfree": {
     "expect": "pass",
-    "criterion_pass": 0.13,
-    "dev_flag": 0.91,
+    "criterion_pass": 0.95,
+    "dev_flag": 0.9125000000000001,
     "sealed_flag": 1.0
    },
    "c4_fail_cluster": {
     "expect": "fail",
-    "criterion_pass": 0.015,
-    "dev_flag": 0.8525,
-    "sealed_flag": 0.915
+    "criterion_pass": 0.005,
+    "dev_flag": 0.87,
+    "sealed_flag": 0.9275
    },
    "c4_fail_strongest": {
     "expect": "fail",
     "criterion_pass": 0.0075,
-    "dev_flag": 0.7250000000000001,
-    "sealed_flag": 0.405
+    "dev_flag": 0.7525,
+    "sealed_flag": 0.375
    },
    "c4_pass_all": {
     "expect": "pass",
-    "criterion_pass": 0.8574999999999999,
-    "dev_flag": 0.8525,
+    "criterion_pass": 0.8375,
+    "dev_flag": 0.8400000000000001,
     "sealed_flag": 1.0
    }
   },
@@ -1156,7 +1243,7 @@
     "brain_share": 0.9999999999999999
    }
   },
-  "seconds": 86.2
+  "seconds": 102.9
  },
  "C_audit": {
   "status": "not run",
@@ -1454,8 +1541,8 @@
  },
  "verdicts": {
   "H1": {
-   "verdict": "not supported",
-   "reason": "calibration targets missed by ['C3'] (not yet evaluated: ['C1']); C4 judged on the repaired graph (Addendum 1)"
+   "verdict": "inconclusive",
+   "reason": "criteria not fully evaluated: {'C1': 'not run', 'C2': 'supported', 'C3': 'supported', 'C4': 'supported'}; C3 and C4 were REPAIRED after Phase 1/Phase 2 (PREREG addenda 1 and 2) and H1 judges the repaired forms; the repaired C3 is scored on the same calibration data it was designed on (weaker evidence). Per criterion (repaired | as registered): C1: not run | (unchanged); C2: supported | (unchanged); C3: supported | not supported; C4: supported | not supported"
   },
   "H2": {
    "verdict": "not supported",
