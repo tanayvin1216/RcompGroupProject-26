@@ -49,3 +49,8 @@ W1130 05:14:28.907000 61932 .venv/lib/python3.12/site-packages/torch/distributed
   outputs = func(self, *args, **kwargs)
 [audit main_loop_0] t=211s
 [audit main_loop_1] t=213s
+[audit main_loop_2] t=414s
+[audit fb_loop_0] t=679s
+[audit fb_loop_1] t=908s
+[audit fb_loop_2] t=1129s
+phase3 done ['audit', 'single'] 1129.0159690380096

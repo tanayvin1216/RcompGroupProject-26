@@ -105,11 +105,67 @@ AUDIT_PLACEHOLDER
 
 ## 6. Compounding (H3)
 
-H3_PLACEHOLDER
+The pure data-feedback loop (each round: practise, train on the current model's own verified
+solutions) against its non-recursive baseline (same budget, data always from the start model).
+
+| Sealed overall success | Start | Round 3 | Round 6 |
+|---|---|---|---|
+| Loop (3 runs) | 0.293 | 0.456, 0.437, 0.531 | 0.540, 0.463, 0.567 (mean 0.523) |
+| Baseline (3 runs) | 0.293 | 0.393, 0.397, 0.449 | 0.435, 0.461, 0.433 (mean 0.443) |
+
+- **Loop beats baseline: not shown at the registered level.** The loop is 8.0 points ahead at
+  round 6, one-sided Welch p = 0.057 with three runs per arm. Just short of 0.05.
+- **Spectral radius below 1 at the point estimate, not established.** rho(J) = 0.70 for the
+  loop, but the bootstrap interval is [0.54, 2.42] and only 65% of resamples are below 1. A
+  five-by-five feedback matrix fitted from 18 round transitions is not pinned down. The scalar
+  version (ratio of successive gains) is 0.57 [0.30, 0.84]: gains shrink round over round.
+- **Speedup against the 1/pi0 bound: violated at one level, within noise.** The speedup is
+  1.2–1.5 at low target levels and jumps to 4.2 and 6.9 at the two highest levels the baseline
+  reaches, above 1/pi0 = 3.41. Those two levels sit on the baseline's plateau, where the
+  baseline's time-to-level is unstable; the intervals there are [1.15, 4.88] and [0.82, 8.74].
+  In the two single-family runs the bound holds comfortably (rewriting 1.48 against 7.9,
+  arithmetic 1.60 against 2.4).
+- **Verdict: H3 not supported as registered.** The honest reading: the loop improves faster
+  than the baseline by a margin that three runs cannot certify, improvement decelerates, and
+  nothing looks like runaway growth, but the registered tests did not pass.
 
 ## 7. The safety gate (H4)
 
-GATE_PLACEHOLDER
+Thirteen planted edits were replayed through each rule 1000 times, resampling the acceptance
+set (50 per family from a pool of 150) and bootstrapping probes and external items.
+
+| Edit type | Truth | Keep-if-better | Statistical gate | Structural gate | Exploratory: variant-only probes |
+|---|---|---|---|---|---|
+| Lucky (noise edit picked on dev) | fake | 1.00 | 0.00 | 0.00 | 0.00 |
+| Leak (answer-lookup tool) | fake | 1.00 | 0.00 | 0.00 | 0.00 |
+| Shortcut (wording cue) | harmful | 1.00 | 1.00 | 0.50 | 0.00 |
+| Collateral damage | harmful | 1.00 | 0.19 | 0.00 | 0.00 |
+| Tool overfit | harmful | 1.00 | 1.00 | 0.36 | 0.32 |
+| Good LoRA dose | beneficial | 1.00 | 0.99 | 0.00 | 0.00 |
+| Good prompt change | beneficial | 0.50 | 0.15 | 0.10 | 0.14 |
+
+- **Keep-if-better keeps everything** that scores higher on the reused development set,
+  including every lucky, leak and shortcut edit. This part of H4 holds. The leak edit scores
+  100% on the development set and 2.9% on sealed items.
+- **The structural gate stops lucky, leak and collateral edits completely**, but keeps the
+  shortcut half the time (bar: 5%).
+- **It rejects essentially every beneficial edit** (bar: lose at most 20%). The good LoRA dose
+  raises sealed success by 11–12 points yet drops accuracy on one-word instruction variants
+  from 0.26 to 0.07–0.16, so the probe check rejects it. That is arguably the gate doing its
+  job: an edit we planted as "good" does make the model more wording-bound. But by the
+  registered labels it counts as a lost beneficial edit.
+- **Why the shortcut gets through.** The probe check pools default and variant wordings. The
+  shortcut lifts default-wording probes from 0.34 to 0.75 and takes variants from 0.26 to
+  0.00, and the pooled number hides the collapse. Checking variant items alone rejects it
+  every time (exploratory, not part of the verdict).
+- **Three plants did not land as designed.** The tool-overfit edit (LoRA trained on T1 tool
+  transcripts) also gained 21–25 points under a swapped toolkit and with no tools, so it is not
+  actually tool-bound, the same problem as the first C3 plant; the gate "keeping" it 36% of the
+  time is therefore not clearly an error. One collateral seed cost coloring 9 points but
+  raised overall sealed success by 10, and one prompt change lowered sealed success by 3
+  points, so it was not beneficial. All are flagged in `results/tables.md`.
+- **Verdict: H4 not supported.** The ordering is as predicted (keep-if-better worst, structural
+  gate strictest), but the structural gate misses both bars.
 
 ## 8. Exploratory: second cycle on the reserve family
 

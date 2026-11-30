@@ -1,0 +1,15 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+W1130 05:33:32.644000 77438 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:23,  3.46it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 831.38it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/Users/tanayvinaykya/GroupProject/RcompGroupProject-26/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py:361: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+[cycle2-loop0] r1 verified=21 f=0.373 t=21s
+[cycle2-loop0] r2 verified=66 f=0.467 t=41s
+[cycle2-loop0] r3 verified=78 f=0.527 t=61s
+[cycle2 start] [0.12666666666666668, 0.37333333333333335, 0.4666666666666667, 0.5266666666666666] t=61s
+[cycle2-loop0] r1 verified=26 f=0.433 t=24s
+[cycle2-loop0] r2 verified=70 f=0.620 t=44s
+[cycle2-loop0] r3 verified=101 f=0.693 t=69s
+[cycle2 run:fb_loop_0] [0.15333333333333332, 0.43333333333333335, 0.62, 0.6933333333333334] t=130s
+[cycle2-loop0] r1 verified=53 f=0.460 t=24s
