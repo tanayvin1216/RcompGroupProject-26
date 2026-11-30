@@ -40,7 +40,9 @@ def c1(loop_f: dict, base_f: dict, alpha: float = 0.05,
         t = sps.ttest_ind(a, b, equal_var=False, alternative="greater")
         va, vb = a.var(ddof=1) / a.size, b.var(ddof=1) / b.size
         df = (va + vb) ** 2 / (va ** 2 / (a.size - 1) + vb ** 2 / (b.size - 1)) if va + vb > 0 else np.nan
-        p = float(t.pvalue) if np.isfinite(t.pvalue) else (0.0 if a.mean() > b.mean() else 1.0)
+        # both arms with zero spread (e.g. a run-resample drawing one run three times): the
+        # Welch test is undefined; count it conservatively as not rejected
+        p = float(t.pvalue) if np.isfinite(t.pvalue) else 1.0
         per[r] = {"delta": float(a.mean() - b.mean()), "t": float(t.statistic), "df": float(df),
                   "p": p, "rejected": bool(p < alpha), "n_loop": a.size, "n_base": b.size}
     passed = bool(rs) and all(per[r]["rejected"] for r in rs)
@@ -293,11 +295,11 @@ def _is_run_series(d) -> bool:
             and all(isinstance(v, np.ndarray) and v.ndim == 1 for v in d.values()))
 
 
-def _resample(obj, item_idx: dict, run_idx_fn, rng):
+def _resample(obj, idx_fn, run_idx_fn, rng):
     if _is_results(obj):
         out = {}
         for u, a in obj.items():
-            x = a if u not in item_idx else (a[..., item_idx[u]])
+            x = a[..., idx_fn(u, a.shape[-1])]
             if x.ndim == 2 and x.shape[0] > 1:
                 x = x[run_idx_fn(x.shape[0])]
             out[u] = x
@@ -306,30 +308,19 @@ def _resample(obj, item_idx: dict, run_idx_fn, rng):
         n = {v.size for v in obj.values()}
         if len(n) != 1:
             return {r: v[rng.integers(0, v.size, v.size)] for r, v in obj.items()}
-        idx = rng.integers(0, n.pop(), next(iter(obj.values())).size)
+        m = n.pop()
+        idx = rng.integers(0, m, m)
         return {r: v[idx] for r, v in obj.items()}
     if isinstance(obj, dict):
-        return {k: _resample(v, item_idx, run_idx_fn, rng) for k, v in obj.items()}
+        return {k: _resample(v, idx_fn, run_idx_fn, rng) for k, v in obj.items()}
     if isinstance(obj, (list, tuple)) and not all(isinstance(x, str) for x in obj):
-        return type(obj)(_resample(v, item_idx, run_idx_fn, rng) for v in obj)
+        return type(obj)(_resample(v, idx_fn, run_idx_fn, rng) for v in obj)
     return obj
 
 
-def _find_item_counts(obj, acc: dict):
-    if _is_results(obj):
-        for u, a in obj.items():
-            acc.setdefault(u, a.shape[-1])
-    elif isinstance(obj, dict) and not _is_run_series(obj):
-        for v in obj.values():
-            _find_item_counts(v, acc)
-    elif isinstance(obj, (list, tuple)):
-        for v in obj:
-            _find_item_counts(v, acc)
-    return acc
-
-
 def criteria_pass_rate(criterion: Callable[..., dict], inputs: dict, n_outer: int = 200,
-                       n_inner: int = 300, rng: Optional[np.random.Generator] = None) -> dict:
+                       n_inner: int = 300, rng: Optional[np.random.Generator] = None,
+                       flags: Sequence[str] = ()) -> dict:
     """Planted-case calibration (proposal §5 Phase 2: "pass rates come from resampling
     items and seeds"; H1).
 
@@ -340,7 +331,12 @@ def criteria_pass_rate(criterion: Callable[..., dict], inputs: dict, n_outer: in
         (runs, items) arrays or ``round -> per-run array`` dicts (C1), resampling runs.
       * INNER: the criterion is then run on that data set, and its own bootstrap (``n_inner``
         replicates) computes the LB that drives the pass/fail decision.
-    Returns the fraction of outer data sets on which the criterion PASSES.
+    Returns the fraction of outer data sets on which the criterion PASSES, plus the rate at
+    which each boolean key named in ``flags`` is true in the criterion's output (so
+    comparators can be scored on exactly the same outer data sets).
+    Item indices are drawn once per (family, item count) per outer replicate, so results
+    dicts of the same size (e.g. all sealed systems) stay paired while a smaller set (e.g.
+    the development set) gets its own draw.
 
     ``inputs`` are the criterion's keyword arguments. Results dicts are detected as
     ``dict[str, ndarray]``; other values (W, family lists, alpha) are passed unchanged.
@@ -349,11 +345,16 @@ def criteria_pass_rate(criterion: Callable[..., dict], inputs: dict, n_outer: in
     more faithful alternative (see scripts/power_sim.py).
     """
     rng = np.random.default_rng() if rng is None else rng
-    n_items = _find_item_counts(inputs, {})
     params = inspect.signature(criterion).parameters
     passes = []
+    flag_hits = {k: [] for k in flags}
     for _ in range(n_outer):
-        item_idx = {u: rng.integers(0, n, n) for u, n in n_items.items()}
+        item_cache = {}
+
+        def idx_fn(u, n):
+            if (u, n) not in item_cache:
+                item_cache[(u, n)] = rng.integers(0, n, n)
+            return item_cache[(u, n)]
         run_cache = {}
 
         def run_idx_fn(r):
@@ -361,12 +362,20 @@ def criteria_pass_rate(criterion: Callable[..., dict], inputs: dict, n_outer: in
                 run_cache[r] = rng.integers(0, r, r)
             return run_cache[r]
 
-        kw = _resample(inputs, item_idx, run_idx_fn, rng)
+        kw = _resample(inputs, idx_fn, run_idx_fn, rng)
         if "n_boot" in params:
             kw["n_boot"] = n_inner
         if "rng" in params:
             kw["rng"] = rng
-        passes.append(bool(criterion(**kw)["passed"]))
+        out = criterion(**kw)
+        passes.append(bool(out["passed"]))
+        for k in flags:
+            v = out.get(k)
+            flag_hits[k].append(np.nan if v is None else float(bool(v)))
     p = np.array(passes)
-    return {"pass_rate": float(p.mean()), "n_outer": n_outer, "n_inner": n_inner,
-            "mc_se": float(np.sqrt(p.mean() * (1 - p.mean()) / n_outer))}
+    res = {"pass_rate": float(p.mean()), "n_outer": n_outer, "n_inner": n_inner,
+           "mc_se": float(np.sqrt(p.mean() * (1 - p.mean()) / n_outer))}
+    for k in flags:
+        arr = np.array(flag_hits[k], float)
+        res[f"{k}_rate"] = float(np.nanmean(arr)) if np.isfinite(arr).any() else None
+    return res

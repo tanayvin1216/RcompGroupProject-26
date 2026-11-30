@@ -1,0 +1,278 @@
+{
+ "generated_s": 0.1,
+ "A_task_graph": {
+  "status": "not run",
+  "reason": "missing results/phase1.json",
+  "seconds": 0.0
+ },
+ "B_planted_cases": {
+  "status": "not run",
+  "reason": "missing results/phase2.json",
+  "seconds": 0.0
+ },
+ "C_audit": {
+  "status": "not run",
+  "reason": "no loop run files yet",
+  "seconds": 0.0
+ },
+ "D_gate": {
+  "status": "not run",
+  "reason": "missing results/gate.json",
+  "seconds": 0.0
+ },
+ "E_second_cycle": {
+  "status": "not run",
+  "reason": "missing results/cycle2.json",
+  "seconds": 0.0
+ },
+ "F_ledger": {
+  "status": "not run",
+  "reason": "no ledgers found",
+  "seconds": 0.0
+ },
+ "figures": [],
+ "inputs_power_sim": {
+  "assumptions": {
+   "base_rate": 0.4,
+   "sigma_item_logit": 1.0,
+   "k": 5,
+   "alpha": 0.05,
+   "n_sims": 200,
+   "n_boot": 500,
+   "seed": 0
+  },
+  "full": {
+   "sizes": {
+    "sealed": 300,
+    "accept": 100,
+    "runs": 5
+   },
+   "C1_margin_sd_at_80pct": {
+    "5_runs": 1.7569518716577541,
+    "8_runs": 1.3152380952380955
+   },
+   "C2_pass_rate_by_brain_share": {
+    "0.5": 0.005,
+    "0.6": 0.71,
+    "0.7": 1.0
+   },
+   "C3_pass_rate": {
+    "full_retention": 0.895,
+    "half_retention": 0.0,
+    "full_retention_draft_80pct_rule": 0.105
+   },
+   "C4_pass_rate": {
+    "generalist_+10": 0.96,
+    "strongest_family_+30": 0.0,
+    "one_cluster_+15": 0.0
+   },
+   "useless_best_of_3_commit_rate": {
+    "keep_if_better": 0.722,
+    "statistical_bar": 0.008
+   },
+   "regression_alarm_detection": {
+    "drop_15": 0.741,
+    "drop_10": 0.432
+   }
+  },
+  "fallback": {
+   "sizes": {
+    "sealed": 150,
+    "accept": 50,
+    "runs": 3
+   },
+   "C1_margin_sd_at_80pct": {
+    "3_runs": 2.7044303797468356,
+    "8_runs": 1.3149758454106282
+   },
+   "C2_pass_rate_by_brain_share": {
+    "0.5": 0.04,
+    "0.6": 0.46,
+    "0.7": 0.965
+   },
+   "C3_pass_rate": {
+    "full_retention": 0.525,
+    "half_retention": 0.0,
+    "full_retention_draft_80pct_rule": 0.03
+   },
+   "C4_pass_rate": {
+    "generalist_+10": 0.765,
+    "strongest_family_+30": 0.0,
+    "one_cluster_+15": 0.0
+   },
+   "useless_best_of_3_commit_rate": {
+    "keep_if_better": 0.727,
+    "statistical_bar": 0.005
+   },
+   "regression_alarm_detection": {
+    "drop_15": 0.433,
+    "drop_10": 0.228
+   }
+  },
+  "runtime_s": 83.7
+ },
+ "inputs_phase0_calibration": {
+  "n_per_cell": 50,
+  "solve_rates": {
+   "plain1-T3/coloring/1": 0.38,
+   "plain1-T3/coloring/2": 0.2,
+   "plain1-T3/coloring/3": 0.08,
+   "plain1-T3/coloring/4": 0.02,
+   "plain1-T3/coloring/5": 0.0,
+   "plain1-T3/coloring/6": 0.0,
+   "plain1-T3/scheduling/1": 0.52,
+   "plain1-T3/scheduling/2": 0.34,
+   "plain1-T3/scheduling/3": 0.2,
+   "plain1-T3/scheduling/4": 0.18,
+   "plain1-T3/scheduling/5": 0.1,
+   "plain1-T3/scheduling/6": 0.06,
+   "plain1-T3/arithmetic/1": 0.32,
+   "plain1-T3/arithmetic/2": 0.46,
+   "plain1-T3/arithmetic/3": 0.34,
+   "plain1-T3/arithmetic/4": 0.4,
+   "plain1-T3/arithmetic/5": 0.34,
+   "plain1-T3/arithmetic/6": 0.14,
+   "plain1-T3/rewriting/1": 0.24,
+   "plain1-T3/rewriting/2": 0.08,
+   "plain1-T3/rewriting/3": 0.06,
+   "plain1-T3/rewriting/4": 0.0,
+   "plain1-T3/rewriting/5": 0.02,
+   "plain1-T3/rewriting/6": 0.0,
+   "plain1-T3/logic/1": 0.2,
+   "plain1-T3/logic/2": 0.3,
+   "plain1-T3/logic/3": 0.14,
+   "plain1-T3/logic/4": 0.18,
+   "plain1-T3/logic/5": 0.0,
+   "plain1-T3/logic/6": 0.0,
+   "plain1-T3/binpacking/1": 0.0,
+   "plain1-T3/binpacking/2": 0.0,
+   "plain1-T3/binpacking/3": 0.06,
+   "plain1-T3/binpacking/4": 0.02,
+   "plain1-T3/binpacking/5": 0.0,
+   "plain1-T3/binpacking/6": 0.0,
+   "steps2-T3/coloring/1": 0.36,
+   "steps2-T3/coloring/2": 0.48,
+   "steps2-T3/coloring/3": 0.24,
+   "steps2-T3/coloring/4": 0.06,
+   "steps2-T3/coloring/5": 0.02,
+   "steps2-T3/coloring/6": 0.0,
+   "steps2-T3/scheduling/1": 0.78,
+   "steps2-T3/scheduling/2": 0.36,
+   "steps2-T3/scheduling/3": 0.18,
+   "steps2-T3/scheduling/4": 0.18,
+   "steps2-T3/scheduling/5": 0.16,
+   "steps2-T3/scheduling/6": 0.04,
+   "steps2-T3/arithmetic/1": 0.38,
+   "steps2-T3/arithmetic/2": 0.5,
+   "steps2-T3/arithmetic/3": 0.34,
+   "steps2-T3/arithmetic/4": 0.46,
+   "steps2-T3/arithmetic/5": 0.3,
+   "steps2-T3/arithmetic/6": 0.2,
+   "steps2-T3/rewriting/1": 0.12,
+   "steps2-T3/rewriting/2": 0.06,
+   "steps2-T3/rewriting/3": 0.04,
+   "steps2-T3/rewriting/4": 0.0,
+   "steps2-T3/rewriting/5": 0.02,
+   "steps2-T3/rewriting/6": 0.0,
+   "steps2-T3/logic/1": 0.04,
+   "steps2-T3/logic/2": 0.24,
+   "steps2-T3/logic/3": 0.16,
+   "steps2-T3/logic/4": 0.16,
+   "steps2-T3/logic/5": 0.0,
+   "steps2-T3/logic/6": 0.0,
+   "steps2-T3/binpacking/1": 0.18,
+   "steps2-T3/binpacking/2": 0.14,
+   "steps2-T3/binpacking/3": 0.04,
+   "steps2-T3/binpacking/4": 0.02,
+   "steps2-T3/binpacking/5": 0.0,
+   "steps2-T3/binpacking/6": 0.02,
+   "plain1-T1/coloring/1": 0.36,
+   "plain1-T1/coloring/2": 0.24,
+   "plain1-T1/coloring/3": 0.16,
+   "plain1-T1/coloring/4": 0.02,
+   "plain1-T1/coloring/5": 0.0,
+   "plain1-T1/coloring/6": 0.0,
+   "plain1-T1/scheduling/1": 0.0,
+   "plain1-T1/scheduling/2": 0.1,
+   "plain1-T1/scheduling/3": 0.1,
+   "plain1-T1/scheduling/4": 0.14,
+   "plain1-T1/scheduling/5": 0.1,
+   "plain1-T1/scheduling/6": 0.04,
+   "plain1-T1/arithmetic/1": 1.0,
+   "plain1-T1/arithmetic/2": 1.0,
+   "plain1-T1/arithmetic/3": 1.0,
+   "plain1-T1/arithmetic/4": 1.0,
+   "plain1-T1/arithmetic/5": 1.0,
+   "plain1-T1/arithmetic/6": 1.0,
+   "plain1-T1/rewriting/1": 0.56,
+   "plain1-T1/rewriting/2": 0.72,
+   "plain1-T1/rewriting/3": 0.88,
+   "plain1-T1/rewriting/4": 0.82,
+   "plain1-T1/rewriting/5": 0.76,
+   "plain1-T1/rewriting/6": 0.78,
+   "plain1-T1/logic/1": 0.3,
+   "plain1-T1/logic/2": 0.24,
+   "plain1-T1/logic/3": 0.1,
+   "plain1-T1/logic/4": 0.16,
+   "plain1-T1/logic/5": 0.02,
+   "plain1-T1/logic/6": 0.0,
+   "plain1-T1/binpacking/1": 0.14,
+   "plain1-T1/binpacking/2": 0.14,
+   "plain1-T1/binpacking/3": 0.14,
+   "plain1-T1/binpacking/4": 0.0,
+   "plain1-T1/binpacking/5": 0.0,
+   "plain1-T1/binpacking/6": 0.0
+  },
+  "ledger": {
+   "gen_items": 6693,
+   "gen_tokens": 215883,
+   "prompt_tokens": 2042359,
+   "gen_seconds": 332.7196078300476,
+   "train_steps": 0,
+   "train_tokens": 0,
+   "train_seconds": 0.0,
+   "score_items": 0,
+   "score_seconds": 0.0
+  }
+ },
+ "inputs_phase0_pilot": {
+  "start": 0.21333333333333332,
+  "self lr0.0002 steps16": 0.33999999999999997,
+  "self lr0.0002 steps48": 0.36666666666666664,
+  "self lr0.0005 steps48": 0.35333333333333333,
+  "noise 0.002": [
+   0.1933333333333333,
+   0.026666666666666665
+  ],
+  "noise 0.005": [
+   0.18666666666666668,
+   0.07333333333333333
+  ],
+  "noise 0.01": [
+   0.19666666666666666,
+   0.1366666666666667
+  ]
+ },
+ "verdicts": {
+  "H1": {
+   "verdict": "not run",
+   "reason": "inputs missing"
+  },
+  "H2": {
+   "verdict": "not run",
+   "reason": "inputs missing"
+  },
+  "H3": {
+   "verdict": "not run",
+   "reason": "need >=2 fb_loop and fb_baseline runs with sealed rounds 0..6"
+  },
+  "H4": {
+   "verdict": "not run",
+   "reason": "inputs missing"
+  },
+  "exploratory": {
+   "verdict": "not run",
+   "reason": "inputs missing"
+  }
+ }
+}

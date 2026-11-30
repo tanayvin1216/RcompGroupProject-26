@@ -52,7 +52,7 @@ gate:
   seeds: 2
   n_useless: 16
   noise_scale: 0.01
-  sound_prompt: {template: careful, n_shots: 1}
+  sound_prompts: [{template: careful, n_shots: 1}, {template: plain, n_shots: 2}]
   heavy_lr_mult: 3
   heavy_steps: 96
 

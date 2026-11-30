@@ -1,6 +1,6 @@
 """Phase 1: map the task graph. Gradients of the surrogate level in adapter space, plain-SGD practice
 adapters per family (two doses, three seeds), measured transfer, H2 test, frozen graph W."""
-import json, sys, time
+import json, os, sys, time
 import numpy as np
 import torch
 from rsi.agent import with_brain
@@ -10,6 +10,10 @@ from rsi.stats.dynamics import logit_level
 from rsi.types import ALL_FAMILIES, CORE_FAMILIES
 
 cfg = load_cfg(); p1 = cfg["phase1"]
+# optional post-hoc small-step check: RSI_P1_TARGET overrides the step-size rule, RSI_P1_NOPI skips solve rates
+if os.environ.get("RSI_P1_TARGET"):
+    p1 = dict(p1, target_home=float(os.environ["RSI_P1_TARGET"]))
+NOPI = bool(os.environ.get("RSI_P1_NOPI"))
 lab = make_lab(cfg); e = lab.e
 start = start_agent(lab, cfg)
 out_path = sys.argv[1] if len(sys.argv) > 1 else "results/phase1.json"
@@ -45,6 +49,8 @@ eta = p1["target_home"] / (p1["doses"][0] * float(np.mean(np.diag(gram)[:5])))
 res["eta"] = eta
 pi_items = {f: lab.items(f, "practice", p1["n_pi"], 800000) for f in CORE_FAMILIES}
 def pis(state_agent):
+    if NOPI:
+        return np.full(5, 0.5)
     return np.array([lab.score(state_agent, pi_items[f]).mean() for f in CORE_FAMILIES])
 pi0 = pis(start)
 d_sur = np.zeros((len(p1["doses"]), p1["seeds"], 5, k6)); d_logit = np.zeros((len(p1["doses"]), p1["seeds"], 5, 5))
@@ -60,7 +66,7 @@ for ui, u in enumerate(CORE_FAMILIES):
             pi = pis(with_brain(start, lab.register(st)))
             d_pi[di, seed, ui] = pi - pi0
             d_logit[di, seed, ui] = logit_level(pi, p1["n_pi"]) - logit_level(pi0, p1["n_pi"])
-            if di == len(p1["doses"]) - 1 and seed == 0:
+            if di == len(p1["doses"]) - 1 and seed == 0 and not NOPI:
                 save_brain(lab, lab.register(st)); res.setdefault("heavy_brains", {})[u] = lab.register(st)
         print(u, seed, "d_sur", d_sur[-1, seed, ui].round(3), "d_pi", d_pi[-1, seed, ui].round(2), f"t={time.time()-t0:.0f}s", flush=True)
 
@@ -70,7 +76,7 @@ rng = np.random.default_rng(0)
 res["h2"] = {}
 for di, dose in enumerate(p1["doses"]):
     Mpred = SG.learning_matrix(core, eta * dose)
-    for name, D in (("surrogate", d_sur[di][:, :, :5]), ("logit_pi", d_logit[di])):
+    for name, D in (("surrogate", d_sur[di][:, :, :5]),) + (() if NOPI else (("logit_pi", d_logit[di]),)):
         Mm, se = D.mean(0), D.std(0, ddof=1) / np.sqrt(D.shape[0])
         h = SG.h2_test(Mpred, Mm, se, rng=rng)
         x, y = Mpred[~np.eye(5, dtype=bool)], Mm[~np.eye(5, dtype=bool)]
