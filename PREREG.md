@@ -117,7 +117,7 @@ Correction (same night, still before Phase 2 results were analysed): the logic-r
 (`h` of the start model is about 0.0001, sparsest cut {logic}). The registered C4 is then
 defined but rests on one near-zero edge. The repair and the rule for judging H1 are unchanged.
 
-## Addendum 2 (Phase 2 stop-and-fix point: C3, 01:55 on 30 Nov, before any Phase 3 C2/C3 audit data)
+## Addendum 2 (Phase 2 stop-and-fix point: C3, 01:47 on 30 Nov, before any Phase 3 C2/C3 audit data)
 
 The proposal says a criterion that misses a planted answer is repaired before the main audit.
 C2 and C4 (repaired, Addendum 1) hit their planted answers. C3 as registered did not:

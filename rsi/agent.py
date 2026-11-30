@@ -40,7 +40,7 @@ class Lab:
         self.e = engine
         self.base_seed = base_seed
         self.brains: dict[str, dict] = {}
-        self.db = sqlite3.connect(cache_path)
+        self.db = sqlite3.connect(cache_path, timeout=120)
         self.db.execute("create table if not exists gen (k text primary key, out text, transcript text)")
         self.start_brain = self.register(engine.zero_state())
         self._shots: dict = {}

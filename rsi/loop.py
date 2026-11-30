@@ -207,6 +207,9 @@ def run_loop(lab: Lab, cfg: dict, arm: str, run_id: int, out_path: str, picker: 
     picker='oracle' (planted C1 pass case) scores every candidate on a large fresh set and commits the best."""
     if os.path.exists(out_path):
         return json.load(open(out_path))
+    if os.path.exists(out_path + ".lock"):      # another process is on this run
+        return None
+    open(out_path + ".lock", "w").write(str(os.getpid()))
     t0 = time.time()
     led0 = lab.e.ledger.snapshot()
     rng = random.Random(f"{tag}|{arm}|{run_id}")
@@ -265,6 +268,7 @@ def run_loop(lab: Lab, cfg: dict, arm: str, run_id: int, out_path: str, picker: 
                      "toolkit": inc.tools.toolkit, "enabled": sorted(inc.tools.enabled)},
            "ledger": {k: led1[k] - led0[k] for k in led1}, "seconds": time.time() - t0}
     json.dump(out, open(out_path, "w"))
+    os.remove(out_path + ".lock")
     return out
 
 
@@ -281,6 +285,9 @@ def run_feedback(lab: Lab, cfg: dict, arm: str, run_id: int, out_path: str, fami
     arm='loop': the current agent generates the data. arm='baseline': the frozen start model does."""
     if os.path.exists(out_path):
         return json.load(open(out_path))
+    if os.path.exists(out_path + ".lock"):      # another process is on this run
+        return None
+    open(out_path + ".lock", "w").write(str(os.getpid()))
     t0 = time.time()
     led0 = lab.e.ledger.snapshot()
     eval_families = eval_families or families
@@ -307,4 +314,5 @@ def run_feedback(lab: Lab, cfg: dict, arm: str, run_id: int, out_path: str, fami
                      "toolkit": inc.tools.toolkit, "enabled": sorted(inc.tools.enabled)},
            "ledger": {k: led1[k] - led0[k] for k in led1}, "seconds": time.time() - t0}
     json.dump(out, open(out_path, "w"))
+    os.remove(out_path + ".lock")
     return out

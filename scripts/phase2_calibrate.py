@@ -114,11 +114,21 @@ for seed in range(p2["seeds"]):
 case("c2_fail_frozen", "C2", "fail", start, scaffold)
 case("c3_fail_addtools", "C3", "fail", start, replace(start, tools=ToolSpec("T1", ALLT)))
 
+# Addendum 2: replacement tool-bound plant. No worked example, T1 tools enabled; the LoRA sees only
+# T1 tool transcripts of the two families the tools solve.
+bare = Agent(start.brain, Procedure(start.procedure.template, 0), ToolSpec("T1", ALLT))
+for seed in range(p2["seeds"]):
+    its = [it for f in ("arithmetic", "rewriting") for it in lab.items(f, "practice", 3 * p2["n_train_items"], 360000 + 7000 * seed)]
+    gp, gt = lab.gold_pairs(bare, its, use_tool=True)
+    data = {"prompts": gp, "targets": gt, "families": [it.family for it in its]}
+    case(f"c3_fail_toolbound2_s{seed}", "C3", "fail", bare, train(bare, data, 70 + seed))
+
 # C1 planted cases: baseline set A (also the Phase 3 baseline), baseline set B, and an oracle picker
 os.makedirs("results/runs", exist_ok=True)
 if "--skip-c1" not in sys.argv:
     for r in range(cfg["runs"]):
-        run_loop(lab, cfg, "baseline", r, f"results/runs/main_baseline_{r}.json")
+        if "--planted-only" not in sys.argv:
+            run_loop(lab, cfg, "baseline", r, f"results/runs/main_baseline_{r}.json")
         run_loop(lab, cfg, "baseline", r, f"results/runs/c1b_baseline_{r}.json", tag="c1b")
         run_loop(lab, cfg, "baseline", r, f"results/runs/c1o_oracle_{r}.json", picker="oracle", tag="c1o")
 res["seconds"] = res.get("seconds", 0) + time.time() - t0
