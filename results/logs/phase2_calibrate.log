@@ -4,3 +4,23 @@ W1130 00:50:52.440000 84493 .venv/lib/python3.12/site-packages/torch/distributed
 [transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
 /Users/tanayvinaykya/GroupProject/RcompGroupProject-26/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py:361: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2Model.forward`. Use `cache` instead.
   outputs = func(self, *args, **kwargs)
+[c2_pass_weights_s0] expect=pass f_p=0.293 f_q=0.413 t=228s
+[c4_pass_all_s0] expect=pass f_p=0.293 f_q=0.413 t=228s
+[c4_fail_strongest_s0] expect=fail f_p=0.293 f_q=0.316 t=315s
+[c4_fail_cluster_s0] expect=fail f_p=0.293 f_q=0.344 t=417s
+[c3_pass_toolfree_s0] expect=pass f_p=0.293 f_q=0.396 t=923s
+[c3_fail_toolbound_s0] expect=fail f_p=0.577 f_q=0.729 t=1248s
+[c2_weakness_distilled_s0] expect=pass(known weakness) f_p=0.293 f_q=0.479 t=1372s
+[c2_order_dose1] expect=order f_p=0.293 f_q=0.633 t=1721s
+[c2_order_dose2] expect=order f_p=0.293 f_q=0.631 t=1922s
+[c2_order_dose3] expect=order f_p=0.293 f_q=0.673 t=2120s
+[c2_pass_weights_s1] expect=pass f_p=0.293 f_q=0.400 t=2236s
+[c4_pass_all_s1] expect=pass f_p=0.293 f_q=0.400 t=2236s
+[c4_fail_strongest_s1] expect=fail f_p=0.293 f_q=0.308 t=2323s
+[c4_fail_cluster_s1] expect=fail f_p=0.293 f_q=0.337 t=2430s
+[c3_pass_toolfree_s1] expect=pass f_p=0.293 f_q=0.413 t=2727s
+[c3_fail_toolbound_s1] expect=fail f_p=0.577 f_q=0.740 t=3042s
+[c2_weakness_distilled_s1] expect=pass(known weakness) f_p=0.293 f_q=0.527 t=3166s
+[c2_fail_frozen] expect=fail f_p=0.293 f_q=0.589 t=3177s
+[c3_fail_addtools] expect=fail f_p=0.293 f_q=0.577 t=3178s
+phase2 done 3177.548884868622

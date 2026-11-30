@@ -116,3 +116,34 @@ Correction (same night, still before Phase 2 results were analysed): the logic-r
 0.002, not 0, so the registered graph is near-degenerate rather than exactly disconnected
 (`h` of the start model is about 0.0001, sparsest cut {logic}). The registered C4 is then
 defined but rests on one near-zero edge. The repair and the rule for judging H1 are unchanged.
+
+## Addendum 2 (Phase 2 stop-and-fix point: C3, 01:55 on 30 Nov, before any Phase 3 C2/C3 audit data)
+
+The proposal says a criterion that misses a planted answer is repaired before the main audit.
+C2 and C4 (repaired, Addendum 1) hit their planted answers. C3 as registered did not:
+
+- **Built to pass (LoRA trained on tool-free reasoning): passed 3% and 23%.** The gain is real
+  without tools (+10 and +12 points under T3), but with any toolkit enabled the start model
+  already solves arithmetic and rewriting through the tools, so there is almost no gain left
+  to "retain" (delta_T1 = +2 and +4 points). `LB(delta_T2 - 0.5 * delta_T1) > 0` then asks
+  the lower bound of a quantity near zero to be positive, which noise alone prevents. The power
+  simulation assumed a 20-point gain under tools and did not cover this ceiling.
+- **Built to fail (LoRA trained on T1 transcripts): passed 22% and 29%.** The plant itself was
+  not tool-bound: it gained 23 and 27 points with no tools at all, because the transcripts of
+  families without a useful tool are ordinary reasoning. It is kept in the tables as an
+  invalid plant and not counted for or against the criterion.
+
+Repair, fixed here before it is applied to any audit data:
+
+- **C3 repaired.** Pass iff (i) `delta_T3 > 0` at alpha 0.05 (unchanged: the gain exists with
+  no tools) and (ii) for neither T2a nor T2b is the swap loss significant, that is, the upper
+  end of the 95% bootstrap interval of `delta_T2 - 0.5 * delta_T1` on tool-relevant families
+  is not below 0. The registered rule asked for proof that most of the gain survives a swap;
+  the repaired rule asks for proof of a tool-free gain and no proof that most of it is lost.
+- **Replacement tool-bound plant** (`c3_fail_toolbound2`): start agent with no worked example
+  and T1 tools enabled; LoRA trained only on T1 tool transcripts of arithmetic and rewriting.
+  Its gain should exist under T1 only.
+- C3 as registered is still computed and shown for every case and for the audit. H1 for C3 is
+  judged on the repaired rule with the replacement plant. This is a post-hoc repair made on
+  the calibration data it is then scored against, so its calibration result is weaker
+  evidence than C2's, and the report says so.
