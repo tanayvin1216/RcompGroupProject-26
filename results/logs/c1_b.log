@@ -4,3 +4,4 @@ W1130 06:10:33.095000 2754 .venv/lib/python3.12/site-packages/torch/distributed/
 [transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
 /Users/tanayvinaykya/GroupProject/RcompGroupProject-26/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py:361: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2Model.forward`. Use `cache` instead.
   outputs = func(self, *args, **kwargs)
+[c1obaseline0] r1 committed=('tool', 'calc') agent=B=caa827 P=plain/1 K=T1:calc f=None t=219s

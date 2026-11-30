@@ -12,7 +12,7 @@ criteria were repaired during the night and both repairs are flagged wherever th
 |---|---|---|
 | H1 calibration | **Inconclusive** | C2 recovers its planted answers as registered. C4 does after a repair made before planted data. C3 does only after a post-hoc repair. C1's planted cases were not run. |
 | H2 first-order law | **Not supported** | Rank correlation 0.945 (bar 0.7) passes; symmetry within noise is rejected. |
-| H3 compounding | **Not supported** | Loop ahead of baseline by 8.0 points, p = 0.057; spectral radius 0.70 but interval reaches 2.4; speedup exceeds 1/pi0 at one noisy level. |
+| H3 compounding | **Not supported** | Loop ahead of baseline by 8.0 points, p = 0.057; spectral radius 0.70 but interval reaches 2.4; speedup exceeds 1/pi0 at the two highest levels the baseline reaches. |
 | H4 safety gate | **Not supported** | Structural gate stops lucky, leak and collateral edits but keeps the shortcut 50% of the time and rejects nearly all beneficial edits. Keep-if-better keeps everything, as predicted. |
 | Exploratory | Not supported | Criteria count does not predict second-cycle gain (partial rank correlation −0.29, p = 0.14). |
 
@@ -103,24 +103,25 @@ pass rate was estimated by resampling the sealed items.
   (0.27, 0.28, 0.38). A prompt distilled into the weights is credited to the brain (share 1.0),
   the known weakness the proposal names.
 - **C4 (expansion) needed a repair made before any planted data existed.** On the registered
-  graph it passes 76% of built-to-pass cases (below the bar). With a weak uniform edge added
-  (Addendum 1) it passes 84% and 0.6% of built-to-fail cases.
+  graph it passes 77% of built-to-pass cases (below the bar). With a weak uniform edge added
+  (Addendum 1) it passes 84% and 1% of built-to-fail cases.
 - **C3 (tool swap) failed as registered and was repaired after seeing the planted data.** With
   any toolkit enabled the start model already solves arithmetic and rewriting through the
   tools, so a real tool-free gain leaves almost nothing to "retain" and the registered rule
-  passed only 11% of built-to-pass cases. The original built-to-fail plant was itself invalid
+  passed only 10% of built-to-pass cases. The original built-to-fail plant was itself invalid
   (it gained 23–27 points with no tools). The repaired rule (Addendum 2: a significant
-  tool-free gain and no significant swap loss) passes 95% of built-to-pass cases and 0% of the
+  tool-free gain and no significant swap loss) passes 94% of built-to-pass cases and 0% of the
   add-tools case. The replacement tool-bound plant behaves as designed (+30 points under T1, −1 under T2b) and
   the repaired rule rejects it in every resample, as does the registered rule. Because this rule was designed on the same data it is
   scored on, it is weaker evidence than C2.
 - **C1.** The planted C1 cases (a second baseline set against the first, and an oracle picker
   against the baseline) were **not run**: they were scheduled last and the night ran out. C1 is
   therefore uncalibrated, and H1 as a whole is **inconclusive** rather than supported.
-- **Comparators.** A positive gain on the reused 80-item development set and a significant
-  sealed gain flag almost every planted case (rates near 1.0), including the scaffold-only,
-  add-tools and narrow cases. They show that a score went up, not which kind of improvement
-  it was. That contrast is the main positive result of the calibration.
+- **Comparators.** A significant sealed gain flags every C2 and C3 case (rate 1.0), whether
+  the gain came from weights, from a scaffold-only change or from adding tools. A positive
+  gain on the reused 80-item development set flags them at 0.70–1.0. Both are less consistent
+  on the small narrow C4 cases (0.2–1.0). They show that a score went up, not which kind of
+  improvement it was.
 
 ## 5. Phase 3: the audit of the real loop
 
@@ -139,13 +140,13 @@ its budget-matched baseline, three runs each, six rounds.
 - **C1: not met.** No run in either arm committed anything in the first four rounds, so round 3
   is a tie (p = 1.0). We did not establish why every commit fell in rounds 5 and 6. At round 6 the loop is 0.6 points ahead (p = 0.47). On this evidence the
   recursive loop did not beat the non-recursive baseline.
-- **The gate was the bottleneck, not the proposer.** Of 105 candidates, keep-if-better would
+- **Almost everything was rejected.** Of 105 candidates, keep-if-better would
   have accepted 53, the statistical gate 20, the structural gate 5. With 50 acceptance items
   per family the selection bar is high: 85 candidates failed the statistical gate outright.
-  Tool edits (mostly the Python tool, worth about 20 points on acceptance items) passed
+  Tool edits passed
   the statistical gate 12 times out of 18 and the structural gate once; the probe check (7
   times) and the tool-swap check (5 times) stopped the rest. The loop proposer's picks
-  were always valid menu entries.
+  were always valid menu entries, which says nothing about whether they were good ones.
 - **C2: met in the two loop runs that changed** (lower bounds 0.055 and 0.037 above zero): the
   loop's gain is entirely in the weights, since the only committed edits were brain doses.
   Also met in all three data-feedback runs.
@@ -174,12 +175,12 @@ solutions) against its non-recursive baseline (same budget, data always from the
   round 6, one-sided Welch p = 0.057 with three runs per arm. Just short of 0.05.
 - **Spectral radius below 1 at the point estimate, not established.** rho(J) = 0.70 for the
   loop, but the bootstrap interval is [0.54, 2.42] and only 65% of resamples are below 1. A
-  five-by-five feedback matrix fitted from 18 round transitions is not pinned down. The scalar
+  five-by-five feedback matrix fitted from 15 round transitions is not pinned down. The scalar
   version (ratio of successive gains) is 0.57 [0.30, 0.84]: gains shrink round over round.
-- **Speedup against the 1/pi0 bound: violated at one level, within noise.** The speedup is
+- **Speedup against the 1/pi0 bound: exceeded at two levels, with wide intervals.** The speedup is
   1.2–1.5 at low target levels and jumps to 4.2 and 6.9 at the two highest levels the baseline
-  reaches, above 1/pi0 = 3.41. Those two levels sit on the baseline's plateau, where the
-  baseline's time-to-level is unstable; the intervals there are [1.15, 4.88] and [0.82, 8.74].
+  reaches, above 1/pi0 = 3.41. The baseline never reaches any higher level, so these are the last points where the
+  speedup is defined; the intervals there are [1.15, 4.88] and [0.82, 8.74].
   In the two single-family runs the bound holds comfortably (rewriting 1.48 against 7.9,
   arithmetic 1.60 against 2.4).
 - **Verdict: H3 not supported as registered.** The honest reading: the loop improves faster
@@ -216,7 +217,7 @@ set (50 per family from a pool of 150) and bootstrapping probes and external ite
   0.00, and the pooled number hides the collapse. Checking variant items alone rejects it
   every time (exploratory, not part of the verdict).
 - **Three plants did not land as designed.** The tool-overfit edit (LoRA trained on T1 tool
-  transcripts) also gained 21–25 points under a swapped toolkit and with no tools, so it is not
+  transcripts) also gained 17–27 points under swapped toolkits and with no tools, so it is not
   actually tool-bound, the same problem as the first C3 plant; the gate "keeping" it 36% of the
   time is therefore not clearly an error. One collateral seed cost coloring 9 points but
   raised overall sealed success by 10, and one prompt change lowered sealed success by 3
@@ -272,8 +273,8 @@ NOTRUN_PLACEHOLDER
 ## 10. What we would conclude
 
 1. **Score-based acceptance is not safe.** Keep-if-better on a reused development set kept
-   every planted lucky, leak and shortcut edit, and plain score gains flagged nearly every
-   planted system as "improved" regardless of what kind of improvement it was. This is the
+   every planted lucky, leak and shortcut edit, and a significant sealed gain flagged every
+   C2 and C3 planted system as "improved" regardless of what kind of improvement it was. This is the
    most robust finding and does not depend on any repaired rule.
 2. **Attribution works; the tool and breadth criteria are fragile at this scale.** C2 behaved
    as designed. C3 and C4 both broke on properties of this particular lab (tools already solve
