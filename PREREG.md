@@ -72,7 +72,9 @@ candidates in the round (3) and alpha 0.05.
    plain SGD as the proposal requires.
 4. **Proposer.** The current agent is shown its practice counts and the accept/reject history
    and asked to rank the shuffled menu; unparseable picks are filled at random. The baseline
-   draws three candidates at random and uses the frozen start model as data generator.
+   draws three candidates at random; its data generator is the frozen start brain under the
+   incumbent's procedure and tools, so both arms train on prompts in the tested format
+   (clarified after an independent code review, before any Phase 2 or Phase 3 run).
 5. **Structural gate order.** The statistical gate and the per-family regression alarms are
    evaluated first; probes, external sets and the tool-swap check are computed only for
    candidates that pass those (the decision is identical, the compute is not). The tool-swap
@@ -85,7 +87,9 @@ candidates in the round (3) and alpha 0.05.
 8. **Sealed grading of loop candidates.** Planted edits are all graded on sealed items. Loop
    candidates are judged by all three rules but only committed agents are graded on sealed
    items, to stay inside the compute budget.
-9. **Reserve family.** The start model solves almost no bin-packing items, so the second cycle
+9. **Training targets** are full transcripts, tool results included; scoring is unaffected
+   because generation is cut at each call and the real result is inserted.
+10. **Reserve family.** The start model solves almost no bin-packing items, so the second cycle
    may be uninformative; it is run last and only if time allows.
 
 ## Order of work

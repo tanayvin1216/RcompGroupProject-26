@@ -4,7 +4,7 @@ import json, os, sys, time
 from dataclasses import replace
 import numpy as np
 from rsi.agent import Agent, f_of, with_brain
-from rsi.loop import load_cfg, make_lab, start_agent, save_brain, practice, tolist, run_loop
+from rsi.loop import load_cfg, make_lab, start_agent, save_brain, load_brain, practice, tolist, run_loop
 from rsi.types import CORE_FAMILIES, TOOL_KINDS, Procedure, ToolSpec
 
 cfg = load_cfg(); p2 = cfg["phase2"]
@@ -33,11 +33,20 @@ def self_data(agent, seed, families=CORE_FAMILIES, n=None):
     return practice(lab, cfg, agent, 300000 + 7000 * seed, families, n or p2["n_train_items"])
 
 def train(agent, data, seed, steps=None, families=None):
+    tag = f"{agent.brain}|{seed}|{steps}|{families}|{len(data['prompts'])}|{hash_text(data['prompts'])}"
+    done = res.setdefault("trained", {})
+    if tag in done and os.path.exists(f"results/brains/{done[tag]}.pt"):
+        return with_brain(agent, load_brain(lab, done[tag]))
     idx = [i for i, f in enumerate(data["families"]) if families is None or f in families]
     st = e.train(lab.state(agent.brain), [data["prompts"][i] for i in idx], [data["targets"][i] for i in idx],
                  lr=cfg["lr"], steps=steps or p2["steps"], optim="adamw", seed=seed)
     b = lab.register(st); save_brain(lab, b)
+    done[tag] = b; save()
     return with_brain(agent, b)
+
+def hash_text(xs):
+    import hashlib
+    return hashlib.sha1("\n".join(xs).encode()).hexdigest()[:12]
 
 def case(name, kind, expect, p, q, extra=None):
     """Record a planted case: sealed and dev scores of p and q plus criterion-specific systems."""

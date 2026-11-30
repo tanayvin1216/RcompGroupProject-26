@@ -216,7 +216,9 @@ def run_loop(lab: Lab, cfg: dict, arm: str, run_id: int, out_path: str, picker: 
     history, rounds = [], []
     sealed = {0: tolist(lab.score_split(start, "sealed", cfg["n_sealed"]))}
     for r in range(1, cfg["rounds"] + 1):
-        gen = inc if arm == "loop" else start
+        # baseline: the frozen start model writes the data, under the incumbent's procedure and tools,
+        # so both arms train on prompts in the format the agent is tested with
+        gen = inc if arm == "loop" else replace(inc, brain=start.brain)
         data = practice(lab, cfg, gen, base + r * 1000)
         m = menu(inc)
         if menu_filter:

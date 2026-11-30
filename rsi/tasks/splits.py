@@ -49,6 +49,8 @@ def make_items(family: str, split: str, n: int, start: int = 0, difficulty: int 
                 key = a.question
             if _bucket(key) != bucket or key in seen:
                 continue
+            if split == "probe" and _bucket(b.question) != bucket:
+                continue
             seen.add(key)
             break
         else:

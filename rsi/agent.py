@@ -101,8 +101,9 @@ class Lab:
 
     # ---- running -------------------------------------------------------
     def _key(self, agent: Agent, tk, item: Item, decoy_tag: str) -> str:
-        s = "|".join([self.e.model_name, agent.brain, agent.procedure.template, str(agent.procedure.n_shots), tk.name,
-                      ",".join(sorted(tk.enabled)), decoy_tag, hashlib.sha1(item.question.encode()).hexdigest(), str(MAX_NEW)])
+        """Keyed on the exact rendered prompt, so any change to templates, tool docs or shots misses."""
+        s = "|".join([self.e.model_name, agent.brain, tk.name, ",".join(sorted(tk.enabled)), decoy_tag, str(MAX_NEW),
+                      self.e.render(self.messages(agent, item, tk))])
         return hashlib.sha1(s.encode()).hexdigest()
 
     def run(self, agent: Agent, items: list[Item], toolkit: Optional[str] = None, decoy=None, decoy_tag: str = "",

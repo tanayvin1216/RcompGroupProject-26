@@ -97,7 +97,7 @@ class Engine:
         self._loaded_hash = state_hash(self._zero)
         self.gen_batch = gen_batch
         self.train_batch = train_batch
-        self.micro_batch = 8
+        self.token_budget = 1600     # tokens per training micro-batch (bounds activation memory)
         self.ledger = Ledger()
         self.stop_ids = {self.tok.eos_token_id, self.tok.convert_tokens_to_ids("<|im_end|>"),
                          self.tok.convert_tokens_to_ids("<|endoftext|>")}
@@ -294,9 +294,8 @@ class Engine:
             p.requires_grad_(True)
             p.grad = None
         n = len(prompts)
-        order = sorted(range(n), key=lambda i: len(prompts[i]) + len(targets[i]))
-        for b in range(0, n, batch):
-            idx = order[b:b + batch]
+        lens = [self.count_tokens(p) + self.count_tokens(t) + 1 for p, t in zip(prompts, targets)]
+        for idx in self._chunks(sorted(range(n), key=lambda i: lens[i]), lens):
             ids, mask, lab = self._pack([prompts[i] for i in idx], [targets[i] for i in idx])
             (self._per_item_ll(ids, mask, lab).sum() / n).backward()
         g = torch.cat([p.grad.detach().reshape(-1).cpu() for p in ps])
@@ -311,6 +310,18 @@ class Engine:
         for n in self.names:
             out += [state[n + ".A"].reshape(-1), state[n + ".B"].reshape(-1)]
         return torch.cat(out)
+
+    def _chunks(self, idx: list[int], lens: list[int]):
+        """Split length-sorted indices into micro-batches of at most token_budget padded tokens."""
+        out, cur = [], []
+        for i in idx:
+            if cur and lens[i] * (len(cur) + 1) > self.token_budget:
+                out.append(cur)
+                cur = []
+            cur.append(i)
+        if cur:
+            out.append(cur)
+        return out
 
     # ---- training ------------------------------------------------------
     def train(self, state: dict, prompts: list[str], targets: list[str], *, lr: float, steps: Optional[int] = None,
@@ -331,6 +342,7 @@ class Engine:
         n = len(prompts)
         if steps is None:
             steps = max(1, math.ceil(n * (epochs or 1.0) / batch))
+        lens = [self.count_tokens(p) + self.count_tokens(t) + 1 for p, t in zip(prompts, targets)]
         opt = torch.optim.SGD(ps, lr=lr) if optim == "sgd" else torch.optim.AdamW(ps, lr=lr, weight_decay=0.0)
         rng = np.random.default_rng(seed)
         perm, ptr = rng.permutation(n), 0
@@ -341,19 +353,18 @@ class Engine:
             idx = perm[ptr:ptr + batch] if n >= batch else perm
             ptr += batch
             # micro-batches with gradient accumulation keep activation memory bounded
-            idx = list(idx)
+            idx = sorted((int(i) for i in idx), key=lambda i: lens[i])
             while True:
                 try:
                     opt.zero_grad(set_to_none=True)
-                    for c in range(0, len(idx), self.micro_batch):
-                        sub = idx[c:c + self.micro_batch]
+                    for sub in self._chunks(idx, lens):
                         ids, mask, lab = self._pack([prompts[i] for i in sub], [targets[i] for i in sub])
                         (-self._per_item_ll(ids, mask, lab).sum() / len(idx)).backward()
                     break
-                except RuntimeError as err:      # out of memory: halve the micro-batch and redo the step
-                    if "emory" not in str(err) or self.micro_batch <= 2:
+                except RuntimeError as err:      # out of memory: halve the token budget and redo the step
+                    if "emory" not in str(err) or self.token_budget <= 300:
                         raise
-                    self.micro_batch //= 2
+                    self.token_budget //= 2
                     torch.mps.empty_cache()
             ntok += sum(len(prompts[i]) + len(targets[i]) for i in idx) // 4
             opt.step()
