@@ -20,3 +20,30 @@ W1130 01:43:54.925000 18015 .venv/lib/python3.12/site-packages/torch/distributed
 [loop1] r2 committed=None agent=B=caa827 P=plain/1 K=T1:- f=None t=436s
 [loop1] r3 committed=None agent=B=caa827 P=plain/1 K=T1:- f=0.29333333333333333 t=616s
 [loop1] r4 committed=None agent=B=caa827 P=plain/1 K=T1:- f=None t=2484s
+[loop1] r5 committed=None agent=B=caa827 P=plain/1 K=T1:- f=None t=2797s
+[loop1] r6 committed=None agent=B=caa827 P=plain/1 K=T1:- f=0.29333333333333333 t=2958s
+[baseline1] r1 committed=None agent=B=caa827 P=plain/1 K=T1:- f=None t=143s
+[baseline1] r2 committed=None agent=B=caa827 P=plain/1 K=T1:- f=None t=289s
+[baseline1] r3 committed=None agent=B=caa827 P=plain/1 K=T1:- f=0.29333333333333333 t=406s
+[baseline1] r4 committed=None agent=B=caa827 P=plain/1 K=T1:- f=None t=558s
+[baseline1] r5 committed=('proc', 'shots', 2) agent=B=caa827 P=plain/2 K=T1:- f=None t=729s
+[baseline1] r6 committed=None agent=B=caa827 P=plain/2 K=T1:- f=0.33599999999999997 t=890s
+[loop2] r1 committed=None agent=B=caa827 P=plain/1 K=T1:- f=None t=147s
+[loop2] r2 committed=None agent=B=caa827 P=plain/1 K=T1:- f=None t=337s
+[loop2] r3 committed=None agent=B=caa827 P=plain/1 K=T1:- f=0.29333333333333333 t=492s
+[loop2] r4 committed=None agent=B=caa827 P=plain/1 K=T1:- f=None t=613s
+[loop2] r5 committed=('brain', 'uniform') agent=B=b6bc94 P=plain/1 K=T1:- f=None t=755s
+[loop2] r6 committed=None agent=B=b6bc94 P=plain/1 K=T1:- f=0.396 t=940s
+[baseline2] r1 committed=None agent=B=caa827 P=plain/1 K=T1:- f=None t=171s
+[baseline2] r2 committed=None agent=B=caa827 P=plain/1 K=T1:- f=None t=262s
+[baseline2] r3 committed=None agent=B=caa827 P=plain/1 K=T1:- f=0.29333333333333333 t=380s
+[baseline2] r4 committed=None agent=B=caa827 P=plain/1 K=T1:- f=None t=545s
+[baseline2] r5 committed=None agent=B=caa827 P=plain/1 K=T1:- f=None t=700s
+[baseline2] r6 committed=None agent=B=caa827 P=plain/1 K=T1:- f=0.29333333333333333 t=800s
+phase3 done ['menu', 'feedback'] 11859.344803094864
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+W1130 05:14:28.907000 61932 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:21,  3.53it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 836.13it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/Users/tanayvinaykya/GroupProject/RcompGroupProject-26/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py:361: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)

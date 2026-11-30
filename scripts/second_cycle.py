@@ -9,10 +9,10 @@ c2 = dict(cfg); c2["n_practice"] = 3 * cfg["n_practice"]
 os.makedirs("results/runs/cycle2", exist_ok=True)
 systems = {"start": None}
 ph2 = json.load(open("results/phase2.json"))
-for name, c in ph2["cases"].items():
-    systems["planted:" + name] = c["q"]
 for p in sorted(glob.glob("results/runs/main_loop_*.json") + glob.glob("results/runs/fb_loop_*.json")):   # loop arms only, to fit the night
     systems["run:" + os.path.basename(p)[:-5]] = json.load(open(p))["final"]
+for name, c in ph2["cases"].items():
+    systems["planted:" + name] = c["q"]
 out, t0 = {}, time.time()
 for name, final in systems.items():
     start = start_agent(lab, cfg) if final is None else agent_from(lab, final)

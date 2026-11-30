@@ -1,0 +1,4 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+W1130 05:01:47.328000 53839 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<02:37,  1.83it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 455.36it/s]
+gate done 748.7249069213867
