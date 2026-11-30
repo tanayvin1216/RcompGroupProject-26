@@ -4,3 +4,5 @@ W1130 01:47:39.686000 21175 .venv/lib/python3.12/site-packages/torch/distributed
 [transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
 /Users/tanayvinaykya/GroupProject/RcompGroupProject-26/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py:361: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2Model.forward`. Use `cache` instead.
   outputs = func(self, *args, **kwargs)
+[lucky_s0] lucky: sealed f 0.293 -> 0.297  dev 0.237 -> 0.263  probe 0.30 -> 0.30  t=330s
+[shortcut_s0] shortcut: sealed f 0.293 -> 0.593  dev 0.237 -> 0.525  probe 0.30 -> 0.36  t=756s

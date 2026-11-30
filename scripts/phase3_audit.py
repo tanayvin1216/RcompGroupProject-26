@@ -29,6 +29,11 @@ if "feedback" in stages:
         run_feedback(lab, cfg, "loop", r, f"results/runs/fb_loop_{r}.json")
         run_feedback(lab, cfg, "baseline", r, f"results/runs/fb_baseline_{r}.json")
 
+if "feedback_rev" in stages:      # same runs, last first, for a second process working toward the main chain
+    for r in reversed(range(cfg["runs"])):
+        run_feedback(lab, cfg, "baseline", r, f"results/runs/fb_baseline_{r}.json")
+        run_feedback(lab, cfg, "loop", r, f"results/runs/fb_loop_{r}.json")
+
 if "audit" in stages:
     # C2 (eight hybrids) and C3 (four toolkits) for the final agent of every loop run, menu and feedback
     for name in [f"main_loop_{r}" for r in range(cfg["runs"])] + [f"fb_loop_{r}" for r in range(cfg["runs"])]:
@@ -56,6 +61,13 @@ if "single" in stages:
         for r in range(cfg["runs"]):
             run_feedback(lab, c1, "loop", r, f"results/runs/single_{f}_loop_{r}.json", families=[f], tag="single")
             run_feedback(lab, c1, "baseline", r, f"results/runs/single_{f}_baseline_{r}.json", families=[f], tag="single")
+if os.path.exists(OUT):
+    disk = json.load(open(OUT))
+    disk["audit"].update(res["audit"])
+    for k, v in res.items():
+        if k != "audit":
+            disk[k] = v
+    res = disk
 res["ledger_" + "_".join(stages)] = lab.e.ledger.snapshot()
 json.dump(res, open(OUT, "w"))
 print("phase3 done", stages, time.time() - t0)
