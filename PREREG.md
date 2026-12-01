@@ -147,3 +147,48 @@ Repair, fixed here before it is applied to any audit data:
   judged on the repaired rule with the replacement plant. This is a post-hoc repair made on
   the calibration data it is then scored against, so its calibration result is weaker
   evidence than C2's, and the report says so.
+
+## Addendum 3 (01:25 on 1 Dec, after the report of 30 Nov, before any run below exists)
+
+The report is final for the registered study and its verdicts do not change. Everything below
+is a follow-up designed after seeing those results, and is labelled as such wherever it is
+reported. Tests are fixed here, before the runs.
+
+**E1. Replication of the compounding comparison (H3).** The registered test gave p = 0.057
+with three runs per arm. Seven new runs per arm (run ids 3 to 9) of the pure data-feedback loop
+and its baseline, same code, config and sizes, fresh practice items.
+
+- Primary: one-sided Welch test, loop above baseline, sealed overall success at round 6, on
+  the seven new runs per arm only, alpha 0.05. Because it uses none of the runs that prompted
+  it, it is a clean replication.
+- Secondary, reported with the caveat that the sample was extended after seeing p = 0.057:
+  the same test on all ten runs per arm, and the feedback matrix, its spectral radius, the
+  scalar gain ratio and the speedup against `1/pi0` re-estimated on all ten.
+- If time allows: three further runs per arm (ids 10 to 12) with 12 rounds, to see whether the
+  loop's gains keep shrinking after round 6. Descriptive only.
+
+**E2. Does self-training cost robustness to rewording?** The planted good LoRA dose lowered
+accuracy on one-word instruction variants. In every E1 run, accuracy on variant and default
+probe items (both probe sets, 200 pairs) is recorded each round; for the six registered
+feedback runs it is measured at round 6 from the saved brains.
+
+- Test 1: variant accuracy at round 6 is below the start model's, in each arm (one-sided
+  one-sample t test across the new runs, alpha 0.05).
+- Test 2: the loop loses more variant accuracy than the baseline at round 6 (two-sided Welch
+  test across the new runs, alpha 0.05). No direction predicted.
+
+**E3. Gate with variant-only probes, on fresh plants.** Gate v2 is the structural gate with one
+change: the probe check uses the variant items only (same one-sided McNemar drop test, alpha
+0.05). It was exploratory on the 30 Nov plants (seeds 0 and 1). Here it is tested on plants it
+has not seen: seeds 2 to 5 of the lucky, shortcut, collateral and good-LoRA-dose edits, built
+by the same recipes, with decisions replayed 1000 times as before.
+
+- Claim under test: gate v2 keeps at most 5% of each fake or harmful type (lucky, shortcut,
+  collateral). A plant counts only if it landed as designed on sealed items, by the same
+  `as planted` rule the analysis already uses.
+- Not claimed: that gate v2 keeps beneficial edits. On the old plants it rejected every good
+  LoRA dose, and we expect the same here; the keep rate is reported next to the registered
+  gate's.
+
+**E4. Small-step repeat of Phase 1** (listed as not run): the scripted post-hoc check with a
+step size ten times smaller, surrogate only. Descriptive.

@@ -280,8 +280,9 @@ def agent_from(lab: Lab, final: dict) -> Agent:
 # ---- the pure data-feedback loop (the loop of the notes) -------------------
 def run_feedback(lab: Lab, cfg: dict, arm: str, run_id: int, out_path: str, families=CORE_FAMILIES,
                  eval_families=None, rounds: Optional[int] = None, start: Optional[Agent] = None, tag: str = "fb",
-                 n_sealed: Optional[int] = None) -> dict:
+                 n_sealed: Optional[int] = None, on_round=None) -> dict:
     """Each round: attempt fresh practice items, keep verified solutions, train one epoch on them.
+    on_round(agent) may return extra per-round measurements; it does not affect the run.
     arm='loop': the current agent generates the data. arm='baseline': the frozen start model does."""
     if os.path.exists(out_path):
         return json.load(open(out_path))
@@ -306,6 +307,8 @@ def run_feedback(lab: Lab, cfg: dict, arm: str, run_id: int, out_path: str, fami
         inc = replace(inc, brain=lab.register(st))
         sealed[r] = tolist(lab.score_split(inc, "sealed", n_sealed, 0, eval_families))
         recs.append({"round": r, "table": data["table"], "n_verified": len(data["prompts"]), "f_sealed": f_of(toarr(sealed[r]))})
+        if on_round:
+            recs[-1].update(on_round(inc))
         print(f"[{tag}-{arm}{run_id}] r{r} verified={len(data['prompts'])} f={recs[-1]['f_sealed']:.3f} t={time.time() - t0:.0f}s", flush=True)
     save_brain(lab, inc.brain)
     led1 = lab.e.ledger.snapshot()
