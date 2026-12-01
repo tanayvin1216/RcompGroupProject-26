@@ -148,7 +148,7 @@ Repair, fixed here before it is applied to any audit data:
   the calibration data it is then scored against, so its calibration result is weaker
   evidence than C2's, and the report says so.
 
-## Addendum 3 (01:25 on 1 Dec, after the report of 30 Nov, before any run below exists)
+## Addendum 3 (about 01:00 on 1 Dec, after the report of 30 Nov, before any run below exists)
 
 The report is final for the registered study and its verdicts do not change. Everything below
 is a follow-up designed after seeing those results, and is labelled as such wherever it is

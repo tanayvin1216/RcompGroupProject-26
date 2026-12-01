@@ -102,6 +102,13 @@ h at the start model (Phase 1 pi0) = 0.0191; sparsest cut U = ['rewriting']; w0 
 | collateral collateral_s0: predicted logic, most damaged coloring | no |
 | collateral collateral_s1: predicted logic, most damaged coloring | no |
 
+### POST-HOC (not pre-registered): H2 at a 10x smaller step size
+
+| test | Spearman rho | 95% CI | symmetry p | median rel. asymmetry | slope | home ratio (mean) |
+|---|---|---|---|---|---|---|
+| surrogate/dose8 | 0.951 | [0.909, 0.960] | 0.000 | 0.264 | 0.929 | 0.828 |
+| surrogate/dose40 | 0.936 | [0.915, 0.948] | 0.000 | 0.399 | 0.775 | 0.675 |
+
 ## B_planted_cases
 
 
@@ -394,5 +401,5 @@ The EXPLORATORY gate is the registered structural gate with its probe check rest
 | phase1.json | 9300 | 229228 | 1513048 | 600 | 2472.630 |
 | phase2.json | 0 | 0 | 0 | 0 | 0.000 |
 | gate.json | 41722 | 964274 | 8918750 | 384 | 8277.546 |
-| runs (sum) | 264152 | 6534355 | 52291083 | 2148 | 26688.127 |
-| TOTAL | 315174.000 | 7727857.000 | 62722881.000 | 3132.000 | 37438.303 |
+| runs (sum) | 482033 | 11447963 | 87897349 | 3086 | 40132.467 |
+| TOTAL | 533055.000 | 12641465.000 | 98329147.000 | 4070.000 | 50882.643 |

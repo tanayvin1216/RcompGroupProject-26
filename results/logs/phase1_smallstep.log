@@ -1,0 +1,23 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+W1201 01:01:12.132000 8486 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:02<11:15,  2.34s/it]Loading weights:  96%|█████████▌| 279/290 [00:02<00:00, 153.60it/s]Loading weights: 100%|██████████| 290/290 [00:02<00:00, 115.13it/s]
+levels {'coloring': np.float64(-0.143), 'scheduling': np.float64(-0.436), 'arithmetic': np.float64(-0.254), 'rewriting': np.float64(-0.414), 'logic': np.float64(-0.138), 'binpacking': np.float64(-0.315)} 
+grad norms [2.56 2.22 3.91 2.32 1.37 2.93]
+coloring 0 d_sur [ 0.027 -0.002  0.008  0.001 -0.     0.005] d_pi [0. 0. 0. 0. 0.] t=731s
+coloring 1 d_sur [ 0.027 -0.001  0.008  0.001 -0.     0.005] d_pi [0. 0. 0. 0. 0.] t=849s
+coloring 2 d_sur [ 0.027 -0.001  0.008  0.001 -0.     0.006] d_pi [0. 0. 0. 0. 0.] t=967s
+scheduling 0 d_sur [ 0.     0.021  0.005  0.001 -0.001  0.005] d_pi [0. 0. 0. 0. 0.] t=1925s
+scheduling 1 d_sur [-0.     0.023  0.004  0.    -0.001  0.005] d_pi [0. 0. 0. 0. 0.] t=8852s
+scheduling 2 d_sur [-0.     0.024  0.004  0.001 -0.001  0.005] d_pi [0. 0. 0. 0. 0.] t=8997s
+arithmetic 0 d_sur [ 0.006  0.002  0.068  0.001 -0.002  0.008] d_pi [0. 0. 0. 0. 0.] t=9115s
+arithmetic 1 d_sur [ 0.007  0.002  0.068  0.001 -0.002  0.008] d_pi [0. 0. 0. 0. 0.] t=9243s
+arithmetic 2 d_sur [ 0.006  0.002  0.067  0.001 -0.002  0.008] d_pi [0. 0. 0. 0. 0.] t=9380s
+rewriting 0 d_sur [ 0.001 -0.     0.002  0.029 -0.     0.001] d_pi [0. 0. 0. 0. 0.] t=9492s
+rewriting 1 d_sur [ 0.001 -0.001  0.003  0.027 -0.     0.001] d_pi [0. 0. 0. 0. 0.] t=9607s
+rewriting 2 d_sur [ 0.002 -0.001  0.002  0.028 -0.     0.001] d_pi [0. 0. 0. 0. 0.] t=9721s
+logic 0 d_sur [ 0.    -0.002 -0.002 -0.     0.012  0.001] d_pi [0. 0. 0. 0. 0.] t=9842s
+logic 1 d_sur [ 0.    -0.001 -0.002  0.     0.012  0.001] d_pi [0. 0. 0. 0. 0.] t=9966s
+logic 2 d_sur [ 0.    -0.001 -0.002 -0.     0.012  0.001] d_pi [0. 0. 0. 0. 0.] t=10090s
+H2 surrogate dose 8: rho=0.951 ci=(0.908685715122464, 0.9600068352456597) sym_p=2.147201672106273e-144 slope=0.93 passed=False
+H2 surrogate dose 40: rho=0.936 ci=(0.9147234939604868, 0.9479312775696136) sym_p=0.0 slope=0.78 passed=False
+done 10090.610908269882

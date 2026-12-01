@@ -8,6 +8,7 @@ prompting procedure and its tools.
 - `PREREG.md` — hypotheses, thresholds and design choices, frozen before the main runs.
 - `REPORT.md` — results.
 - `results/summary.json`, `results/tables.md`, `results/figures/` — everything the report cites.
+- `results/ext_summary.json`, `results/ext_tables.md` — the follow-up runs of 1 Dec (report section 11).
 
 ## Layout
 
@@ -35,6 +36,9 @@ PYTHONPATH=. .venv/bin/python scripts/phase0_pilot.py
 PYTHONPATH=. .venv/bin/python scripts/phase1_map.py      # task graph, H2
 scripts/run_all.sh                                       # Phases 2 and 3, gate, second cycle (run_side/third/fourth/fifth.sh are the parallel chains used on the night)
 PYTHONPATH=. .venv/bin/python scripts/analyze.py         # summary, tables, figures
+PYTHONPATH=. .venv/bin/python scripts/phase4_extend.py   # follow-up: replication runs, probes, 12-round runs
+PYTHONPATH=. .venv/bin/python scripts/phase4_gate2.py    # follow-up: fresh gate plants
+PYTHONPATH=. .venv/bin/python scripts/analyze_ext.py     # follow-up tables and figure
 ```
 
 Every stage is resumable: generations are cached in `results/cache.sqlite` and finished cases

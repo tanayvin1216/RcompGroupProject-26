@@ -1,5 +1,5 @@
 {
- "generated_s": 134.0,
+ "generated_s": 133.4,
  "A_task_graph": {
   "status": "ok",
   "primary_key": "surrogate/dose8",
@@ -397,8 +397,77 @@
    }
   ],
   "posthoc_smallstep": {
-   "status": "not run",
-   "reason": "missing phase1_smallstep.json"
+   "label": "POST-HOC check (not pre-registered): step size 10x smaller",
+   "h2": {
+    "surrogate/dose8": {
+     "rho": 0.950950166988625,
+     "ci": [
+      0.908685715122464,
+      0.9600068352456597
+     ],
+     "sym_p": 2.147201672106273e-144,
+     "rank_passed": true,
+     "symmetric_within_noise": false,
+     "passed": false,
+     "rel_asym_median": 0.26376763294233485,
+     "rel_asym_max": 1.0,
+     "rel_asym": [
+      0.6800624673350567,
+      0.028232520150371015,
+      0.03956285672672619,
+      1.0,
+      0.24216802894007275,
+      1.0,
+      0.24714375684958123,
+      0.2508265473110754,
+      0.2767087185735943,
+      0.3186054542829338
+     ],
+     "pearson_M_MT": 0.9456342885325212,
+     "home_ratio": [
+      0.857445494348112,
+      0.6998096483563938,
+      0.8816054033387515,
+      0.7843351420268652,
+      0.9167449960796954
+     ],
+     "slope": 0.928843143651012
+    },
+    "surrogate/dose40": {
+     "rho": 0.9358557198935673,
+     "ci": [
+      0.9147234939604868,
+      0.9479312775696136
+     ],
+     "sym_p": 0.0,
+     "rank_passed": true,
+     "symmetric_within_noise": false,
+     "passed": false,
+     "rel_asym_median": 0.39870231055842353,
+     "rel_asym_max": 1.0,
+     "rel_asym": [
+      0.7647641539283973,
+      0.07829318645909517,
+      0.021042105874806427,
+      1.0,
+      0.36480750046113225,
+      1.0,
+      0.2962790288246992,
+      0.43259712065571476,
+      0.17429546226210105,
+      0.7626227205417415
+     ],
+     "pearson_M_MT": 0.9015118620750852,
+     "home_ratio": [
+      0.5690455711738949,
+      0.6315386353769206,
+      0.605551492833181,
+      0.7036137847219862,
+      0.865788605636934
+     ],
+     "slope": 0.7751672736592504
+    }
+   }
   },
   "seconds": 0.0
  },
@@ -1414,7 +1483,7 @@
     "brain_share": 0.9999999999999999
    }
   },
-  "seconds": 117.9
+  "seconds": 117.4
  },
  "C_audit": {
   "status": "ok",
@@ -4027,16 +4096,16 @@
  "F_ledger": {
   "status": "ok",
   "total": {
-   "gen_items": 315174.0,
-   "gen_tokens": 7727857.0,
-   "prompt_tokens": 62722881.0,
-   "train_steps": 3132.0,
-   "train_tokens": 8716015.0,
-   "gen_seconds": 17579.919594049454,
-   "train_seconds": 19505.644304275513,
+   "gen_items": 533055.0,
+   "gen_tokens": 12641465.0,
+   "prompt_tokens": 98329147.0,
+   "train_steps": 4070.0,
+   "train_tokens": 11263783.0,
+   "gen_seconds": 27679.61900806427,
+   "train_seconds": 22850.28498315811,
    "score_items": 8928.0,
    "score_seconds": 352.7391974925995,
-   "gpu_seconds": 37438.303095817566
+   "gpu_seconds": 50882.64318871498
   },
   "by_source": {
    "phase1.json": {
@@ -4073,18 +4142,18 @@
     "score_seconds": 0.0
    },
    "runs (sum)": {
-    "gen_items": 264152,
-    "gen_tokens": 6534355,
-    "prompt_tokens": 52291083,
-    "train_steps": 2148,
-    "train_tokens": 5888591,
-    "gen_seconds": 14675.20634150505,
-    "train_seconds": 12012.920529127121,
+    "gen_items": 482033,
+    "gen_tokens": 11447963,
+    "prompt_tokens": 87897349,
+    "train_steps": 3086,
+    "train_tokens": 8436359,
+    "gen_seconds": 24774.905755519867,
+    "train_seconds": 15357.56120800972,
     "score_items": 0,
     "score_seconds": 0.0
    }
   },
-  "n_run_files": 58,
+  "n_run_files": 78,
   "note": "phase/gate ledgers are per-process cumulative snapshots (last process only); C1 run ledgers subtracted from phase2's snapshot (clamped at 0) to avoid double counting; phase3.json ledger_* snapshots are not added (they overlap with run files); phase3 audit-only scoring is therefore not counted.",
   "seconds": 0.0
  },

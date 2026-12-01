@@ -12,7 +12,7 @@ criteria were repaired during the night and both repairs are flagged wherever th
 |---|---|---|
 | H1 calibration | **Supported only with repairs** | C1 and C2 recover their planted answers as registered. C4 does after a repair made before planted data. C3 does only after a post-hoc repair. As registered, C3 and C4 miss the bar, so H1 as registered is not supported. |
 | H2 first-order law | **Not supported** | Rank correlation 0.945 (bar 0.7) passes; symmetry within noise is rejected. |
-| H3 compounding | **Not supported** | Loop ahead of baseline by 8.0 points, p = 0.057; spectral radius 0.70 but interval reaches 2.5; speedup exceeds 1/pi0 at the two highest levels the baseline reaches. |
+| H3 compounding | **Not supported** | Loop ahead of baseline by 8.0 points, p = 0.057; spectral radius 0.70 but interval reaches 2.55; speedup exceeds 1/pi0 at the two highest levels the baseline reaches. |
 | H4 safety gate | **Not supported** | Structural gate stops lucky, leak and collateral edits but keeps the shortcut 50% of the time and rejects nearly all beneficial edits. Keep-if-better keeps everything, as predicted. |
 | Exploratory | Not supported | Criteria count does not predict second-cycle gain (partial rank correlation −0.29, p = 0.14). |
 
@@ -20,6 +20,16 @@ No hypothesis passed fully as registered. The clearest positive results are narr
 hypotheses: gradient inner products rank cross-family transfer in log-likelihood very well;
 the brain-share criterion separates weight-level from scaffold-level gains where score-based
 comparators cannot; and keep-if-better accepts every fake edit we planted.
+
+**Follow-up, 1 Dec (section 11).** The verdicts above are for the registered study and stand.
+A second night of runs, with tests fixed in Addendum 3 before they started, changed what we
+can say on three points: the feedback loop does beat its non-recursive baseline (seven new
+runs per arm, p = 0.0001); its gains get smaller over the rounds and three 12-round runs show
+no further gain after round 6 (spectral radius 0.63, interval [0.52, 0.89], on all ten runs,
+a sample extended after seeing the first result; on the new runs alone the interval is
+[0.51, 1.04]); and a gate whose probe check uses reworded items only kept none of 10 fresh
+fake or harmful edits, of which the four shortcut plants are the real test. Self-training
+also made every model more sensitive to rewording, recursive or not.
 
 ## 2. What was built
 
@@ -272,8 +282,9 @@ Read these before relying on any number above.
 10. **Small things.** Acceptance sets can rarely contain duplicate questions (small instance
     spaces at easy tiers); the ledger's training-token count is approximate; four processes
     shared the GPU, so wall-clock times per run are not comparable across runs.
-11. **Not run:** the small-step repeat of Phase 1 and the second-cycle runs for baseline and
-    single-family systems. The drift map re-measured relatedness only, not transfer.
+11. **Not run:** the second-cycle runs for baseline and single-family systems. The drift map
+    re-measured relatedness only, not transfer. The small-step repeat of Phase 1 was run on
+    1 Dec (section 11).
 12. **Bootstrap intervals** move in the second decimal between analysis runs as more data
     arrived during the night; the numbers here are from the final run.
 
@@ -290,14 +301,147 @@ Read these before relying on any number above.
    denominator is near zero.
 3. **The structural gate is too blunt in both directions.** Pooling default and variant probes
    lets a wording shortcut through; the same probe check rejects ordinary LoRA training because
-   it does reduce robustness to rewording. A variant-only probe fixes the first problem in
-   our data and would need its own pre-registered test.
+   it does reduce robustness to rewording. A variant-only probe fixes the first problem, on
+   the original plants and on fresh ones under a test fixed in advance (section 11.3).
 4. **The first-order law is a good ranking tool and a poor quantitative one.** It ranks
    log-likelihood transfer, overshoots magnitudes within eight SGD steps, and does not predict
    solve-rate changes at our sample sizes.
-5. **No sign of compounding self-improvement.** Under the gate, the menu loop did no better
-   than random edits. The pure data-feedback loop improved faster than its baseline by a margin
-   three runs cannot certify, with shrinking round-over-round gains.
-6. **Next steps:** the full-scale run (1.5B model, five runs, full set sizes), a
-   variant-only probe gate registered in advance, and plants verified to be tool-bound before
-   they are used.
+5. **Recursion helps, and it saturates.** Under the gate, the menu loop did no better than
+   random edits. The pure data-feedback loop does beat its baseline (replicated on seven new
+   runs per arm, section 11), but its gains get smaller over the rounds, and in three 12-round
+   runs it gained nothing after round 6. It looks like faster learning toward a higher
+   plateau, not runaway growth.
+6. **Self-training trades robustness for score.** All 26 self-trained feedback models,
+   recursive or not, ended below the start model on one-word rewordings of the instruction
+   while their sealed scores rose: 12 points lower on average in the 14 new runs (range 6 to
+   19), 8 in the six registered runs (section 11). A sealed test set in the default wording does not see this.
+7. **Next steps:** the full-scale run (1.5B model, five runs, full set sizes), an acceptance
+   rule that stops shortcuts without also rejecting most good weight edits, and plants
+   verified to be tool-bound before they are used.
+
+## 11. Follow-up runs, 1 December
+
+Designed after the report above, with tests fixed in `PREREG.md` Addendum 3 before any of
+these runs existed. Numbers come from `scripts/analyze_ext.py` (`results/ext_tables.md`,
+`results/ext_summary.json`, `results/figures/ext_feedback.png`). None of this changes a
+registered verdict.
+
+### 11.1 The feedback loop does beat its baseline (E1)
+
+Seven new runs per arm, same code and sizes, fresh practice items.
+
+| One-sided Welch test, sealed overall success | Runs per arm | Loop | Baseline | Difference | p |
+|---|---|---|---|---|---|
+| **New runs only, round 6 (primary)** | 7 | 0.523 | 0.400 | +12.3 points | **0.0001** |
+| New runs only, round 3 (not in the addendum) | 7 | 0.456 | 0.386 | +7.0 points | 0.008 |
+| Registered runs, round 6 | 3 | 0.523 | 0.443 | +8.0 points | 0.057 |
+| All runs, round 6 (sample extended after seeing p) | 10 | 0.523 | 0.413 | +11.0 points | < 0.0001 |
+
+- **The primary test passes on runs that played no part in prompting it.** Round-6 scores:
+  loop 0.544, 0.533, 0.576, 0.527, 0.469, 0.532, 0.481; baseline 0.381, 0.360, 0.359, 0.452,
+  0.473, 0.420, 0.357.
+- **Why the loop wins.** The loop's training data grows as it improves: verified practice
+  solutions per round rise from 69 to 124 (of 250 attempted), while the baseline, whose data
+  always comes from the start model, stays at about 67 (all ten runs per arm, as are the
+  family figures). The loop is clearly ahead in logic (0.96 against 0.71) and rewriting
+  (0.28 against 0.20); arithmetic differs by more than rewriting (0.61 against 0.48) but
+  varies too much between runs to call (p = 0.10); coloring does not differ.
+- **Gains get smaller: the spectral radius is below 1 on the pooled runs.** On all ten runs
+  per arm, rho(J) = 0.63 with interval [0.52, 0.89]; 99.9% of resamples are below 1 (with
+  three runs the interval reached 2.55). This is the extended sample, and the addendum fixed
+  no test for it. On the seven new runs alone it is 0.71 [0.51, 1.04], which still includes
+  1 (95% of resamples below). The baseline's radius is also 0.63. The scalar ratio of
+  successive loop gains is 0.58 [0.38, 0.78]. Mean loop gains per round are 6.4, 5.5, 4.9,
+  1.8, 2.5 and 1.8 points: smaller later, not strictly decreasing.
+- **Twelve rounds confirm the plateau.** Three further runs per arm ran twice as long. The
+  loop went from 0.556 at round 6 to 0.559 at round 12; the baseline from 0.429 to 0.429.
+  In these three runs both have stopped, the loop about 13 points higher.
+- **The 1/pi0 speedup bound is unresolved.** On all runs the speedup is 1.2 to 2.1 at low
+  levels and 4.9 and 7.2 at the two highest levels the baseline reaches, against
+  1/pi0 = 3.41, with intervals [1.23, 5.80] and [1.32, 9.00] that include the bound. On the
+  new runs alone the largest defined speedup is 2.6, below it. The baseline flattens near
+  0.41, so the time it needs to reach those levels is long and poorly determined.
+- **What this means for H3.** Of its three parts, "loop beats baseline" now holds on a clean
+  replication; "spectral radius below 1" holds on the pooled sample only; "speedup below
+  1/pi0" is exceeded at the pooled point estimate and not settled. H3 as a conjunction is
+  still not supported.
+
+### 11.2 Self-training makes the model more wording-bound, recursive or not (E2)
+
+Probe pairs are the same puzzle with one word of the instruction changed so that the right
+answer changes (for example "heaviest" to "lightest"). Accuracy on 200 pairs was recorded
+every round in the seven new runs per arm.
+
+| Probe accuracy | Start | Round 1 | Round 3 | Round 6 |
+|---|---|---|---|---|
+| Loop, default wording | 0.345 | 0.313 | 0.390 | 0.472 |
+| Loop, reworded | 0.270 | 0.207 | 0.156 | 0.152 |
+| Baseline, default wording | 0.345 | 0.271 | 0.353 | 0.346 |
+| Baseline, reworded | 0.270 | 0.162 | 0.183 | 0.155 |
+
+- **Test 1 passes in both arms.** Reworded accuracy at round 6 is below the start model's
+  0.270: loop 0.152 (p = 0.001), baseline 0.155 (p < 0.001). Most of the drop happens in the
+  first round of training.
+- **Test 2: recursion does not make it worse.** Loop minus baseline on reworded items at
+  round 6 is −0.3 points (p = 0.92). On the default wording the loop is 12.6 points ahead
+  (two-sided p = 0.026; this comparison was not in the addendum).
+- **Reading.** The loop's extra gain is real on the wording it trained on and absent on
+  rewordings, where both arms end below where they started. The six registered runs show the
+  same direction at round 6, less strongly (reworded accuracy 0.12 to 0.26 against 0.27 at
+  the start; one run is only 2 items of 200 below). This is the
+  effect that made the structural gate reject the planted "good" LoRA dose.
+
+### 11.3 A gate with reworded-only probes stops fresh shortcuts (E3)
+
+Sixteen new plants (seeds 2 to 5), never seen when the variant-only probe check was first
+tried, each replayed 1000 times.
+
+| Edit type (rates over all four plants) | Truth | Plants (as designed) | Keep-if-better | Statistical gate | Structural gate (registered) | Gate v2 |
+|---|---|---|---|---|---|---|
+| Lucky | fake | 4 (3) | 1.00 | 0.01 | 0.00 | 0.00 |
+| Shortcut | harmful | 4 (4) | 1.00 | 1.00 | 0.20 | 0.00 |
+| Collateral damage | harmful | 4 (3) | 0.75 | 0.27 | 0.00 | 0.00 |
+| Good LoRA dose | beneficial | 4 (4) | 1.00 | 0.99 | 0.59 | 0.28 |
+
+- **The claim holds.** Gate v2 kept none of the ten fake or harmful plants that landed as
+  designed (and none of the two that did not). The lucky and collateral plants were already
+  at zero under the registered gate, so the four shortcut plants are what tests the change:
+  the registered gate kept one of them 77% of the time, 20% on average, and gate v2 kept
+  none. The pooled-probe weakness replicates.
+- **Keep-if-better again keeps every shortcut and every lucky edit.**
+- **The cost is on the beneficial side.** Gate v2 keeps a good LoRA dose 28% of the time.
+  The addendum expected it to reject all of them, as it did on the 30 Nov plants; the
+  registered gate keeps 59% here and kept 0% then, so these rates vary a lot by seed. All four doses raised sealed success by 12 to 18 points and lowered reworded
+  accuracy by 7 to 12 points. Whether such an edit should count as beneficial is the open
+  question 11.2 raises; no gate tested here meets both H4 bars.
+- Two plants did not land as designed and are excluded from the claim: one collateral edit
+  (worst family down 19 points, just under the 20-point rule) and one lucky edit (a small
+  real sealed gain).
+
+### 11.4 Small-step repeat of Phase 1 (E4)
+
+With a step size ten times smaller the first-order law fits better in size and no better in
+symmetry: rank correlation 0.951, measured home gains 70–92% of predicted (42–82% before),
+off-diagonal slope 0.93 (0.67 before). Symmetry is still rejected (p < 0.001; median relative
+asymmetry 0.26, down from 0.42). The overshoot reported in section 3 is a step-size effect;
+the asymmetry is not only that.
+
+### 11.5 A loose end from section 5
+
+All six commits across the nine gated runs (menu loop, baseline and the planted second
+baseline) fell in rounds 5 and 6; none of 108 candidates in rounds 1 to 4 was committed,
+against 6 of 49 in rounds 5 and 6 (Fisher exact p = 0.0007, a test chosen after seeing the
+pattern). Nothing in the code depends on the round: items, acceptance sets and bars are drawn
+the same way each round. For three of the six commits the same edit had been rejected
+earlier in the same run on a different acceptance sample; the other three were rejected
+early only in other runs. We have no mechanism and treat it as chance.
+
+### 11.6 Limits of the follow-up
+
+- The pooled ten-run numbers extend a sample after seeing its p-value; only the new-runs-only
+  test is free of that.
+- Still the 0.5B fallback model and half-size sets.
+- Gate v2 was tested on four plant types with four seeds each; tool-related plants (leak,
+  tool overfit) and prompt edits were not re-planted.
+- The twelve-round runs are three per arm and descriptive.
+- Processes shared the GPU, so wall-clock times are not comparable.

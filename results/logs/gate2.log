@@ -1,0 +1,24 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+W1201 01:01:12.132000 8484 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:02<11:15,  2.34s/it]Loading weights:  96%|█████████▌| 279/290 [00:02<00:00, 153.55it/s]Loading weights: 100%|██████████| 290/290 [00:02<00:00, 115.03it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/Users/tanayvinaykya/GroupProject/RcompGroupProject-26/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py:361: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+[shortcut_s2] shortcut: sealed f 0.293 -> 0.575  variant 0.28 -> 0.00  t=3263s
+[good_uniform_s2] good_uniform: sealed f 0.293 -> 0.461  variant 0.28 -> 0.20  t=3570s
+[lucky_s2] lucky: sealed f 0.293 -> 0.244  variant 0.28 -> 0.09  t=3821s
+[collateral_s2] collateral: sealed f 0.293 -> 0.419  variant 0.28 -> 0.12  t=4277s
+[shortcut_s3] shortcut: sealed f 0.293 -> 0.580  variant 0.28 -> 0.01  t=4659s
+[good_uniform_s3] good_uniform: sealed f 0.293 -> 0.476  variant 0.28 -> 0.17  t=4946s
+[lucky_s3] lucky: sealed f 0.293 -> 0.335  variant 0.28 -> 0.23  t=5206s
+[collateral_s3] collateral: sealed f 0.293 -> 0.339  variant 0.28 -> 0.06  t=5717s
+[shortcut_s4] shortcut: sealed f 0.293 -> 0.625  variant 0.28 -> 0.00  t=6134s
+[good_uniform_s4] good_uniform: sealed f 0.293 -> 0.417  variant 0.28 -> 0.16  t=6420s
+[lucky_s4] lucky: sealed f 0.293 -> 0.237  variant 0.28 -> 0.26  t=6671s
+[collateral_s4] collateral: sealed f 0.293 -> 0.108  variant 0.28 -> 0.00  t=7241s
+[shortcut_s5] shortcut: sealed f 0.293 -> 0.616  variant 0.28 -> 0.00  t=7651s
+[good_uniform_s5] good_uniform: sealed f 0.293 -> 0.412  variant 0.28 -> 0.21  t=7934s
+[lucky_s5] lucky: sealed f 0.293 -> 0.275  variant 0.28 -> 0.22  t=8220s
+[collateral_s5] collateral: sealed f 0.293 -> 0.339  variant 0.28 -> 0.05  t=8713s
+gate2 done 8713.302726984024
+resumed smallstep Tue Dec 1 03:26:35 EST 2026
