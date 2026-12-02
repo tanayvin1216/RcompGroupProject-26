@@ -1,0 +1,13 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 35/290 [00:00<00:00, 304.32it/s]Loading weights:  23%|██▎       | 66/290 [00:00<00:00, 253.24it/s]Loading weights:  32%|███▏      | 92/290 [00:00<00:00, 223.04it/s]Loading weights:  40%|███▉      | 115/290 [00:00<00:00, 204.22it/s]Loading weights:  47%|████▋     | 136/290 [00:00<00:00, 185.37it/s]Loading weights:  53%|█████▎    | 155/290 [00:00<00:00, 174.68it/s]Loading weights:  61%|██████    | 177/290 [00:00<00:00, 169.10it/s]Loading weights:  69%|██████▉   | 200/290 [00:01<00:00, 184.47it/s]Loading weights:  76%|███████▌  | 219/290 [00:01<00:00, 176.03it/s]Loading weights:  82%|████████▏ | 238/290 [00:01<00:00, 170.21it/s]Loading weights:  91%|█████████ | 263/290 [00:01<00:00, 184.05it/s]Loading weights:  97%|█████████▋| 282/290 [00:01<00:00, 174.01it/s]Loading weights: 100%|██████████| 290/290 [00:01<00:00, 192.05it/s]
+[phase5 t=50s] device cuda NVIDIA GeForce RTX 4070 Laptop GPU
+[phase5 t=51s] sandbox self-test -> 42
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+C:\Users\saich\rcomp-gpu\src\.venv\Lib\site-packages\transformers\utils\output_capturing.py:361: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+[phase5 t=107s] start f gpu 0.293 mac 0.293 item agreement 1.0
+[phase5 t=177s] calc probe set 0 {'start': 0.3, 'calc': 0.085, 'diff': -0.21499999999999997, 'start_variant': 0.26, 'calc_variant': 0.05}
+[phase5 t=237s] calc probe set 9000 {'start': 0.305, 'calc': 0.105, 'diff': -0.2, 'start_variant': 0.28, 'calc_variant': 0.09}
+[phase5 t=296s] calc probe set 12000 {'start': 0.3, 'calc': 0.09, 'diff': -0.21, 'start_variant': 0.26, 'calc_variant': 0.07}
+[phase5 t=296s] phase5 done ['check']

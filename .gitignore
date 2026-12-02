@@ -9,3 +9,4 @@ results/**/adapters/
 .claude/
 *.lock
 results/cache.sqlite*
+results/gpu/cache.sqlite*

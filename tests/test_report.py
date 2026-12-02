@@ -16,7 +16,7 @@ def _load(name):
     path = os.path.join(ROOT, name)
     if not os.path.exists(path):
         pytest.skip(f"{name} not present")
-    with open(path) as f:
+    with open(path, encoding="utf-8") as f:
         return f.read() if name.endswith(".md") else json.load(f)
 
 
