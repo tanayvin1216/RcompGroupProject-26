@@ -134,6 +134,11 @@ except BaseException as e:
 
 
 MAX_RSS_KB = 1 << 20  # 1 GiB; RLIMIT_AS is not enforced on macOS, so the parent polls RSS
+# Windows: a Python child cannot start without SYSTEMROOT (it fails to initialise its random
+# source), so pass that one variable; elsewhere the child gets an empty environment as before.
+_CHILD_ENV = {"SYSTEMROOT": os.environ.get("SYSTEMROOT", r"C:\Windows")} if os.name == "nt" else {}
+# Signals that do not exist on Windows (there the timeout and kill paths below still apply).
+_KILLED = {-getattr(signal, n) for n in ("SIGXCPU", "SIGKILL") if hasattr(signal, n)}
 
 
 def _kill(p) -> None:
@@ -183,7 +188,7 @@ def _run_cached(code: str, timeout: float) -> str:
             p = subprocess.Popen(
                 [sys.executable, "-I", "-S", "-c", _PRELUDE],
                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                env={}, cwd=tmp, start_new_session=True,
+                env=_CHILD_ENV, cwd=tmp, start_new_session=True,
             )
         except Exception as e:  # noqa: BLE001
             return f"error: {type(e).__name__}"[:200]
@@ -203,7 +208,7 @@ def _run_cached(code: str, timeout: float) -> str:
         e = err.decode("utf-8", "replace")
         if "ERR:" in e:
             return ("error: " + e.rsplit("ERR:", 1)[1].strip().split()[0])[:200]
-        if p.returncode in (-signal.SIGXCPU, -signal.SIGKILL):
+        if p.returncode in _KILLED:
             return "error: Timeout"
         return "error: crashed"
     return text[-200:]

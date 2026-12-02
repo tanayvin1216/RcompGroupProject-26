@@ -149,6 +149,13 @@ class Engine:
     def count_tokens(self, text: str) -> int:
         return len(self.tok(text, add_special_tokens=False).input_ids)
 
+    def _empty_cache(self) -> None:
+        """Release cached GPU memory on whichever backend is in use (no-op on CPU)."""
+        if self.device == "mps":
+            torch.mps.empty_cache()
+        elif self.device == "cuda":
+            torch.cuda.empty_cache()
+
     # ---- generation ----------------------------------------------------
     @torch.no_grad()
     def generate(self, state: dict, prompts: list[str], max_new_tokens=128) -> list[str]:
@@ -166,8 +173,7 @@ class Engine:
             res = self._generate_batch([enc[i] for i in idx], [budgets[i] for i in idx])
             for i, r in zip(idx, res):
                 outs[i] = r
-            if self.device == "mps":
-                torch.mps.empty_cache()
+            self._empty_cache()
         self.ledger.add(gen_items=len(prompts), gen_tokens=sum(len(o) for o in outs),
                         prompt_tokens=sum(len(e) for e in enc), gen_seconds=time.time() - t0)
         return [self.tok.decode(o, skip_special_tokens=True) for o in outs]
@@ -332,8 +338,7 @@ class Engine:
         if not prompts:
             return {k: v.clone() for k, v in state.items()}
         batch = batch or self.train_batch
-        if self.device == "mps":
-            torch.mps.empty_cache()
+        self._empty_cache()
         self.load_state(state, merged=False)
         ps = self.params()
         for p in ps:
@@ -365,7 +370,7 @@ class Engine:
                     if "emory" not in str(err) or self.token_budget <= 300:
                         raise
                     self.token_budget //= 2
-                    torch.mps.empty_cache()
+                    self._empty_cache()
             ntok += sum(len(prompts[i]) + len(targets[i]) for i in idx) // 4
             opt.step()
         for p in ps:
@@ -373,7 +378,6 @@ class Engine:
             p.requires_grad_(False)
         new = self.get_state()
         self._loaded_hash = state_hash(new)
-        if self.device == "mps":
-            torch.mps.empty_cache()
+        self._empty_cache()
         self.ledger.add(train_steps=steps, train_tokens=ntok, train_seconds=time.time() - t0)
         return new
