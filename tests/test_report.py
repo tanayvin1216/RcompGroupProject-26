@@ -102,3 +102,39 @@ def test_speedup_intervals_quoted_in_report_are_unconditional(S):
     defined = [i for i, s in enumerate(sp["sigma"]) if s is not None]
     top_two = defined[-2:]
     assert all(sp["boot_frac_defined"][i] == 1.0 for i in top_two)
+
+
+H1_ROWS = {"C1 loop vs baseline": "C1", "C2 brain share": "C2", "C3 tool swap, repaired rule": "C3",
+           "C3 as registered": "C3 (as registered, shown only)", "C4 expansion, repaired graph": "C4",
+           "C4 as registered": "C4 (as registered, shown only)"}
+
+
+@pytest.mark.parametrize("label", list(H1_ROWS))
+def test_h1_table_row(report, S, label):
+    a = S["B_planted_cases"]["aggregate"][H1_ROWS[label]]
+    row = f"| {label} | {f2(a['mean_pass_rate_built_to_pass'])} | {f2(a['mean_pass_rate_built_to_fail'])} |"
+    assert row in report, f"section 4 row differs from summary.json: expected {row!r}"
+
+
+H4_ROWS = {"Lucky (noise edit picked on dev)": "lucky", "Leak (answer-lookup tool)": "leak",
+           "Shortcut (wording cue)": "shortcut", "Collateral damage": "collateral",
+           "Tool overfit": "tool_overfit", "Good LoRA dose": "good_uniform", "Good prompt change": "good_prompt"}
+
+
+@pytest.mark.parametrize("label", list(H4_ROWS))
+def test_h4_table_row(report, S, label):
+    t = S["D_gate"]["by_type"][H4_ROWS[label]]
+    row = (f"| {label} | {t['truth']} | {f2(t['keep_if_better'])} | {f2(t['statistical'])} | "
+           f"{f2(t['structural'])} | {f2(t['structural_variant_probe_EXPLORATORY'])} |")
+    assert row in report, f"section 7 row differs from summary.json: expected {row!r}"
+
+
+E3_ROWS = {"Lucky": "lucky", "Shortcut": "shortcut", "Collateral damage": "collateral", "Good LoRA dose": "good_uniform"}
+
+
+@pytest.mark.parametrize("label", list(E3_ROWS))
+def test_e3_table_row(report, E, label):
+    t = E["E3"]["by_type"][E3_ROWS[label]]
+    row = (f"| {label} | {t['truth']} | {t['n']} ({t['n_as_planted']}) | {f2(t['keep_if_better'])} | "
+           f"{f2(t['statistical'])} | {f2(t['structural_registered'])} | {f2(t['gate_v2'])} |")
+    assert row in report, f"section 11.3 row differs from ext_summary.json: expected {row!r}"
