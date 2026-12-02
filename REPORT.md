@@ -196,8 +196,11 @@ solutions) against its non-recursive baseline (same budget, data always from the
   1.2–1.5 at low target levels and jumps to 4.2 and 6.9 at the two highest levels the baseline
   reaches, above 1/pi0 = 3.41. The baseline never reaches any higher level, so these are the last points where the
   speedup is defined; the intervals there are [1.15, 4.88] and [0.82, 8.09].
-  In the two single-family runs the bound holds comfortably (rewriting 1.48 against 7.9,
-  arithmetic 1.60 against 2.4).
+  In the two single-family runs, where the bound is proved, the point estimates are below it
+  (rewriting 1.48 against 7.9, arithmetic 1.60 against 2.4). For rewriting the whole interval
+  is below the bound ([0.13, 2.39]). For arithmetic the speedup is defined only at the two
+  lowest of eight levels and its interval there, [0.68, 18.2], includes the bound, so the
+  bound is consistent with the data but not confirmed.
 - **Verdict: H3 not supported as registered.** The honest reading: the loop improves faster
   than the baseline by a margin that three runs cannot certify, improvement decelerates, and
   nothing looks like runaway growth, but the registered tests did not pass.
