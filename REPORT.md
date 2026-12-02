@@ -133,8 +133,9 @@ pass rate was estimated by resampling the sealed items.
   the repaired rule rejects it in every resample, as does the registered rule. Because this rule was designed on the same data it is
   scored on, it is weaker evidence than C2.
 - **C1 (loop against baseline) worked as registered.** A second set of baseline runs against
-  the first never passes; a loop with an oracle picker (commits the truly best candidate each
-  round) passes in 99% of resamples. Each case is three runs against the three baseline runs.
+  the first never passes; an oracle picker passes in 99% of resamples. The oracle runs the
+  baseline arm (three randomly ordered candidates per round, training data from the start
+  model) but commits whichever candidate gains most on 100 fresh items per family. Each case is three runs against the three baseline runs.
   These runs were made after Phase 3, not before it as the proposal orders.
 - **Comparators.** A significant sealed gain flags every C2 and C3 case (rate 1.0), whether
   the gain came from weights, from a scaffold-only change or from adding tools. A positive
@@ -157,7 +158,8 @@ its budget-matched baseline, three runs each, six rounds.
 | Baseline 2 | none | 0.293 → 0.293 → 0.293 |
 
 - **C1: not met.** No run in either arm committed anything in the first four rounds, so round 3
-  is a tie (p = 1.0). We did not establish why every commit fell in rounds 5 and 6. At round 6 the loop is 0.6 points ahead (p = 0.47). On this evidence the
+  is a tie (p = 1.0). We did not establish why every commit fell in rounds 5 and 6 (section
+  11.5 breaks the decisions down). At round 6 the loop is 0.6 points ahead (p = 0.47). On this evidence the
   recursive loop did not beat the non-recursive baseline.
 - **Almost everything was rejected.** Of 105 candidates, keep-if-better would
   have accepted 53, the statistical gate 20, the structural gate 5. With 50 acceptance items
@@ -166,10 +168,11 @@ its budget-matched baseline, three runs each, six rounds.
   the statistical gate 12 times out of 18 and the structural gate once; the probe check (7
   times) and the tool-swap check (5 times) stopped the rest. The loop proposer's picks
   were always valid menu entries, which says nothing about whether they were good ones.
-- **Good edits were available.** The planted oracle loop, which commits the truly best
-  candidate each round from the same menu, reached 0.59–0.66 by round 6 (the C1 pass plant of
-  section 4; runs `results/runs/c1o_oracle_*.json`). The gated
-  loop's ceiling of 0.43 reflects what the gate let through, not what the menu offered.
+- **Good edits were available.** The oracle plant of section 4, which draws three random
+  candidates from the same menu each round and commits the best, reached 0.59–0.66 by round 6
+  (`results/runs/c1o_oracle_*.json`). Two of its three runs committed the calculator in
+  round 1, an edit the structural gate rejected every time it was tried (section 11.5). The
+  gated loop's ceiling of 0.43 reflects what the gate let through, not what the menu offered.
 - **C2: met in the two loop runs that changed** (lower bounds 0.055 and 0.037 above zero): the
   loop's gain is entirely in the weights, since the only committed edits were brain doses.
   Also met in all three data-feedback runs.
