@@ -29,7 +29,7 @@ prompting procedure and its tools.
 ```bash
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python torch transformers peft accelerate numpy scipy matplotlib datasets pytest pyyaml
-.venv/bin/python -m pytest -q tests                      # 178 unit tests, no model needed
+.venv/bin/python -m pytest -q tests                      # 181 unit tests, no model needed (incl. report-vs-results checks)
 PYTHONPATH=. .venv/bin/python scripts/power_sim.py       # planning simulation
 PYTHONPATH=. .venv/bin/python scripts/phase0_calibrate.py
 PYTHONPATH=. .venv/bin/python scripts/phase0_pilot.py

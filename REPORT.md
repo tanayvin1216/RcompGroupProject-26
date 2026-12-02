@@ -6,6 +6,14 @@ and can be found in `results/tables.md` (tables) or `results/summary.json` (full
 Thresholds and design choices were frozen in `PREREG.md` before the runs they apply to; two
 criteria were repaired during the night and both repairs are flagged wherever they matter.
 
+**Audit, 2 Dec.** Every number below was re-checked against the result files and both analysis
+scripts were re-run (they reproduce the committed outputs). No verdict changed. Four statements
+were corrected or qualified: the single-family speedup bound for arithmetic (section 6), the
+power simulation at full scale (section 9.1), the conditional speedup interval and a missing
+family in section 11.1, plus one rounding slip (an interval end of 1.035 written as 1.04, now
+1.03); section 11.5 gained a candidate-level breakdown. `tests/test_report.py`
+now checks the key figures against the result files.
+
 ## 1. Verdicts at a glance
 
 | Hypothesis | Verdict | One-line reason |
@@ -27,7 +35,7 @@ can say on three points: the feedback loop does beat its non-recursive baseline 
 runs per arm, p = 0.0001); its gains get smaller over the rounds and three 12-round runs show
 no further gain after round 6 (spectral radius 0.63, interval [0.52, 0.89], on all ten runs,
 a sample extended after seeing the first result; on the new runs alone the interval is
-[0.51, 1.04]); and a gate whose probe check uses reworded items only kept none of 10 fresh
+[0.51, 1.03]); and a gate whose probe check uses reworded items only kept none of 10 fresh
 fake or harmful edits, of which the four shortcut plants are the real test. Self-training
 also made every model more sensitive to rewording, recursive or not.
 
@@ -359,7 +367,7 @@ Seven new runs per arm, same code and sizes, fresh practice items.
 - **Gains get smaller: the spectral radius is below 1 on the pooled runs.** On all ten runs
   per arm, rho(J) = 0.63 with interval [0.52, 0.89]; 99.9% of resamples are below 1 (with
   three runs the interval reached 2.55). This is the extended sample, and the addendum fixed
-  no test for it. On the seven new runs alone it is 0.71 [0.51, 1.04], which still includes
+  no test for it. On the seven new runs alone it is 0.71 [0.51, 1.03], which still includes
   1 (95% of resamples below). The baseline's radius is also 0.63. The scalar ratio of
   successive loop gains is 0.58 [0.38, 0.78]. Mean loop gains per round are 6.4, 5.5, 4.9,
   1.8, 2.5 and 1.8 points: smaller later, not strictly decreasing.
