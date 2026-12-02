@@ -11,7 +11,8 @@ scripts were re-run (they reproduce the committed outputs). No verdict changed. 
 were corrected or qualified: the single-family speedup bound for arithmetic (section 6), the
 power simulation at full scale (section 9.1), the conditional speedup interval and a missing
 family in section 11.1, plus one rounding slip (an interval end of 1.035 written as 1.04, now
-1.03); section 11.5 gained a candidate-level breakdown. `tests/test_report.py`
+1.03); section 11.5 gained a candidate-level breakdown. Section 12 adds six more gated runs and a probe
+check on an NVIDIA GPU, which reproduce the start model's scores exactly. `tests/test_report.py`
 now checks the key figures against the result files.
 
 ## 1. Verdicts at a glance
@@ -324,7 +325,8 @@ Read these before relying on any number above.
    lets a wording shortcut through; the same probe check rejects ordinary LoRA training because
    it does reduce robustness to rewording. Because the probe set is fixed, its verdict on a
    deterministic edit never changes: enabling the calculator gained 10–15 points and was
-   rejected all 13 times it was tried (section 11.5). A variant-only probe fixes the first problem, on
+   rejected all 13 times it was tried (section 11.5), though it does lower accuracy on fresh
+   probe sets too, so that verdict is not an artefact of the items. A variant-only probe fixes the first problem, on
    the original plants and on fresh ones under a test fixed in advance (section 11.3).
 4. **The first-order law is a good ranking tool and a poor quantitative one.** It ranks
    log-likelihood transfer, overshoots magnitudes within eight SGD steps, and does not predict
@@ -472,7 +474,9 @@ new runs) narrows this down without explaining it.
   the acceptance sample and the tool-swap check change. Enabling the calculator on the start
   agent passed the statistical gate in all 13 tries (+10 to +15 points) and was rejected by the
   probe check every time, always with the same probe change (−0.215). Thirteen candidate
-  slots went to an edit the gate could never commit, however large its gain.
+  slots went to an edit the gate could never commit, however large its gain. The rejection is
+  not an artefact of that one item set: on two fresh probe sets the calculator lowers probe
+  accuracy by 0.20 and 0.21 (0.30 to 0.09–0.11; section 12).
 - **The two scaffold commits were marginal.** Enabling Python passed the statistical gate in
   all 9 tries and the probe check every time; the tool-swap check (the T2a gain must be at
   least half the T1 gain) rejected it 8 times and passed it once, by 0.108 against a
@@ -493,3 +497,46 @@ new runs) narrows this down without explaining it.
   tool overfit) and prompt edits were not re-planted.
 - The twelve-round runs are three per arm and descriptive.
 - Processes shared the GPU, so wall-clock times are not comparable.
+
+## 12. GPU runs, 2 December (exploratory)
+
+Run after the audit on a Windows laptop with an NVIDIA RTX 4070 Laptop GPU (CUDA, torch
+2.11.0+cu128), not the Mac used for everything above. Nothing here was registered in advance.
+Code: `scripts/phase5_gpu.py`, `scripts/analyze_gpu.py`; results in `results/gpu/`, logs in
+`results/logs/gpu_*.log`. Three bugs that only bite off macOS were fixed first (the Python
+tool's sandbox could not start a child process on Windows, so every Python call would have
+failed; two MPS-only calls in the engine); macOS behaviour is unchanged.
+
+- **Same model, same scores.** The start agent scores 0.293 on the sealed set, as on the Mac,
+  and all 750 sealed items are scored identically. The new runs are comparable with section 5;
+  they use fresh run ids (3–5), so their practice, acceptance and sealed-round items are new.
+- **The calculator really does hurt the probe items.** Enabling it lowers probe accuracy by
+  0.215 on the gate's probe set (as in every run) and by 0.20 and 0.21 on two fresh probe sets
+  (0.30 to 0.09–0.11; reworded items 0.26–0.28 to 0.05–0.09). In the new runs it passed the
+  statistical gate all 8 times it was tried and was stopped by the probe check 7 times and the
+  regression alarm once. So the gate's verdict on it (section 11.5) is not an artefact of one
+  item set; whether a tool that gains 10–15 points on the tasks while losing 20 on the probes
+  should be committed is the real question.
+- **Commits are no longer confined to rounds 5–6.** Three more gated loop runs and three more
+  baseline runs committed in rounds 3; 1 and 6; none (baseline) and none; 1; 6 (loop), against
+  5, 5, 5, 6, 5 for the Mac runs. Over all twelve runs, 3 of 10 commits fall in rounds 1–4. This
+  supports reading the clustering in section 11.5 as chance. The pattern in brain doses noted
+  there also did not repeat cleanly: the seven doses that reached the probe check changed probe
+  accuracy by −0.115 to +0.025, with no early/late split (the two round-6 doses were the only
+  positive ones).
+- **Enabling Python is the gate's marginal case.** It passed the statistical gate in all 9
+  tries (+17 to +23 points) and was committed twice, both in the loop arm, each time lifting
+  sealed success from 0.293 to 0.473; the tool-swap check rejected the other 7. One of the two
+  passes was again by a hair (T2a gain 0.116 against a threshold of 0.114). Across Mac and GPU
+  it has passed that check 3 times in 18.
+- **The gate behaves as on the Mac.** Of 103 candidates, keep-if-better would have taken 54,
+  the statistical gate 26 and the structural gate 5 (Mac: 105, 53, 20, 5).
+- **C1 is still not met.** At round 6 the new loop runs average 0.413 against 0.350 for the new
+  baseline runs (+6.4 points, Welch two-sided p = 0.43); over all six runs per arm, 0.394
+  against 0.359 (+3.5 points, p = 0.46). The difference is two Python commits in the loop arm;
+  three runs per arm cannot tell that from luck.
+
+Limits: three runs per arm; the same 0.5B fallback model; the GPU was not shared with other
+runs but the laptop was in ordinary use. One baseline run hit a transient CUDA error
+(CUBLAS_STATUS_EXECUTION_FAILED) during training and was restarted from scratch; the saved run
+is the complete second attempt.

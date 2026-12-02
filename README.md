@@ -39,8 +39,11 @@ PYTHONPATH=. .venv/bin/python scripts/analyze.py         # summary, tables, figu
 PYTHONPATH=. .venv/bin/python scripts/phase4_extend.py   # follow-up: replication runs, probes, 12-round runs
 PYTHONPATH=. .venv/bin/python scripts/phase4_gate2.py    # follow-up: fresh gate plants
 PYTHONPATH=. .venv/bin/python scripts/analyze_ext.py     # follow-up tables and figure
+PYTHONPATH=. .venv/bin/python scripts/phase5_gpu.py check menu   # 2 Dec, NVIDIA GPU: probe check + 6 more gated runs
+PYTHONPATH=. .venv/bin/python scripts/analyze_gpu.py     # GPU runs next to the Mac runs (REPORT section 12)
 ```
 
 Every stage is resumable: generations are cached in `results/cache.sqlite` and finished cases
 and runs are skipped. The whole study took one night on an Apple M4 Pro (24 GB). No paid API is
-used and no language model grades anything.
+used and no language model grades anything. The section 12 runs used an NVIDIA RTX 4070 Laptop GPU on Windows (CUDA);
+the code picks MPS, then CUDA, then CPU.
