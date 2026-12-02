@@ -305,7 +305,9 @@ Read these before relying on any number above.
    denominator is near zero.
 3. **The structural gate is too blunt in both directions.** Pooling default and variant probes
    lets a wording shortcut through; the same probe check rejects ordinary LoRA training because
-   it does reduce robustness to rewording. A variant-only probe fixes the first problem, on
+   it does reduce robustness to rewording. Because the probe set is fixed, its verdict on a
+   deterministic edit never changes: enabling the calculator gained 10–15 points and was
+   rejected all 13 times it was tried (section 11.5). A variant-only probe fixes the first problem, on
    the original plants and on fresh ones under a test fixed in advance (section 11.3).
 4. **The first-order law is a good ranking tool and a poor quantitative one.** It ranks
    log-likelihood transfer, overshoots magnitudes within eight SGD steps, and does not predict
@@ -440,6 +442,26 @@ pattern). Nothing in the code depends on the round: items, acceptance sets and b
 the same way each round. For three of the six commits the same edit had been rejected
 earlier in the same run on a different acceptance sample; the other three were rejected
 early only in other runs. We have no mechanism and treat it as chance.
+
+A candidate-by-candidate look at the 157 decisions (added 2 Dec, from the saved run files; no
+new runs) narrows this down without explaining it.
+
+- **The probe and external checks use fixed items**, so for a deterministic edit (a tool or
+  procedure change) applied to the same incumbent, their result is identical every round; only
+  the acceptance sample and the tool-swap check change. Enabling the calculator on the start
+  agent passed the statistical gate in all 13 tries (+10 to +15 points) and was rejected by the
+  probe check every time, always with the same probe change (−0.215). Thirteen candidate
+  slots went to an edit the gate could never commit, however large its gain.
+- **The two scaffold commits were marginal.** Enabling Python passed the statistical gate in
+  all 9 tries and the probe check every time; the tool-swap check (the T2a gain must be at
+  least half the T1 gain) rejected it 8 times and passed it once, by 0.108 against a
+  threshold of 0.104. The second worked example cleared the statistical gate once in 10 tries.
+- **The four brain commits followed a change in the probe check, not the statistical gate.**
+  Ten brain doses passed the statistical gate and the family alarms and so reached the probe
+  check. The four in rounds 1–2 changed probe accuracy by −0.03 to −0.18 (three failed it);
+  the six in rounds 5–6 by −0.10 to +0.015 (one failed it). Statistical gains were similar
+  (0.08–0.18 against 0.06–0.13). Ten doses is too few to call this a pattern, and nothing in
+  the code would produce it.
 
 ### 11.6 Limits of the follow-up
 
