@@ -296,7 +296,10 @@ Read these before relying on any number above.
    at each call and the real result is inserted.
 10. **Small things.** Acceptance sets can rarely contain duplicate questions (small instance
     spaces at easy tiers); the ledger's training-token count is approximate; four processes
-    shared the GPU, so wall-clock times per run are not comparable across runs.
+    shared the GPU, so wall-clock times per run are not comparable across runs. Lucky edits
+    are replayed with a selection bar for 16 candidates (they were picked as the best of 16 on
+    the development set), a stricter bar than the 3 used for every other plant; replaying them
+    with 3 or 1 changes their keep rates by at most 0.003 (checked 2 Dec).
 11. **Not run:** the second-cycle runs for baseline and single-family systems. The drift map
     re-measured relatedness only, not transfer. The small-step repeat of Phase 1 was run on
     1 Dec (section 11).
