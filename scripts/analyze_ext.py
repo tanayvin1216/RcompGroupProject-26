@@ -35,6 +35,7 @@ def dynamics(fl, fb, rounds):
     levels = np.linspace(lo + 0.1 * (hi - lo), hi, 10)
     sp = A.speedup(Lp, Bp, levels, A.N_BOOT, rng)
     d["speedup"] = {"levels": sp["levels"], "sigma": sp["sigma"], "ci_lo": sp["sigma_ci"][0], "ci_hi": sp["sigma_ci"][1],
+                    "frac_defined": sp["boot_frac_defined"],
                     "T_loop": sp["T_loop"], "T_base": sp["T_base"]}
     d["bound"] = 1 / pi0
     d["mean_path"] = {"loop": Lp.mean(0), "baseline": Bp.mean(0)}
@@ -79,9 +80,12 @@ if len(new_l) >= 2 and len(new_b) >= 2:
              ["scalar gain ratio", d["loop"]["rho_scalar"], d["baseline"]["rho_scalar"]],
              ["95% interval ", f"[{fmt(d['loop']['rho_scalar_ci'][0])}, {fmt(d['loop']['rho_scalar_ci'][1])}]", f"[{fmt(d['baseline']['rho_scalar_ci'][0])}, {fmt(d['baseline']['rho_scalar_ci'][1])}]"]])
             + "\n\nMean sealed success by round (0-6): loop " + ", ".join(fmt(x) for x in d["mean_path"]["loop"]) + "; baseline " + ", ".join(fmt(x) for x in d["mean_path"]["baseline"])
-            + f"\n\nSpeedup against 1/pi0 = {fmt(d['bound'])}:\n\n" + md(["level", "T_loop", "T_base", "speedup", "95% interval"],
+            + f"\n\nSpeedup against 1/pi0 = {fmt(d['bound'])}:\n\n" + md(["level", "T_loop", "T_base", "speedup", "95% interval", "share of resamples defined"],
             [[d["speedup"]["levels"][i], d["speedup"]["T_loop"][i], d["speedup"]["T_base"][i], d["speedup"]["sigma"][i],
-              f"[{fmt(d['speedup']['ci_lo'][i])}, {fmt(d['speedup']['ci_hi'][i])}]"] for i in range(len(d["speedup"]["levels"]))]))
+              f"[{fmt(d['speedup']['ci_lo'][i])}, {fmt(d['speedup']['ci_hi'][i])}]", d["speedup"]["frac_defined"][i]]
+             for i in range(len(d["speedup"]["levels"]))])
+            + "\n\nThe interval is taken over the resamples in which the speedup is defined (both arms reach the level); "
+              "where that share is well below 1 the interval is conditional on reaching the level and should not be read as a confidence interval.")
     tables.append("### Per family, all runs: start -> round 6, and loop minus baseline at round 6\n\n" + md(["family", "loop", "baseline", "difference", "two-sided p"],
         [[u, f"{fmt(fam['loop'][u][0])} -> {fmt(fam['loop'][u][1])}", f"{fmt(fam['baseline'][u][0])} -> {fmt(fam['baseline'][u][1])}",
           e1["family_welch_r6"][u]["delta"], e1["family_welch_r6"][u]["p"]] for u in CORE_FAMILIES]))

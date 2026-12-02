@@ -28,18 +28,20 @@ Mean sealed success by round (0-6): loop 0.293, 0.358, 0.413, 0.462, 0.480, 0.50
 
 Speedup against 1/pi0 = 3.409:
 
-| level | T_loop | T_base | speedup | 95% interval |
-|---|---|---|---|---|
-| 0.316 | 0.357 | 0.436 | 1.223 | [0.759, 2.134] |
-| 0.339 | 0.714 | 0.873 | 1.516 | [0.855, 2.743] |
-| 0.362 | 1.082 | 1.536 | 2.065 | [1.097, 3.229] |
-| 0.385 | 1.497 | 2.490 | 4.926 | [1.230, 5.804] |
-| 0.408 | 1.911 | 5.619 | 7.157 | [1.315, 9.004] |
-| 0.431 | 2.371 | nan | nan | [0.857, 7.521] |
-| 0.454 | 2.843 | nan | nan | [nan, nan] |
-| 0.477 | 3.860 | nan | nan | [nan, nan] |
-| 0.500 | 4.817 | nan | nan | [nan, nan] |
-| 0.523 | 6.000 | nan | nan | [nan, nan] |
+| level | T_loop | T_base | speedup | 95% interval | share of resamples defined |
+|---|---|---|---|---|---|
+| 0.316 | 0.357 | 0.436 | 1.223 | [0.759, 2.134] | 1.000 |
+| 0.339 | 0.714 | 0.873 | 1.516 | [0.855, 2.743] | 1.000 |
+| 0.362 | 1.082 | 1.536 | 2.065 | [1.097, 3.229] | 1.000 |
+| 0.385 | 1.497 | 2.490 | 4.926 | [1.230, 5.804] | 1.000 |
+| 0.408 | 1.911 | 5.619 | 7.157 | [1.315, 9.004] | 0.692 |
+| 0.431 | 2.371 | nan | nan | [0.857, 7.521] | 0.092 |
+| 0.454 | 2.843 | nan | nan | [nan, nan] | 0.000 |
+| 0.477 | 3.860 | nan | nan | [nan, nan] | 0.000 |
+| 0.500 | 4.817 | nan | nan | [nan, nan] | 0.000 |
+| 0.523 | 6.000 | nan | nan | [nan, nan] | 0.000 |
+
+The interval is taken over the resamples in which the speedup is defined (both arms reach the level); where that share is well below 1 the interval is conditional on reaching the level and should not be read as a confidence interval.
 
 ### dynamics_new
 
@@ -55,18 +57,20 @@ Mean sealed success by round (0-6): loop 0.293, 0.353, 0.411, 0.456, 0.477, 0.49
 
 Speedup against 1/pi0 = 3.409:
 
-| level | T_loop | T_base | speedup | 95% interval |
-|---|---|---|---|---|
-| 0.316 | 0.386 | 0.473 | 1.227 | [0.675, 2.785] |
-| 0.339 | 0.771 | 0.947 | 1.839 | [0.760, 3.239] |
-| 0.362 | 1.162 | 1.900 | 2.540 | [1.150, 5.211] |
-| 0.385 | 1.559 | 2.946 | 2.635 | [0.998, 7.248] |
-| 0.408 | 1.956 | nan | nan | [1.223, 9.163] |
-| 0.431 | 2.449 | nan | nan | [0.508, 1.875] |
-| 0.454 | 2.954 | nan | nan | [0.446, 0.719] |
-| 0.477 | 4.005 | nan | nan | [nan, nan] |
-| 0.500 | 5.034 | nan | nan | [nan, nan] |
-| 0.523 | 6.000 | nan | nan | [nan, nan] |
+| level | T_loop | T_base | speedup | 95% interval | share of resamples defined |
+|---|---|---|---|---|---|
+| 0.316 | 0.386 | 0.473 | 1.227 | [0.675, 2.785] | 1.000 |
+| 0.339 | 0.771 | 0.947 | 1.839 | [0.760, 3.239] | 1.000 |
+| 0.362 | 1.162 | 1.900 | 2.540 | [1.150, 5.211] | 1.000 |
+| 0.385 | 1.559 | 2.946 | 2.635 | [0.998, 7.248] | 0.980 |
+| 0.408 | 1.956 | nan | nan | [1.223, 9.163] | 0.365 |
+| 0.431 | 2.449 | nan | nan | [0.508, 1.875] | 0.044 |
+| 0.454 | 2.954 | nan | nan | [0.446, 0.719] | 0.002 |
+| 0.477 | 4.005 | nan | nan | [nan, nan] | 0.000 |
+| 0.500 | 5.034 | nan | nan | [nan, nan] | 0.000 |
+| 0.523 | 6.000 | nan | nan | [nan, nan] | 0.000 |
+
+The interval is taken over the resamples in which the speedup is defined (both arms reach the level); where that share is well below 1 the interval is conditional on reaching the level and should not be read as a confidence interval.
 
 ### Per family, all runs: start -> round 6, and loop minus baseline at round 6
 

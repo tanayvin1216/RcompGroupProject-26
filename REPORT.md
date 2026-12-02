@@ -365,7 +365,11 @@ Seven new runs per arm, same code and sizes, fresh practice items.
   In these three runs both have stopped, the loop about 13 points higher.
 - **The 1/pi0 speedup bound is unresolved.** On all runs the speedup is 1.2 to 2.1 at low
   levels and 4.9 and 7.2 at the two highest levels the baseline reaches, against
-  1/pi0 = 3.41, with intervals [1.23, 5.80] and [1.32, 9.00] that include the bound. On the
+  1/pi0 = 3.41, with intervals [1.23, 5.80] and [1.32, 9.00] that include the bound. The
+  second interval is conditional: in 31% of resamples the baseline's mean path never reaches
+  that level, so the speedup is undefined there and those resamples (the ones where the
+  baseline lags most) are left out; the interval is over the other 69%
+  (`results/ext_tables.md`, last column). On the
   new runs alone the largest defined speedup is 2.6, below it. The baseline flattens near
   0.41, so the time it needs to reach those levels is long and poorly determined.
 - **What this means for H3.** Of its three parts, "loop beats baseline" now holds on a clean
