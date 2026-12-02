@@ -159,7 +159,8 @@ its budget-matched baseline, three runs each, six rounds.
   times) and the tool-swap check (5 times) stopped the rest. The loop proposer's picks
   were always valid menu entries, which says nothing about whether they were good ones.
 - **Good edits were available.** The planted oracle loop, which commits the truly best
-  candidate each round from the same menu, reached 0.59–0.66 by round 6 (section 4). The gated
+  candidate each round from the same menu, reached 0.59–0.66 by round 6 (the C1 pass plant of
+  section 4; runs `results/runs/c1o_oracle_*.json`). The gated
   loop's ceiling of 0.43 reflects what the gate let through, not what the menu offered.
 - **C2: met in the two loop runs that changed** (lower bounds 0.055 and 0.037 above zero): the
   loop's gain is entirely in the weights, since the only committed edits were brain doses.
@@ -262,7 +263,10 @@ Read these before relying on any number above.
    proposal's section 7). With 3 runs, Welch tests have little power; the planning simulation
    (`results/power_sim.json`) run at these sizes is weaker than the proposal's section 7
    claims (for example, C2 detects a 0.6 brain share only 46% of the time and a per-family
-   alarm catches a 15-point drop 43% of the time).
+   alarm catches a 15-point drop 43% of the time). The same simulation at the proposal's full
+   sizes also falls short of the section 7 figures (C2 at a 0.6 share 71% against 93% claimed;
+   15-point alarm 74% against 92%; keep-if-better commits a useless best-of-three 72% against
+   86%), so the proposal's power statements were optimistic at either scale.
 2. **Start solve rates.** Coloring and rewriting pilot rates (0.15, 0.10) were below the
    20–60% band; rewriting has no easier tier.
 3. **C4 repaired** before planted data (Addendum 1). **C3 repaired** after planted data, and
@@ -345,7 +349,8 @@ Seven new runs per arm, same code and sizes, fresh practice items.
   always comes from the start model, stays at about 67 (all ten runs per arm, as are the
   family figures). The loop is clearly ahead in logic (0.96 against 0.71) and rewriting
   (0.28 against 0.20); arithmetic differs by more than rewriting (0.61 against 0.48) but
-  varies too much between runs to call (p = 0.10); coloring does not differ.
+  varies too much between runs to call (p = 0.10); scheduling is borderline (0.41 against
+  0.36, p = 0.050); coloring does not differ.
 - **Gains get smaller: the spectral radius is below 1 on the pooled runs.** On all ten runs
   per arm, rho(J) = 0.63 with interval [0.52, 0.89]; 99.9% of resamples are below 1 (with
   three runs the interval reached 2.55). This is the extended sample, and the addendum fixed
