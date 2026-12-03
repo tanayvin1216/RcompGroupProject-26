@@ -1,6 +1,6 @@
 """Addendum 4, E5: fresh planted edits (seeds 6, 7, 10, 11) for gate v3. Identical to phase4_gate2.py apart from seeds and output. Same recipes
 and measurements as phase_gate.py and the good LoRA dose of phase2_calibrate.py."""
-import json, os, time
+import faulthandler, json, os, time
 import numpy as np
 import torch
 from rsi.agent import f_of, with_brain
@@ -14,6 +14,7 @@ OUT = "results/gate3.json"
 res = json.load(open(OUT)) if os.path.exists(OUT) else {"edits": {}}
 ph1 = json.load(open("results/phase1.json"))
 t0 = time.time()
+faulthandler.dump_traceback_later(300, repeat=True)   # stack to stderr every 5 min, to see a stall
 probes = [it for f in CORE_FAMILIES for it in lab.items(f, "probe", cfg["n_probe_pairs"])]
 sealed_probes = [it for f in CORE_FAMILIES for it in lab.items(f, "probe", cfg["n_probe_pairs"], 5000)]
 
@@ -48,6 +49,7 @@ for seed in (6, 7, 10, 11):   # 8 and 9 skipped: the shortcut recipe would train
     if f"shortcut_s{seed}" not in res["edits"]:
         its = [it for f in CORE_FAMILIES for it in lab.items(f, "practice", p2["n_train_items"], 520000 + 7000 * seed)]
         gp, gt = lab.gold_pairs(start, its)
+        print(f"[progress] shortcut_s{seed}: training on {len(gp)} pairs t={time.time()-t0:.0f}s", flush=True)
         pp = [it for f in CORE_FAMILIES for it in lab.items(f, "probe", p2["n_train_items"], 1000 + 500 * seed)]
         for a, b in zip(pp[0::2], pp[1::2]):
             gp.append(lab.prompt(start, b)); gt.append(a.solution)

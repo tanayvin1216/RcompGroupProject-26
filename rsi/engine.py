@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import math
+import os
 import time
 from typing import Optional
 
@@ -18,6 +19,9 @@ import torch.nn.functional as F
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 TARGETS = ("q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj")
+
+
+_VERBOSE = bool(os.environ.get("RSI_VERBOSE"))
 
 
 class LoRALinear(nn.Module):
@@ -76,6 +80,11 @@ class Engine:
                  seed: int = 0, device: Optional[str] = None, gen_batch: int = 96, train_batch: int = 16):
         self.device = device or ("mps" if torch.backends.mps.is_available() else "cuda" if torch.cuda.is_available() else "cpu")
         self.model_name = model_name
+        if self.device == "cuda":
+            # On Windows (WDDM) the driver spills past the card's memory into system RAM instead of
+            # failing, which makes training crawl and bypasses the out-of-memory fallback in train().
+            # Capping the allocator makes an overflow raise, so that fallback halves the batch.
+            torch.cuda.set_per_process_memory_fraction(float(os.environ.get("RSI_CUDA_MEM_FRACTION", "0.9")))
         self.tok = AutoTokenizer.from_pretrained(model_name)
         self.tok.padding_side = "left"
         if self.tok.pad_token_id is None:
@@ -352,7 +361,7 @@ class Engine:
         rng = np.random.default_rng(seed)
         perm, ptr = rng.permutation(n), 0
         t0, ntok = time.time(), 0
-        for _ in range(steps):
+        for step in range(steps):
             if ptr + batch > n:
                 perm, ptr = rng.permutation(n), 0
             idx = perm[ptr:ptr + batch] if n >= batch else perm
@@ -373,6 +382,8 @@ class Engine:
                     self._empty_cache()
             ntok += sum(len(prompts[i]) + len(targets[i]) for i in idx) // 4
             opt.step()
+            if _VERBOSE and (step % 8 == 0 or step == steps - 1):
+                print(f"[train] step {step + 1}/{steps} {time.time() - t0:.0f}s token_budget {self.token_budget}", flush=True)
         for p in ps:
             p.grad = None
             p.requires_grad_(False)
