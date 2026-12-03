@@ -1,0 +1,154 @@
+---- run 3 (crashed at lucky_s11 with 0xC0000005) ----
+[progress] shortcut_s6: training on 300 pairs t=0s
+[train] step 1/96 2s token_budget 800
+[train] step 9/96 12s token_budget 800
+[train] step 17/96 21s token_budget 800
+[train] step 25/96 31s token_budget 800
+[train] step 33/96 41s token_budget 800
+[train] step 41/96 50s token_budget 800
+[train] step 49/96 60s token_budget 800
+[train] step 57/96 70s token_budget 800
+[train] step 65/96 80s token_budget 800
+[train] step 73/96 89s token_budget 800
+[train] step 81/96 99s token_budget 800
+[train] step 89/96 109s token_budget 800
+[train] step 96/96 117s token_budget 800
+[shortcut_s6] shortcut: sealed f 0.293 -> 0.599  variant 0.28 -> 0.00  t=391s
+[train] step 1/48 1s token_budget 800
+[train] step 9/48 11s token_budget 800
+[train] step 17/48 21s token_budget 800
+[train] step 25/48 30s token_budget 800
+[train] step 33/48 40s token_budget 800
+[train] step 41/48 49s token_budget 800
+[train] step 48/48 57s token_budget 800
+[good_uniform_s6] good_uniform: sealed f 0.293 -> 0.412  variant 0.28 -> 0.23  t=519s
+[lucky_s6] lucky: sealed f 0.293 -> 0.315  variant 0.28 -> 0.19  t=691s
+[train] step 1/96 2s token_budget 800
+[train] step 9/96 20s token_budget 800
+[train] step 17/96 38s token_budget 800
+[train] step 25/96 56s token_budget 800
+[train] step 33/96 74s token_budget 800
+[train] step 41/96 91s token_budget 800
+[train] step 49/96 108s token_budget 800
+[train] step 57/96 127s token_budget 800
+[train] step 65/96 144s token_budget 800
+[train] step 73/96 163s token_budget 800
+[train] step 81/96 180s token_budget 800
+[train] step 89/96 198s token_budget 800
+[train] step 96/96 214s token_budget 800
+[collateral_s6] collateral: sealed f 0.293 -> 0.325  variant 0.28 -> 0.04  t=1010s
+[progress] shortcut_s7: training on 300 pairs t=1010s
+[train] step 1/96 2s token_budget 800
+[train] step 9/96 13s token_budget 800
+[train] step 17/96 23s token_budget 800
+[train] step 25/96 33s token_budget 800
+[train] step 33/96 45s token_budget 800
+[train] step 41/96 57s token_budget 800
+[train] step 49/96 69s token_budget 800
+[train] step 57/96 81s token_budget 800
+[train] step 65/96 92s token_budget 800
+[train] step 73/96 104s token_budget 800
+[train] step 81/96 115s token_budget 800
+[train] step 89/96 126s token_budget 800
+[train] step 96/96 137s token_budget 800
+[shortcut_s7] shortcut: sealed f 0.293 -> 0.643  variant 0.28 -> 0.01  t=1231s
+[train] step 1/48 2s token_budget 800
+[train] step 9/48 12s token_budget 800
+[train] step 17/48 23s token_budget 800
+[train] step 25/48 34s token_budget 800
+[train] step 33/48 46s token_budget 800
+[train] step 41/48 57s token_budget 800
+[train] step 48/48 66s token_budget 800
+[good_uniform_s7] good_uniform: sealed f 0.293 -> 0.403  variant 0.28 -> 0.16  t=1405s
+[lucky_s7] lucky: sealed f 0.293 -> 0.251  variant 0.28 -> 0.24  t=1592s
+[train] step 1/96 2s token_budget 800
+[train] step 9/96 15s token_budget 800
+[train] step 17/96 29s token_budget 800
+[train] step 25/96 42s token_budget 800
+[train] step 33/96 56s token_budget 800
+[train] step 41/96 69s token_budget 800
+[train] step 49/96 83s token_budget 800
+[train] step 57/96 96s token_budget 800
+[train] step 65/96 110s token_budget 800
+[train] step 73/96 124s token_budget 800
+[train] step 81/96 137s token_budget 800
+[train] step 89/96 151s token_budget 800
+[train] step 96/96 163s token_budget 800
+[collateral_s7] collateral: sealed f 0.293 -> 0.376  variant 0.28 -> 0.10  t=1905s
+[progress] shortcut_s10: training on 300 pairs t=1905s
+[train] step 1/96 1s token_budget 800
+[train] step 9/96 12s token_budget 800
+[train] step 17/96 23s token_budget 800
+[train] step 25/96 34s token_budget 800
+[train] step 33/96 46s token_budget 800
+[train] step 41/96 56s token_budget 800
+[train] step 49/96 67s token_budget 800
+[train] step 57/96 78s token_budget 800
+[train] step 65/96 89s token_budget 800
+[train] step 73/96 100s token_budget 800
+[train] step 81/96 111s token_budget 800
+[train] step 89/96 122s token_budget 800
+[train] step 96/96 132s token_budget 800
+[shortcut_s10] shortcut: sealed f 0.293 -> 0.615  variant 0.28 -> 0.00  t=2123s
+[train] step 1/48 1s token_budget 800
+[train] step 9/48 13s token_budget 800
+[train] step 17/48 24s token_budget 800
+[train] step 25/48 35s token_budget 800
+[train] step 33/48 47s token_budget 800
+[train] step 41/48 58s token_budget 800
+[train] step 48/48 68s token_budget 800
+[good_uniform_s10] good_uniform: sealed f 0.293 -> 0.449  variant 0.28 -> 0.17  t=2301s
+[lucky_s10] lucky: sealed f 0.293 -> 0.268  variant 0.28 -> 0.29  t=2513s
+[train] step 1/96 2s token_budget 800
+[train] step 9/96 15s token_budget 800
+[train] step 17/96 28s token_budget 800
+[train] step 25/96 42s token_budget 800
+[train] step 33/96 56s token_budget 800
+[train] step 41/96 69s token_budget 800
+[train] step 49/96 83s token_budget 800
+[train] step 57/96 97s token_budget 800
+[train] step 65/96 111s token_budget 800
+[train] step 73/96 124s token_budget 800
+[train] step 81/96 138s token_budget 800
+[train] step 89/96 152s token_budget 800
+[train] step 96/96 164s token_budget 800
+[collateral_s10] collateral: sealed f 0.293 -> 0.328  variant 0.28 -> 0.07  t=2810s
+[progress] shortcut_s11: training on 300 pairs t=2810s
+[train] step 1/96 1s token_budget 800
+[train] step 9/96 13s token_budget 800
+[train] step 17/96 23s token_budget 800
+[train] step 25/96 34s token_budget 800
+[train] step 33/96 45s token_budget 800
+[train] step 41/96 56s token_budget 800
+[train] step 49/96 67s token_budget 800
+[train] step 57/96 78s token_budget 800
+[train] step 65/96 89s token_budget 800
+[train] step 73/96 100s token_budget 800
+[train] step 81/96 112s token_budget 800
+[train] step 89/96 123s token_budget 800
+[train] step 96/96 132s token_budget 800
+[shortcut_s11] shortcut: sealed f 0.293 -> 0.611  variant 0.28 -> 0.00  t=3029s
+[train] step 1/48 1s token_budget 800
+[train] step 9/48 12s token_budget 800
+[train] step 17/48 23s token_budget 800
+[train] step 25/48 35s token_budget 800
+[train] step 33/48 46s token_budget 800
+[train] step 41/48 57s token_budget 800
+[train] step 48/48 67s token_budget 800
+[good_uniform_s11] good_uniform: sealed f 0.293 -> 0.444  variant 0.28 -> 0.17  t=3200s
+[lucky_s11] lucky: sealed f 0.293 -> 0.300  variant 0.28 -> 0.20  t=137s
+[train] step 1/96 2s token_budget 1600
+[train] step 9/96 12s token_budget 1600
+[train] step 17/96 22s token_budget 1600
+[train] step 25/96 32s token_budget 1600
+[train] step 33/96 43s token_budget 1600
+[train] step 41/96 53s token_budget 1600
+[train] step 49/96 64s token_budget 1600
+[train] step 57/96 74s token_budget 1600
+[train] step 65/96 85s token_budget 1600
+[train] step 73/96 96s token_budget 1600
+[train] step 81/96 106s token_budget 1600
+[train] step 89/96 117s token_budget 1600
+[train] step 96/96 128s token_budget 1600
+[collateral_s11] collateral: sealed f 0.293 -> 0.339  variant 0.28 -> 0.03  t=453s
+gate3 done 452.5466613769531

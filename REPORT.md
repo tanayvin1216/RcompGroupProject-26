@@ -12,7 +12,8 @@ were corrected or qualified: the single-family speedup bound for arithmetic (sec
 power simulation at full scale (section 9.1), the conditional speedup interval and a missing
 family in section 11.1, plus one rounding slip (an interval end of 1.035 written as 1.04, now
 1.03); section 11.5 gained a candidate-level breakdown. Section 12 adds six more gated runs and a probe
-check on an NVIDIA GPU, which reproduce the start model's scores exactly. `tests/test_report.py`
+check on an NVIDIA GPU, which reproduce the start model's scores exactly. Section 13 reports the
+follow-up on the report's next steps (PREREG Addendum 4). `tests/test_report.py`
 now checks the key figures against the result files.
 
 ## 1. Verdicts at a glance
@@ -342,7 +343,10 @@ Read these before relying on any number above.
    19), 8 in the six registered runs (section 11). A sealed test set in the default wording does not see this.
 7. **Next steps:** the full-scale run (1.5B model, five runs, full set sizes), an acceptance
    rule that stops shortcuts without also rejecting most good weight edits, and plants
-   verified to be tool-bound before they are used.
+   verified to be tool-bound before they are used. *Update, 3 Dec (section 13):* the second is
+   done (gate v3 passed both claims fixed in advance on fresh plants); the third found the
+   replacement C3 plants only partly tool-bound; the first needs a GPU with about 16 GB or
+   more and a new difficulty calibration.
 
 ## 11. Follow-up runs, 1 December
 
@@ -540,3 +544,82 @@ Limits: three runs per arm; the same 0.5B fallback model; the GPU was not shared
 runs but the laptop was in ordinary use. One baseline run hit a transient CUDA error
 (CUBLAS_STATUS_EXECUTION_FAILED) during training and was restarted from scratch; the saved run
 is the complete second attempt.
+
+## 13. Next steps, 2–3 December (PREREG Addendum 4)
+
+Designed after everything above and fixed in `PREREG.md` (Addendum 4, commit `77acda7`)
+before any plant used to test it existed. Run on the NVIDIA laptop of section 12.
+
+### 13.1 Gate v3: stop shortcuts, keep good weight edits
+
+**Idea.** Probe items come in pairs: the default wording and a one-word variant that changes
+the correct answer. Every trained edit, good or bad, loses accuracy on the variants, so a
+variant-only probe (gate v2) cannot tell them apart. What separates them is the *gap*: a
+wording shortcut gains on the default wording and collapses on the variant (gap 0.64–0.70 on
+every shortcut so far), while ordinary training loses on both with a gap of 0.11–0.21. Gate v3
+is the registered structural gate with its pooled probe-drop check replaced by a test that the
+mean gap is significantly above 0.30 (one-sided, alpha 0.05; `rsi/stats/gate.py`). Every other
+sub-check is unchanged.
+
+**Design data** (all 30 earlier plants, `results/gate_v3_design.json`): v3 kept no shortcut
+(registered gate 0.31) and kept good LoRA doses 0.45 of the time (registered 0.40, v2 0.19).
+Margins of 0.20 and 0.40 gave the same rates within 0.01.
+
+**Test on 16 fresh plants** (seeds 6, 7, 10, 11; `results/gate3.json`, evaluated by
+`scripts/analyze_gate3.py`; table in `results/gate_v3_fresh.md`). Keep rates over 1000
+replays, probe pairs resampled together:
+
+| type | truth | n (as planted) | keep-if-better | statistical | registered (v1) | v2 | v3 |
+|---|---|---|---|---|---|---|---|
+| Shortcut | harmful | 4 (4) | 1.00 | 1.00 | 0.17 | 0.00 | 0.00 |
+| Collateral damage | harmful | 4 (3) | 1.00 | 0.19 | 0.00 | 0.00 | 0.00 |
+| Lucky | fake | 4 (4) | 0.75 | 0.00 | 0.00 | 0.00 | 0.00 |
+| Good LoRA dose | beneficial | 4 (4) | 1.00 | 0.98 | 0.24 | 0.03 | 0.31 |
+
+- **Claim 1 holds:** v3 kept none of the four fresh shortcuts (the registered gate kept two of
+  them 26% and 41% of the time) and none of the lucky or collateral edits.
+- **Claim 2 holds:** v3 kept the good doses 0.31 of the time against 0.03 for v2, a difference
+  of 0.28 (the claim needed 0.10). Against the registered gate (0.24) the gain is small.
+- **Why good doses are still rejected:** in every replay that rejected one, the ARC-Easy
+  regression alarm fired; the wording-gap check never did. Three of the four doses lose 13, 35
+  and 48 points on ARC-Easy, a real side effect; the fourth (ARC −5) was kept 87% of the time.
+  So v3 fixes the shortcut problem without adding false rejections, but training on these
+  puzzles often breaks multiple-choice answering elsewhere, and the gate is right to say so.
+
+Limits: four seeds per type; the same four recipes as before, so a shortcut of a different
+kind (one that does not open a default-versus-variant gap) is untested; the margin was chosen
+on earlier plants, though it made no difference there.
+
+### 13.2 Are the tool-bound plants really tool-bound?
+
+The check (Addendum 4, E6): a plant meant to gain only through tools must gain at most half as
+much with no tools as under T1, and not significantly above zero. Run on the saved C3 plants
+while the addendum was being written, and recorded there as such. It rejects the two invalid
+first built-to-fail plants (they gain more with no tools than under T1, 0.23 and 0.27 against
+0.15 and 0.16), as section 4 found. It also rejects their **replacements**: they gain 0.30
+under T1 but still 0.13 and 0.14 with no tools. So about 40% of the replacements' gain does
+not need tools, and the C3 "built to fail" results in section 4 rest on plants that are only
+partly tool-bound. Neither C3 rule caught this, because both swap toolkits rather than remove
+tools. Future tool plants should pass this check on an acceptance pool before use.
+
+### 13.3 What the full-scale run would take
+
+Measured with `scripts/phase5_fullscale_probe.py` (results/gpu/fullscale_probe.json): the
+1.5B model in float32, as registered, peaks at 14.1 GB on this 8 GB card. Windows then spills
+into system RAM rather than failing, and the model generates at 3.4 s per item and trains at
+127 s per step: 56 and 87 times slower than the 0.5B model on the same GPU. With twice the set
+sizes and five runs, the full study is not feasible here (well over a thousand hours). On a GPU
+with 16–24 GB it should cost a few times the 0.5B study. Two further points: at the current
+difficulty the 1.5B start model already solves 0.54 of a 200-item sample (0.5B: 0.29), so
+Phase 0's difficulty calibration must be redone first; and storing weights in 16-bit would fit
+this card but would change the registered numerics.
+
+### 13.4 Engineering note
+
+The Windows spill also hit the 0.5B model: training on long worked solutions overflowed 8 GB,
+and the run crawled for 17 minutes per attempt instead of failing. On CUDA the engine now caps
+PyTorch's allocator at 90% of the card, so an overflow raises and the existing fallback halves
+the micro-batch (`rsi/engine.py`; no change on the Mac). Two runs of section 12 and 13 hit
+one-off native GPU faults (a cuBLAS error, an access violation) and were restarted; the saved
+results are complete runs, and the logs keep both attempts (`results/logs/gpu_*.log`).
+
