@@ -61,7 +61,7 @@ also made every model more sensitive to rewording, recursive or not.
 - **Scale.** The proposal's pre-registered fallback: 0.5B model, 3 runs per arm, 150 sealed
   items per family, 50 fresh acceptance items per family per decision, 6 rounds.
 - **Code.** `rsi/` (engine, agent, loop, tasks, tools, statistics), one script per phase in
-  `scripts/`, 178 unit tests. The work was split across agents: one built the task families,
+  `scripts/`, 203 unit tests. The work was split across agents: one built the task families,
   one the tools and prompts, one the statistics and analysis; an independent read-only review
   ran before any Phase 2 or 3 data existed and its four findings were fixed first.
 
@@ -346,7 +346,8 @@ Read these before relying on any number above.
    verified to be tool-bound before they are used. *Update, 3 Dec (section 13):* the second is
    done (gate v3 passed both claims fixed in advance on fresh plants); the third found the
    replacement C3 plants only partly tool-bound; the first needs a GPU with about 16 GB or
-   more and a new difficulty calibration.
+   more and a new difficulty calibration. The Mac of sections 1 to 11 turns out to be enough
+   (two to four days, estimated), and the calibration is measured (section 13.3).
 
 ## 11. Follow-up runs, 1 December
 
@@ -613,6 +614,41 @@ with 16–24 GB it should cost a few times the 0.5B study. Two further points: a
 difficulty the 1.5B start model already solves 0.54 of a 200-item sample (0.5B: 0.29), so
 Phase 0's difficulty calibration must be redone first; and storing weights in 16-bit would fit
 this card but would change the registered numerics.
+
+**Update, 3 Dec: it fits on the Mac.** The same probe on the Apple M4 Pro (24 GB unified
+memory) used for sections 1 to 11 (`results/gpu/fullscale_probe_mps.json`): the 1.5B model in
+float32 runs at full batch sizes with about 11 GB allocated (the largest driver allocation seen
+after each stage; MPS keeps no peak counter, so the true peak may be somewhat higher),
+generates at 0.14 s per item and trains at 5.5 s per step, about 25 and 23 times faster than on
+the 8 GB card. It solves the same 0.535 of the 200-item sample as on CUDA. On this machine the
+1.5B model is about 2.3 times slower than the 0.5B model at generation (8.9 against 20.1 items
+per second in the two calibration runs). The registered 0.5B study used 533,000 generations and
+4,070 training steps; with twice the set sizes and five runs instead of three, a rough estimate
+for the registered study at full scale is 1.1 to 1.8 million generations and about 14,000
+training steps, or two to four days of continuous running here. That is an extrapolation from a
+200-item probe and four training steps, not a measurement.
+
+**Difficulty calibration for the 1.5B model** (`scripts/phase0_calibrate.py 50
+Qwen/Qwen2.5-1.5B-Instruct`, `results/phase0_calibration_1.5B.json`; calibration items only, 50
+per cell, so each rate is good to about 0.14). Solve rates of the start configuration (plain
+prompt, one worked example, no tools) by difficulty tier:
+
+| Family | Tier 1 | 2 | 3 | 4 | 5 | 6 | Tier now | 1.5B at that tier |
+|---|---|---|---|---|---|---|---|---|
+| Coloring | 1.00 | 0.40 | 0.22 | 0.04 | 0.12 | 0.00 | 2 | 0.40 |
+| Scheduling | 0.82 | 0.46 | 0.24 | 0.46 | 0.16 | 0.12 | 2 | 0.46 |
+| Arithmetic | 0.66 | 0.78 | 0.46 | 0.60 | 0.46 | 0.32 | 2 | 0.78 |
+| Rewriting | 0.34 | 0.14 | 0.08 | 0.02 | 0.00 | 0.00 | 1 | 0.34 |
+| Logic | 0.86 | 0.70 | 0.50 | 0.54 | 0.32 | 0.18 | 2 | 0.70 |
+| Bin packing (reserve) | 0.46 | 0.46 | 0.16 | 0.02 | 0.00 | 0.00 | 1 | 0.46 |
+
+Three of the five core families are already inside the proposal's 20–60% band, including
+rewriting, which was below it for the 0.5B model (section 9.2). Arithmetic and logic are above
+it; moving both to tier 3 (0.46 and 0.50) would put all five in the band. The tiers are not
+monotone for scheduling, arithmetic and logic, as for the 0.5B model. As at 0.5B, with tools
+enabled the model solves every arithmetic item and 74–98% of rewriting, so the C3 problem of
+section 4 would carry over. No difficulty has been changed: the choice belongs in a
+pre-registration addendum before any full-scale run.
 
 ### 13.4 Engineering note
 

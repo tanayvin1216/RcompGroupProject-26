@@ -1,0 +1,18 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "gpu": "Apple MPS",
+ "gpu_total_gb": 24.0,
+ "trials": [
+  {
+   "gen_batch": 96,
+   "train_batch": 16,
+   "weights_gb": 10.75417184829712,
+   "gen_seconds_per_item": 0.13828936576843262,
+   "start_f_on_200": 0.535,
+   "n_verified": 48,
+   "train_seconds_per_step": 5.543554484844208,
+   "peak_gb": 10.997756958007812,
+   "ok": true
+  }
+ ]
+}

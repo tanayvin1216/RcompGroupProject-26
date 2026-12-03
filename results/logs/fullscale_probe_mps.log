@@ -1,0 +1,8 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+W1203 03:18:47.985000 30279 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:01<11:10,  1.99s/it]Loading weights:  68%|██████▊   | 231/338 [00:02<00:00, 148.90it/s]Loading weights:  94%|█████████▍| 318/338 [00:03<00:00, 126.68it/s]Loading weights: 100%|██████████| 338/338 [00:03<00:00, 108.33it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/Users/tanayvinaykya/GroupProject/RcompGroupProject-26/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py:361: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+{'gen_batch': 96, 'train_batch': 16, 'weights_gb': 10.75417184829712, 'gen_seconds_per_item': 0.13828936576843262, 'start_f_on_200': 0.535, 'n_verified': 48, 'train_seconds_per_step': 5.543554484844208, 'peak_gb': 10.997756958007812, 'ok': True}

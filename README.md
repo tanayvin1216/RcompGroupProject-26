@@ -9,6 +9,8 @@ prompting procedure and its tools.
 - `REPORT.md` — results.
 - `results/summary.json`, `results/tables.md`, `results/figures/` — everything the report cites.
 - `results/ext_summary.json`, `results/ext_tables.md` — the follow-up runs of 1 Dec (report section 11).
+- `results/gpu/` — the NVIDIA GPU runs of 2 Dec and the full-scale feasibility probes (report sections 12 and 13.3).
+- `results/gate3.json`, `results/gate_v3_fresh.md` — gate v3 on fresh plants (report section 13.1).
 
 ## Layout
 
@@ -29,7 +31,7 @@ prompting procedure and its tools.
 ```bash
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python torch transformers peft accelerate numpy scipy matplotlib datasets pytest pyyaml
-.venv/bin/python -m pytest -q tests                      # 198 unit tests, no model needed (incl. report-vs-results checks)
+.venv/bin/python -m pytest -q tests                      # 203 unit tests, no model needed (incl. report-vs-results checks)
 PYTHONPATH=. .venv/bin/python scripts/power_sim.py       # planning simulation
 PYTHONPATH=. .venv/bin/python scripts/phase0_calibrate.py
 PYTHONPATH=. .venv/bin/python scripts/phase0_pilot.py
@@ -41,6 +43,11 @@ PYTHONPATH=. .venv/bin/python scripts/phase4_gate2.py    # follow-up: fresh gate
 PYTHONPATH=. .venv/bin/python scripts/analyze_ext.py     # follow-up tables and figure
 PYTHONPATH=. .venv/bin/python scripts/phase5_gpu.py check menu   # 2 Dec, NVIDIA GPU: probe check + 6 more gated runs
 PYTHONPATH=. .venv/bin/python scripts/analyze_gpu.py     # GPU runs next to the Mac runs (REPORT section 12)
+PYTHONPATH=. .venv/bin/python scripts/gate_v3.py results/gate.json results/gate2.json --out results/gate_v3_design.json   # gate v3 on the earlier plants
+PYTHONPATH=. .venv/bin/python scripts/phase5_gate3.py    # 2-3 Dec: fresh plants for gate v3 (REPORT section 13)
+PYTHONPATH=.:scripts .venv/bin/python scripts/analyze_gate3.py   # gate v3 claims of PREREG Addendum 4
+PYTHONPATH=. .venv/bin/python scripts/phase5_fullscale_probe.py  # memory and speed of the 1.5B model on this machine (CUDA or Apple silicon)
+PYTHONPATH=. .venv/bin/python scripts/phase0_calibrate.py 50 Qwen/Qwen2.5-1.5B-Instruct   # difficulty tiers for the 1.5B model
 ```
 
 Every stage is resumable: generations are cached in `results/cache.sqlite` and finished cases
