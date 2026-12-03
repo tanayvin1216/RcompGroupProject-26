@@ -1,0 +1,18 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+ "gpu_total_gb": 7.99560546875,
+ "trials": [
+  {
+   "gen_batch": 96,
+   "train_batch": 16,
+   "weights_gb": 10.666769981384277,
+   "gen_seconds_per_item": 3.4390999698638915,
+   "start_f_on_200": 0.535,
+   "n_verified": 48,
+   "train_seconds_per_step": 127.49186259508133,
+   "peak_gb": 14.051872730255127,
+   "ok": true
+  }
+ ]
+}
