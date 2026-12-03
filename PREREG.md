@@ -192,3 +192,57 @@ by the same recipes, with decisions replayed 1000 times as before.
 
 **E4. Small-step repeat of Phase 1** (listed as not run): the scripted post-hoc check with a
 step size ten times smaller, surrogate only. Descriptive.
+
+## Addendum 4 (evening of 2 Dec, before any plant below exists)
+
+Follow-up to the report's "next steps" (section 10.7): an acceptance rule that stops wording
+shortcuts without also rejecting most good weight edits. Designed after seeing every plant of
+30 Nov and 1 Dec (seeds 0 to 5); tested here only on plants built after this text is committed.
+
+**Gate v3.** The registered structural gate with one change: the pooled probe-drop check is
+replaced by a wording-gap check (`rsi/stats/gate.py: structural_gate_v3`). Probe items come in
+(default, variant) pairs; for pair i, d_i = (new − old on the default wording) − (new − old on
+the variant). The check fires when the mean of d is significantly above a margin of 0.30
+(one-sided z test, alpha 0.05). Statistical gate, family and external regression alarms and
+tool-swap check are unchanged. Rationale from the design plants (`results/gate_v3_design.json`):
+every wording shortcut opened a gap of 0.64 to 0.70; every good LoRA dose 0.11 to 0.21; v3 kept
+no shortcut and kept good doses at 0.45 against 0.40 (registered gate) and 0.19 (gate v2). The
+margin was not tuned: 0.20, 0.30 and 0.40 gave the same keep rates within 0.01.
+
+**E5. Test on fresh plants.** Seeds 6, 7, 10 and 11 of the shortcut, good LoRA dose, lucky
+and collateral edits (8 and 9 are skipped: for them the shortcut recipe would train on probe
+items 5000 to 5059, which overlap the sealed probe set used to judge the plants), built by the recipes of `scripts/phase4_gate2.py` unchanged
+(`scripts/phase5_gate3.py`, output `results/gate3.json`), on the NVIDIA GPU used in report
+section 12. Decisions replayed 1000 times with probe pairs resampled together
+(`scripts/gate_v3.py`).
+
+- Claim 1: gate v3 keeps at most 5% of every fresh shortcut, and at most 5% of the lucky and
+  collateral types on average. As in E3, a plant counts only if it landed as designed on sealed
+  items (the analysis's `as planted` rule).
+- Claim 2: gate v3 keeps the fresh good LoRA doses more often than gate v2, by at least 0.10 on
+  average over the four seeds.
+- Reported, not claimed: v3 against the registered gate on good doses; for every good dose that
+  v3 rejects, which sub-check rejected it and the dose's change on GSM8K and ARC-Easy. (On the
+  design plants every such rejection came from the ARC-Easy regression alarm, a real drop of
+  17 to 40 points, which we do not count as a gate error.)
+
+**E6. Checking that tool plants are tool-bound before use** (next step 3). A plant meant to
+gain only through specific tools is accepted only if, on held-out items, its gain with no
+tools (T3) is at most half its gain under T1 and not significantly above zero (one-sided paired
+z test, alpha 0.05) (`rsi/stats/gate.py: verify_tool_bound`). In future plants this runs on an
+acceptance pool before the plant is used. Applied retrospectively here to the saved C3 plants
+of Phase 2, on the sealed items that `results/phase2.json` holds: the check should reject the
+invalid first built-to-fail plants and accept their replacements. Descriptive; no new plants.
+
+**Feasibility of the full-scale run** (next step 1): measured, not run. Peak GPU memory and
+throughput for the 1.5B model on the same laptop, to estimate what the full run would take.
+
+*E6 result, recorded at once because it was obtained while this addendum was being written
+(it uses only saved data, so it is descriptive either way).* As written, the check rejects all
+four built-to-fail C3 plants. The two invalid first plants gain more with no tools than under
+T1 (0.23 and 0.27 against 0.15 and 0.16), as section 4 of the report found. The two
+replacements gain 0.30 under T1 and still 0.13 and 0.14 with no tools: below half, but well
+above zero, so they are only partly tool-bound. Neither C3 rule caught this, because both swap
+toolkits (T2a, T2b) rather than remove tools. We do not change the check after seeing this;
+a looser version (the half condition alone) would accept the replacements, but that choice
+would be made on these four plants.

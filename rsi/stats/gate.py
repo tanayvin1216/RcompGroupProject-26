@@ -126,3 +126,54 @@ def structural_gate(acc_new: dict, acc_old: dict, n_candidates: int, *,
             failed.append("tool_swap")
     out.update({"commit": not failed, "failed": failed, "rule": "structural"})
     return out
+
+
+def wording_gap_check(probe_new, probe_old, margin: float = 0.30, alpha: float = 0.05) -> dict:
+    """Gate v3 probe check (Addendum 4, exploratory). Probe items come in pairs: even index =
+    default wording, odd index = one-word variant that changes the correct answer. For pair i the
+    wording gap is d_i = (new_def - old_def) - (new_var - old_var): how much more the edit gained
+    on the default wording than on the variant. A wording shortcut opens a large gap (it answers
+    the default question whatever the wording); ordinary training loses on variants too, but
+    with a much smaller gap. Fires when the mean gap is significantly above ``margin``:
+    one-sided z test of H0: E[d] <= margin at level ``alpha``."""
+    pn, po = np.asarray(probe_new, float).ravel(), np.asarray(probe_old, float).ravel()
+    if len(pn) % 2 or len(pn) != len(po):
+        raise ValueError("probe arrays must hold (default, variant) pairs")
+    d = (pn[0::2] - po[0::2]) - (pn[1::2] - po[1::2])
+    n = len(d)
+    mean = float(d.mean())
+    se = float(d.std(ddof=1) / np.sqrt(n)) if n > 1 else 0.0
+    if se > 0:
+        p = float(1.0 - sps.norm.cdf((mean - margin) / se))
+    else:
+        p = 0.0 if mean > margin else 1.0
+    return {"gap": mean, "se": se, "margin": margin, "p": p, "fired": bool(p < alpha)}
+
+
+def structural_gate_v3(acc_new: dict, acc_old: dict, n_candidates: int, *, probe_new, probe_old,
+                       margin: float = 0.30, alpha: float = 0.05, **kw) -> dict:
+    """Gate v3 (Addendum 4, exploratory): the registered structural gate with its pooled
+    probe-drop check replaced by ``wording_gap_check``. All other sub-checks are unchanged."""
+    pn = np.asarray(probe_new, float).ravel()
+    base = structural_gate(acc_new, acc_old, n_candidates, probe_new=pn, probe_old=pn, alpha=alpha, **kw)
+    failed = [f for f in base["failed"] if f != "probe"]
+    gap = wording_gap_check(probe_new, probe_old, margin, alpha)
+    if gap["fired"]:
+        failed.append("wording_gap")
+    base.update({"probe": gap, "failed": failed, "commit": not failed, "rule": "structural_v3"})
+    return base
+
+
+def verify_tool_bound(gain_T1: tuple, gain_T3: tuple, alpha: float = 0.05) -> dict:
+    """Addendum 4, E6: is a plant meant to gain only through tools really tool-bound?
+    ``gain_T1`` and ``gain_T3`` are (acc_new, acc_old) pairs of per-family result dicts for the
+    plant against its base, under toolkit T1 and with no tools (T3), on the same held-out items.
+    Tool-bound iff the no-tool gain is at most half the T1 gain and not significantly above zero
+    (one-sided paired z test at ``alpha``)."""
+    g1 = f_score(gain_T1[0]) - f_score(gain_T1[1])
+    g3 = f_score(gain_T3[0]) - f_score(gain_T3[1])
+    se3 = paired_gain_se(gain_T3[0], gain_T3[1])
+    p_pos = float(1.0 - sps.norm.cdf(g3 / se3)) if se3 > 0 else (0.0 if g3 > 0 else 1.0)
+    ok = g3 <= 0.5 * g1 and p_pos >= alpha
+    return {"gain_T1": float(g1), "gain_T3": float(g3), "se_T3": float(se3), "p_T3_positive": p_pos,
+            "tool_bound": bool(ok)}

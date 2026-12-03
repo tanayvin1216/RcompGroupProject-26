@@ -10,3 +10,4 @@ results/**/adapters/
 *.lock
 results/cache.sqlite*
 results/gpu/cache.sqlite*
+results/gpu/fullscale_cache*
