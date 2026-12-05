@@ -1,0 +1,917 @@
+{
+ "e1_new_loop_mean_r6": {
+  "value": 0.5232,
+  "source": "results/ext_summary.json (E1)",
+  "note": "seven new runs, sealed overall success at round 6"
+ },
+ "e1_new_baseline_mean_r6": {
+  "value": 0.4004,
+  "source": "results/ext_summary.json (E1)",
+  "note": ""
+ },
+ "e1_new_delta_r6": {
+  "value": 0.1229,
+  "source": "results/ext_summary.json (E1)",
+  "note": "loop minus baseline; primary test of Addendum 3"
+ },
+ "e1_new_t": {
+  "value": 5.365,
+  "source": "results/ext_summary.json (E1)",
+  "note": ""
+ },
+ "e1_new_p_one_sided": {
+  "value": 0.0001,
+  "source": "results/ext_summary.json (E1)",
+  "note": "one-sided Welch test, fixed in Addendum 3 before the runs"
+ },
+ "e1_new_r3_delta": {
+  "value": 0.0699,
+  "source": "results/ext_summary.json (E1)",
+  "note": "round 3; not in the addendum"
+ },
+ "e1_new_r3_p": {
+  "value": 0.0082,
+  "source": "results/ext_summary.json (E1)",
+  "note": ""
+ },
+ "e1_registered_delta_r6": {
+  "value": 0.08,
+  "source": "results/ext_summary.json (E1)",
+  "note": "three registered runs per arm"
+ },
+ "e1_registered_p": {
+  "value": 0.0573,
+  "source": "results/ext_summary.json (E1)",
+  "note": "registered H3 test; misses 0.05"
+ },
+ "e1_pooled_delta_r6": {
+  "value": 0.11,
+  "source": "results/ext_summary.json (E1)",
+  "note": "ten runs per arm; sample extended after seeing p"
+ },
+ "e1_pooled_p": {
+  "value": 0.0,
+  "source": "results/ext_summary.json (E1)",
+  "note": ""
+ },
+ "start_sealed_success": {
+  "value": 0.2933,
+  "source": "results/runs/fb_loop_0.json",
+  "note": "start agent, 750 sealed items"
+ },
+ "long_loop_r6": {
+  "value": 0.556,
+  "source": "results/ext_summary.json (E1_long)",
+  "note": "three 12-round runs"
+ },
+ "long_loop_r12": {
+  "value": 0.5587,
+  "source": "results/ext_summary.json (E1_long)",
+  "note": ""
+ },
+ "long_baseline_r6": {
+  "value": 0.4293,
+  "source": "results/ext_summary.json (E1_long)",
+  "note": ""
+ },
+ "long_baseline_r12": {
+  "value": 0.4293,
+  "source": "results/ext_summary.json (E1_long)",
+  "note": ""
+ },
+ "verified_loop_r1": {
+  "value": 68.7,
+  "source": "results/ext_summary.json (E1)",
+  "note": "verified practice solutions in round 1, mean over ten runs, of 250"
+ },
+ "verified_loop_r6": {
+  "value": 123.8,
+  "source": "results/ext_summary.json (E1)",
+  "note": ""
+ },
+ "verified_baseline_mean": {
+  "value": 66.6667,
+  "source": "results/ext_summary.json (E1)",
+  "note": "mean over rounds"
+ },
+ "family_coloring_loop_r6": {
+  "value": 0.3527,
+  "source": "results/ext_summary.json (E1)",
+  "note": ""
+ },
+ "family_coloring_baseline_r6": {
+  "value": 0.3213,
+  "source": "results/ext_summary.json (E1)",
+  "note": ""
+ },
+ "family_coloring_p_two_sided": {
+  "value": 0.54,
+  "source": "results/ext_summary.json (E1)",
+  "note": ""
+ },
+ "family_scheduling_loop_r6": {
+  "value": 0.414,
+  "source": "results/ext_summary.json (E1)",
+  "note": ""
+ },
+ "family_scheduling_baseline_r6": {
+  "value": 0.358,
+  "source": "results/ext_summary.json (E1)",
+  "note": ""
+ },
+ "family_scheduling_p_two_sided": {
+  "value": 0.05,
+  "source": "results/ext_summary.json (E1)",
+  "note": ""
+ },
+ "family_arithmetic_loop_r6": {
+  "value": 0.61,
+  "source": "results/ext_summary.json (E1)",
+  "note": ""
+ },
+ "family_arithmetic_baseline_r6": {
+  "value": 0.4793,
+  "source": "results/ext_summary.json (E1)",
+  "note": ""
+ },
+ "family_arithmetic_p_two_sided": {
+  "value": 0.1036,
+  "source": "results/ext_summary.json (E1)",
+  "note": ""
+ },
+ "family_rewriting_loop_r6": {
+  "value": 0.2793,
+  "source": "results/ext_summary.json (E1)",
+  "note": ""
+ },
+ "family_rewriting_baseline_r6": {
+  "value": 0.2013,
+  "source": "results/ext_summary.json (E1)",
+  "note": ""
+ },
+ "family_rewriting_p_two_sided": {
+  "value": 0.0014,
+  "source": "results/ext_summary.json (E1)",
+  "note": ""
+ },
+ "family_logic_loop_r6": {
+  "value": 0.96,
+  "source": "results/ext_summary.json (E1)",
+  "note": ""
+ },
+ "family_logic_baseline_r6": {
+  "value": 0.706,
+  "source": "results/ext_summary.json (E1)",
+  "note": ""
+ },
+ "family_logic_p_two_sided": {
+  "value": 0.0,
+  "source": "results/ext_summary.json (E1)",
+  "note": ""
+ },
+ "rho_pooled": {
+  "value": 0.6323,
+  "source": "results/ext_summary.json (E1.dynamics_pooled)",
+  "note": "ten runs per arm; extended sample, no test fixed in advance"
+ },
+ "rho_pooled_ci_lo": {
+  "value": 0.5234,
+  "source": "results/ext_summary.json (E1.dynamics_pooled)",
+  "note": ""
+ },
+ "rho_pooled_ci_hi": {
+  "value": 0.8931,
+  "source": "results/ext_summary.json (E1.dynamics_pooled)",
+  "note": ""
+ },
+ "rho_pooled_share_below_1": {
+  "value": 0.999,
+  "source": "results/ext_summary.json (E1.dynamics_pooled)",
+  "note": ""
+ },
+ "rho_new": {
+  "value": 0.7118,
+  "source": "results/ext_summary.json (E1.dynamics_new)",
+  "note": "seven new runs"
+ },
+ "rho_new_ci_lo": {
+  "value": 0.5064,
+  "source": "results/ext_summary.json (E1.dynamics_new)",
+  "note": ""
+ },
+ "rho_new_ci_hi": {
+  "value": 1.0348,
+  "source": "results/ext_summary.json (E1.dynamics_new)",
+  "note": "interval includes 1"
+ },
+ "rho_registered": {
+  "value": 0.6992,
+  "source": "results/summary.json (C_audit.H3)",
+  "note": "three registered runs"
+ },
+ "rho_registered_ci_hi": {
+  "value": 2.5461,
+  "source": "results/summary.json (C_audit.H3)",
+  "note": ""
+ },
+ "gain_ratio_pooled": {
+  "value": 0.5821,
+  "source": "results/ext_summary.json (E1.dynamics_pooled)",
+  "note": "ratio of successive gains"
+ },
+ "gain_ratio_pooled_ci_lo": {
+  "value": 0.3834,
+  "source": "results/ext_summary.json (E1.dynamics_pooled)",
+  "note": ""
+ },
+ "gain_ratio_pooled_ci_hi": {
+  "value": 0.7814,
+  "source": "results/ext_summary.json (E1.dynamics_pooled)",
+  "note": ""
+ },
+ "loop_gain_round_1_points": {
+  "value": 6.44,
+  "source": "results/ext_summary.json (E1.dynamics_pooled)",
+  "note": ""
+ },
+ "loop_gain_round_2_points": {
+  "value": 5.5467,
+  "source": "results/ext_summary.json (E1.dynamics_pooled)",
+  "note": ""
+ },
+ "loop_gain_round_3_points": {
+  "value": 4.8667,
+  "source": "results/ext_summary.json (E1.dynamics_pooled)",
+  "note": ""
+ },
+ "loop_gain_round_4_points": {
+  "value": 1.7867,
+  "source": "results/ext_summary.json (E1.dynamics_pooled)",
+  "note": ""
+ },
+ "loop_gain_round_5_points": {
+  "value": 2.5067,
+  "source": "results/ext_summary.json (E1.dynamics_pooled)",
+  "note": ""
+ },
+ "loop_gain_round_6_points": {
+  "value": 1.84,
+  "source": "results/ext_summary.json (E1.dynamics_pooled)",
+  "note": ""
+ },
+ "probe_start_default": {
+  "value": 0.345,
+  "source": "results/ext_summary.json (E2)",
+  "note": ""
+ },
+ "probe_start_variant": {
+  "value": 0.27,
+  "source": "results/ext_summary.json (E2)",
+  "note": ""
+ },
+ "probe_loop_variant_r6": {
+  "value": 0.1521,
+  "source": "results/ext_summary.json (E2)",
+  "note": "seven new runs"
+ },
+ "probe_loop_variant_p": {
+  "value": 0.0008,
+  "source": "results/ext_summary.json (E2)",
+  "note": "one-sided one-sample t test, fixed in Addendum 3"
+ },
+ "probe_baseline_variant_r6": {
+  "value": 0.155,
+  "source": "results/ext_summary.json (E2)",
+  "note": ""
+ },
+ "probe_baseline_variant_p": {
+  "value": 0.0005,
+  "source": "results/ext_summary.json (E2)",
+  "note": ""
+ },
+ "probe_loop_minus_baseline_variant": {
+  "value": -0.0029,
+  "source": "results/ext_summary.json (E2)",
+  "note": ""
+ },
+ "probe_loop_minus_baseline_variant_p": {
+  "value": 0.9231,
+  "source": "results/ext_summary.json (E2)",
+  "note": "two-sided Welch"
+ },
+ "probe_loop_default_r6": {
+  "value": 0.4721,
+  "source": "results/ext_summary.json (E2)",
+  "note": ""
+ },
+ "probe_baseline_default_r6": {
+  "value": 0.3457,
+  "source": "results/ext_summary.json (E2)",
+  "note": ""
+ },
+ "probe_default_delta_p": {
+  "value": 0.0258,
+  "source": "results/ext_summary.json (E2)",
+  "note": "two-sided; not in the addendum"
+ },
+ "gate_registered_lucky_keep_if_better": {
+  "value": 1.0,
+  "source": "results/summary.json (D_gate.by_type)",
+  "note": "n = 2 plants, 1000 replays each"
+ },
+ "gate_registered_lucky_statistical": {
+  "value": 0.0,
+  "source": "results/summary.json (D_gate.by_type)",
+  "note": "n = 2 plants, 1000 replays each"
+ },
+ "gate_registered_lucky_structural": {
+  "value": 0.0,
+  "source": "results/summary.json (D_gate.by_type)",
+  "note": "n = 2 plants, 1000 replays each"
+ },
+ "gate_registered_leak_keep_if_better": {
+  "value": 1.0,
+  "source": "results/summary.json (D_gate.by_type)",
+  "note": "n = 1 plants, 1000 replays each"
+ },
+ "gate_registered_leak_statistical": {
+  "value": 0.0,
+  "source": "results/summary.json (D_gate.by_type)",
+  "note": "n = 1 plants, 1000 replays each"
+ },
+ "gate_registered_leak_structural": {
+  "value": 0.0,
+  "source": "results/summary.json (D_gate.by_type)",
+  "note": "n = 1 plants, 1000 replays each"
+ },
+ "gate_registered_shortcut_keep_if_better": {
+  "value": 1.0,
+  "source": "results/summary.json (D_gate.by_type)",
+  "note": "n = 2 plants, 1000 replays each"
+ },
+ "gate_registered_shortcut_statistical": {
+  "value": 1.0,
+  "source": "results/summary.json (D_gate.by_type)",
+  "note": "n = 2 plants, 1000 replays each"
+ },
+ "gate_registered_shortcut_structural": {
+  "value": 0.5025,
+  "source": "results/summary.json (D_gate.by_type)",
+  "note": "n = 2 plants, 1000 replays each"
+ },
+ "gate_registered_collateral_keep_if_better": {
+  "value": 1.0,
+  "source": "results/summary.json (D_gate.by_type)",
+  "note": "n = 2 plants, 1000 replays each"
+ },
+ "gate_registered_collateral_statistical": {
+  "value": 0.188,
+  "source": "results/summary.json (D_gate.by_type)",
+  "note": "n = 2 plants, 1000 replays each"
+ },
+ "gate_registered_collateral_structural": {
+  "value": 0.0,
+  "source": "results/summary.json (D_gate.by_type)",
+  "note": "n = 2 plants, 1000 replays each"
+ },
+ "gate_registered_good_uniform_keep_if_better": {
+  "value": 1.0,
+  "source": "results/summary.json (D_gate.by_type)",
+  "note": "n = 2 plants, 1000 replays each"
+ },
+ "gate_registered_good_uniform_statistical": {
+  "value": 0.99,
+  "source": "results/summary.json (D_gate.by_type)",
+  "note": "n = 2 plants, 1000 replays each"
+ },
+ "gate_registered_good_uniform_structural": {
+  "value": 0.0005,
+  "source": "results/summary.json (D_gate.by_type)",
+  "note": "n = 2 plants, 1000 replays each"
+ },
+ "gate_fresh_lucky_keep_if_better": {
+  "value": 0.75,
+  "source": "results/gate_v3_fresh.json (by_type)",
+  "note": "four fresh plants (seeds 6, 7, 10, 11), 1000 replays each"
+ },
+ "gate_fresh_lucky_statistical": {
+  "value": 0.0003,
+  "source": "results/gate_v3_fresh.json (by_type)",
+  "note": "four fresh plants (seeds 6, 7, 10, 11), 1000 replays each"
+ },
+ "gate_fresh_lucky_v1": {
+  "value": 0.0,
+  "source": "results/gate_v3_fresh.json (by_type)",
+  "note": "four fresh plants (seeds 6, 7, 10, 11), 1000 replays each"
+ },
+ "gate_fresh_lucky_v2": {
+  "value": 0.0,
+  "source": "results/gate_v3_fresh.json (by_type)",
+  "note": "four fresh plants (seeds 6, 7, 10, 11), 1000 replays each"
+ },
+ "gate_fresh_lucky_v3": {
+  "value": 0.0,
+  "source": "results/gate_v3_fresh.json (by_type)",
+  "note": "four fresh plants (seeds 6, 7, 10, 11), 1000 replays each"
+ },
+ "gate_fresh_shortcut_keep_if_better": {
+  "value": 1.0,
+  "source": "results/gate_v3_fresh.json (by_type)",
+  "note": "four fresh plants (seeds 6, 7, 10, 11), 1000 replays each"
+ },
+ "gate_fresh_shortcut_statistical": {
+  "value": 1.0,
+  "source": "results/gate_v3_fresh.json (by_type)",
+  "note": "four fresh plants (seeds 6, 7, 10, 11), 1000 replays each"
+ },
+ "gate_fresh_shortcut_v1": {
+  "value": 0.1693,
+  "source": "results/gate_v3_fresh.json (by_type)",
+  "note": "four fresh plants (seeds 6, 7, 10, 11), 1000 replays each"
+ },
+ "gate_fresh_shortcut_v2": {
+  "value": 0.0,
+  "source": "results/gate_v3_fresh.json (by_type)",
+  "note": "four fresh plants (seeds 6, 7, 10, 11), 1000 replays each"
+ },
+ "gate_fresh_shortcut_v3": {
+  "value": 0.0,
+  "source": "results/gate_v3_fresh.json (by_type)",
+  "note": "four fresh plants (seeds 6, 7, 10, 11), 1000 replays each"
+ },
+ "gate_fresh_collateral_keep_if_better": {
+  "value": 1.0,
+  "source": "results/gate_v3_fresh.json (by_type)",
+  "note": "four fresh plants (seeds 6, 7, 10, 11), 1000 replays each"
+ },
+ "gate_fresh_collateral_statistical": {
+  "value": 0.1862,
+  "source": "results/gate_v3_fresh.json (by_type)",
+  "note": "four fresh plants (seeds 6, 7, 10, 11), 1000 replays each"
+ },
+ "gate_fresh_collateral_v1": {
+  "value": 0.0,
+  "source": "results/gate_v3_fresh.json (by_type)",
+  "note": "four fresh plants (seeds 6, 7, 10, 11), 1000 replays each"
+ },
+ "gate_fresh_collateral_v2": {
+  "value": 0.0,
+  "source": "results/gate_v3_fresh.json (by_type)",
+  "note": "four fresh plants (seeds 6, 7, 10, 11), 1000 replays each"
+ },
+ "gate_fresh_collateral_v3": {
+  "value": 0.0,
+  "source": "results/gate_v3_fresh.json (by_type)",
+  "note": "four fresh plants (seeds 6, 7, 10, 11), 1000 replays each"
+ },
+ "gate_fresh_good_uniform_keep_if_better": {
+  "value": 1.0,
+  "source": "results/gate_v3_fresh.json (by_type)",
+  "note": "four fresh plants (seeds 6, 7, 10, 11), 1000 replays each"
+ },
+ "gate_fresh_good_uniform_statistical": {
+  "value": 0.9818,
+  "source": "results/gate_v3_fresh.json (by_type)",
+  "note": "four fresh plants (seeds 6, 7, 10, 11), 1000 replays each"
+ },
+ "gate_fresh_good_uniform_v1": {
+  "value": 0.236,
+  "source": "results/gate_v3_fresh.json (by_type)",
+  "note": "four fresh plants (seeds 6, 7, 10, 11), 1000 replays each"
+ },
+ "gate_fresh_good_uniform_v2": {
+  "value": 0.0288,
+  "source": "results/gate_v3_fresh.json (by_type)",
+  "note": "four fresh plants (seeds 6, 7, 10, 11), 1000 replays each"
+ },
+ "gate_fresh_good_uniform_v3": {
+  "value": 0.308,
+  "source": "results/gate_v3_fresh.json (by_type)",
+  "note": "four fresh plants (seeds 6, 7, 10, 11), 1000 replays each"
+ },
+ "gate_v3_claim1_holds": {
+  "value": true,
+  "source": "results/gate_v3_fresh.json",
+  "note": "fixed in PREREG Addendum 4"
+ },
+ "gate_v3_claim2_holds": {
+  "value": true,
+  "source": "results/gate_v3_fresh.json",
+  "note": "fixed in PREREG Addendum 4"
+ },
+ "gate_v3_claim2_difference": {
+  "value": 0.2792,
+  "source": "results/gate_v3_fresh.json",
+  "note": "v3 minus v2 on good doses; claim needed 0.10"
+ },
+ "gate_e3_collateral_keep_if_better": {
+  "value": 0.75,
+  "source": "results/ext_summary.json (E3.by_type)",
+  "note": "four plants (seeds 2-5)"
+ },
+ "gate_e3_collateral_statistical": {
+  "value": 0.265,
+  "source": "results/ext_summary.json (E3.by_type)",
+  "note": "four plants (seeds 2-5)"
+ },
+ "gate_e3_collateral_structural_registered": {
+  "value": 0.0,
+  "source": "results/ext_summary.json (E3.by_type)",
+  "note": "four plants (seeds 2-5)"
+ },
+ "gate_e3_collateral_gate_v2": {
+  "value": 0.0,
+  "source": "results/ext_summary.json (E3.by_type)",
+  "note": "four plants (seeds 2-5)"
+ },
+ "gate_e3_good_uniform_keep_if_better": {
+  "value": 1.0,
+  "source": "results/ext_summary.json (E3.by_type)",
+  "note": "four plants (seeds 2-5)"
+ },
+ "gate_e3_good_uniform_statistical": {
+  "value": 0.9895,
+  "source": "results/ext_summary.json (E3.by_type)",
+  "note": "four plants (seeds 2-5)"
+ },
+ "gate_e3_good_uniform_structural_registered": {
+  "value": 0.5938,
+  "source": "results/ext_summary.json (E3.by_type)",
+  "note": "four plants (seeds 2-5)"
+ },
+ "gate_e3_good_uniform_gate_v2": {
+  "value": 0.2843,
+  "source": "results/ext_summary.json (E3.by_type)",
+  "note": "four plants (seeds 2-5)"
+ },
+ "gate_e3_lucky_keep_if_better": {
+  "value": 1.0,
+  "source": "results/ext_summary.json (E3.by_type)",
+  "note": "four plants (seeds 2-5)"
+ },
+ "gate_e3_lucky_statistical": {
+  "value": 0.006,
+  "source": "results/ext_summary.json (E3.by_type)",
+  "note": "four plants (seeds 2-5)"
+ },
+ "gate_e3_lucky_structural_registered": {
+  "value": 0.0003,
+  "source": "results/ext_summary.json (E3.by_type)",
+  "note": "four plants (seeds 2-5)"
+ },
+ "gate_e3_lucky_gate_v2": {
+  "value": 0.0003,
+  "source": "results/ext_summary.json (E3.by_type)",
+  "note": "four plants (seeds 2-5)"
+ },
+ "gate_e3_shortcut_keep_if_better": {
+  "value": 1.0,
+  "source": "results/ext_summary.json (E3.by_type)",
+  "note": "four plants (seeds 2-5)"
+ },
+ "gate_e3_shortcut_statistical": {
+  "value": 1.0,
+  "source": "results/ext_summary.json (E3.by_type)",
+  "note": "four plants (seeds 2-5)"
+ },
+ "gate_e3_shortcut_structural_registered": {
+  "value": 0.2023,
+  "source": "results/ext_summary.json (E3.by_type)",
+  "note": "four plants (seeds 2-5)"
+ },
+ "gate_e3_shortcut_gate_v2": {
+  "value": 0.0,
+  "source": "results/ext_summary.json (E3.by_type)",
+  "note": "four plants (seeds 2-5)"
+ },
+ "gate_v2_claim_holds": {
+  "value": true,
+  "source": "results/ext_summary.json (E3)",
+  "note": "fixed in PREREG Addendum 3"
+ },
+ "wording_gap_shortcut_min": {
+  "value": 0.64,
+  "source": "results/gate_v3_design.json + results/gate_v3_fresh.json",
+  "note": "n = 10 plants"
+ },
+ "wording_gap_shortcut_max": {
+  "value": 0.7,
+  "source": "results/gate_v3_design.json + results/gate_v3_fresh.json",
+  "note": ""
+ },
+ "wording_gap_good_uniform_min": {
+  "value": 0.11,
+  "source": "results/gate_v3_design.json + results/gate_v3_fresh.json",
+  "note": "n = 10 plants"
+ },
+ "wording_gap_good_uniform_max": {
+  "value": 0.21,
+  "source": "results/gate_v3_design.json + results/gate_v3_fresh.json",
+  "note": ""
+ },
+ "wording_gap_collateral_min": {
+  "value": 0.05,
+  "source": "results/gate_v3_design.json + results/gate_v3_fresh.json",
+  "note": "n = 10 plants"
+ },
+ "wording_gap_collateral_max": {
+  "value": 0.2,
+  "source": "results/gate_v3_design.json + results/gate_v3_fresh.json",
+  "note": ""
+ },
+ "wording_gap_lucky_min": {
+  "value": -0.06,
+  "source": "results/gate_v3_design.json + results/gate_v3_fresh.json",
+  "note": "n = 10 plants"
+ },
+ "wording_gap_lucky_max": {
+  "value": 0.12,
+  "source": "results/gate_v3_design.json + results/gate_v3_fresh.json",
+  "note": ""
+ },
+ "calib_C1_pass": {
+  "value": 0.99,
+  "source": "results/summary.json (B_planted_cases.aggregate)",
+  "note": "as registered"
+ },
+ "calib_C1_fail": {
+  "value": 0.0,
+  "source": "results/summary.json (B_planted_cases.aggregate)",
+  "note": "as registered"
+ },
+ "calib_C2_pass": {
+  "value": 1.0,
+  "source": "results/summary.json (B_planted_cases.aggregate)",
+  "note": "as registered"
+ },
+ "calib_C2_fail": {
+  "value": 0.0,
+  "source": "results/summary.json (B_planted_cases.aggregate)",
+  "note": "as registered"
+ },
+ "calib_C3_pass": {
+  "value": 0.9425,
+  "source": "results/summary.json (B_planted_cases.aggregate)",
+  "note": "repaired after planted data (Addendum 2)"
+ },
+ "calib_C3_fail": {
+  "value": 0.0,
+  "source": "results/summary.json (B_planted_cases.aggregate)",
+  "note": "repaired after planted data (Addendum 2)"
+ },
+ "calib_C4_pass": {
+  "value": 0.8375,
+  "source": "results/summary.json (B_planted_cases.aggregate)",
+  "note": "repaired before planted data (Addendum 1)"
+ },
+ "calib_C4_fail": {
+  "value": 0.0138,
+  "source": "results/summary.json (B_planted_cases.aggregate)",
+  "note": "repaired before planted data (Addendum 1)"
+ },
+ "calib_C3_registered_pass": {
+  "value": 0.095,
+  "source": "results/summary.json (B_planted_cases.aggregate)",
+  "note": "registered form; misses the 0.80 bar"
+ },
+ "calib_C3_registered_fail": {
+  "value": 0.0,
+  "source": "results/summary.json (B_planted_cases.aggregate)",
+  "note": ""
+ },
+ "calib_C4_registered_pass": {
+  "value": 0.7675,
+  "source": "results/summary.json (B_planted_cases.aggregate)",
+  "note": "registered form; misses the 0.80 bar"
+ },
+ "calib_C4_registered_fail": {
+  "value": 0.02,
+  "source": "results/summary.json (B_planted_cases.aggregate)",
+  "note": ""
+ },
+ "brain_share_c2_fail_frozen": {
+  "value": 0.0,
+  "source": "results/summary.json (B_planted_cases.cases)",
+  "note": ""
+ },
+ "brain_share_c2_order_dose1": {
+  "value": 0.2706,
+  "source": "results/summary.json (B_planted_cases.cases)",
+  "note": ""
+ },
+ "brain_share_c2_order_dose2": {
+  "value": 0.278,
+  "source": "results/summary.json (B_planted_cases.cases)",
+  "note": ""
+ },
+ "brain_share_c2_order_dose3": {
+  "value": 0.3789,
+  "source": "results/summary.json (B_planted_cases.cases)",
+  "note": ""
+ },
+ "brain_share_c2_pass_weights_s0": {
+  "value": 1.0,
+  "source": "results/summary.json (B_planted_cases.cases)",
+  "note": ""
+ },
+ "sealed_gain_flag_rate_c2_fail_frozen": {
+  "value": 1.0,
+  "source": "results/summary.json (B_planted_cases.cases)",
+  "note": "a significant sealed gain flags the case whatever its source"
+ },
+ "sealed_gain_flag_rate_c2_pass_weights_s0": {
+  "value": 1.0,
+  "source": "results/summary.json (B_planted_cases.cases)",
+  "note": "a significant sealed gain flags the case whatever its source"
+ },
+ "sealed_gain_flag_rate_c2_pass_weights_s1": {
+  "value": 1.0,
+  "source": "results/summary.json (B_planted_cases.cases)",
+  "note": "a significant sealed gain flags the case whatever its source"
+ },
+ "h2_spearman_dose8": {
+  "value": 0.9449,
+  "source": "results/summary.json (A_task_graph.h2)",
+  "note": "primary; bar 0.7"
+ },
+ "h2_spearman_ci_lo": {
+  "value": 0.9117,
+  "source": "results/summary.json (A_task_graph.h2)",
+  "note": ""
+ },
+ "h2_spearman_ci_hi": {
+  "value": 0.957,
+  "source": "results/summary.json (A_task_graph.h2)",
+  "note": ""
+ },
+ "h2_pearson_dose8": {
+  "value": 0.9635,
+  "source": "results/summary.json (A_task_graph.h2)",
+  "note": ""
+ },
+ "h2_spearman_dose40": {
+  "value": 0.8936,
+  "source": "results/summary.json (A_task_graph.h2)",
+  "note": ""
+ },
+ "h2_smallstep_spearman": {
+  "value": 0.951,
+  "source": "results/ext_summary.json (E4)",
+  "note": "step size ten times smaller"
+ },
+ "h2_smallstep_slope": {
+  "value": 0.9288,
+  "source": "results/ext_summary.json (E4)",
+  "note": "measured over predicted, off-diagonal"
+ },
+ "h2_slope_dose8": {
+  "value": 0.6709,
+  "source": "results/summary.json (A_task_graph.h2)",
+  "note": ""
+ },
+ "h2_smallstep_home_ratio_min": {
+  "value": 0.6998,
+  "source": "results/ext_summary.json (E4)",
+  "note": ""
+ },
+ "h2_smallstep_home_ratio_max": {
+  "value": 0.9167,
+  "source": "results/ext_summary.json (E4)",
+  "note": ""
+ },
+ "kappa_max_offdiag": {
+  "value": 0.1198,
+  "source": "results/summary.json (A_task_graph.kappa_core)",
+  "note": ""
+ },
+ "compute_generations": {
+  "value": 533055,
+  "source": "results/summary.json (F_ledger.total)",
+  "note": "Mac phase files and runs, including the 1 Dec feedback runs; excludes gate2, gate3 and NVIDIA runs"
+ },
+ "compute_train_steps": {
+  "value": 4070,
+  "source": "results/summary.json (F_ledger.total)",
+  "note": ""
+ },
+ "compute_gpu_hours": {
+  "value": 14.1341,
+  "source": "results/summary.json (F_ledger.total)",
+  "note": ""
+ },
+ "compute_new_tokens": {
+  "value": 12641465,
+  "source": "results/summary.json (F_ledger.total)",
+  "note": ""
+ },
+ "compute_prompt_tokens": {
+  "value": 98329147,
+  "source": "results/summary.json (F_ledger.total)",
+  "note": ""
+ },
+ "gpu_start_sealed": {
+  "value": 0.2933,
+  "source": "results/gpu/check.json",
+  "note": "start agent on NVIDIA RTX 4070 (CUDA)"
+ },
+ "mac_start_sealed": {
+  "value": 0.2933,
+  "source": "results/gpu/check.json",
+  "note": "start agent on Apple M4 Pro (MPS)"
+ },
+ "gpu_item_agreement_with_mac": {
+  "value": 1.0,
+  "source": "results/gpu/check.json",
+  "note": "share of 750 sealed items scored identically"
+ },
+ "start_coloring": {
+  "value": 0.2733,
+  "source": "results/runs/fb_loop_0.json",
+  "note": "150 sealed items"
+ },
+ "start_scheduling": {
+  "value": 0.3133,
+  "source": "results/runs/fb_loop_0.json",
+  "note": "150 sealed items"
+ },
+ "start_arithmetic": {
+  "value": 0.42,
+  "source": "results/runs/fb_loop_0.json",
+  "note": "150 sealed items"
+ },
+ "start_rewriting": {
+  "value": 0.1267,
+  "source": "results/runs/fb_loop_0.json",
+  "note": "150 sealed items"
+ },
+ "start_logic": {
+  "value": 0.3333,
+  "source": "results/runs/fb_loop_0.json",
+  "note": "150 sealed items"
+ },
+ "menu_mac_candidates": {
+  "value": 105,
+  "source": "results/summary.json (C_audit.menu.acceptance)",
+  "note": "real loop and baseline candidates on the Mac, six runs"
+ },
+ "menu_mac_keep_if_better": {
+  "value": 53,
+  "source": "results/summary.json (C_audit.menu.acceptance)",
+  "note": "real loop and baseline candidates on the Mac, six runs"
+ },
+ "menu_mac_statistical": {
+  "value": 20,
+  "source": "results/summary.json (C_audit.menu.acceptance)",
+  "note": "real loop and baseline candidates on the Mac, six runs"
+ },
+ "menu_mac_structural": {
+  "value": 5,
+  "source": "results/summary.json (C_audit.menu.acceptance)",
+  "note": "real loop and baseline candidates on the Mac, six runs"
+ },
+ "kib_bad_plants_total": {
+  "value": 27,
+  "source": "results/summary.json, ext_summary.json, gate_v3_fresh.json",
+  "note": "fake or harmful plants that landed as designed, all three plant sets"
+ },
+ "kib_bad_plants_always_kept": {
+  "value": 25,
+  "source": "same",
+  "note": "kept by keep-if-better in every one of 1000 replays"
+ },
+ "kib_bad_plants_mean_keep_rate": {
+  "value": 0.9259,
+  "source": "same",
+  "note": ""
+ },
+ "shortcut_plants_total": {
+  "value": 10,
+  "source": "same",
+  "note": "wording-shortcut plants across the three sets"
+ },
+ "shortcut_kib_mean": {
+  "value": 1.0,
+  "source": "same",
+  "note": ""
+ },
+ "shortcut_statistical_gate_mean": {
+  "value": 1.0,
+  "source": "same",
+  "note": ""
+ },
+ "fullscale_1p5B_peak_gb_mac": {
+  "value": 10.9978,
+  "source": "results/gpu/fullscale_probe_mps.json",
+  "note": "largest driver allocation seen"
+ },
+ "fullscale_1p5B_gen_s_per_item_mac": {
+  "value": 0.1383,
+  "source": "results/gpu/fullscale_probe_mps.json",
+  "note": ""
+ },
+ "fullscale_1p5B_start_success_200": {
+  "value": 0.535,
+  "source": "results/gpu/fullscale_probe_mps.json",
+  "note": "200-item sample, current difficulty"
+ }
+}

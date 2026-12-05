@@ -5,6 +5,7 @@ improve?" is known by construction: an open-weight model, six families of genera
 graded by Python verifiers, and a self-improvement loop that may edit its weights (LoRA), its
 prompting procedure and its tools.
 
+- `paper_kit/` — start here to write the paper: brief, key findings, methods, figures, tables and quotable numbers.
 - `PREREG.md` — hypotheses, thresholds and design choices, frozen before the main runs.
 - `REPORT.md` — results.
 - `results/summary.json`, `results/tables.md`, `results/figures/` — everything the report cites.
